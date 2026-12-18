@@ -110,6 +110,153 @@
     // 창에서 이력을 지우면 개수와 백업 상태를 다시 그린다
     document.addEventListener('pr-history-change', renderSummary);
 
+    // ---------- 내 기록 카드 ----------
+    function readJson(key, fallback) {
+        try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch (e) { return fallback; }
+    }
+    function pad(n) { return n < 10 ? '0' + n : String(n); }
+    function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+
+    // 이름 목록에서 우선순위 순서로 앞쪽 몇 개를 고른다
+    function pick(map, priority, limit) {
+        var names = Object.keys(map).filter(function (n) { return String(map[n]).trim(); });
+        names.sort(function (x, y) {
+            var ix = priority.indexOf(x), iy = priority.indexOf(y);
+            return (ix === -1 ? 999 : ix) - (iy === -1 ? 999 : iy) || (x < y ? -1 : 1);
+        });
+        return names.slice(0, limit).map(function (n) { return [n, String(map[n])]; });
+    }
+
+    // 1년 잔디를 카드 아래 칸에 그린다.
+    // 정사각형은 한 줄(53주), 세로로 긴 스토리는 상·하반기 두 줄로 나눠 칸을 키운다.
+    function drawYear(counts, year) {
+        return function (ctx, box) {
+            var first = new Date(year, 0, 1);
+            var start = new Date(first);
+            start.setDate(start.getDate() - start.getDay());
+            var end = new Date(year, 11, 31);
+            var weeks = Math.ceil((end - start) / 86400000 / 7) + 1;
+            var gap = 4, labelH = 34, rowGap = 30;
+
+            function cellFor(rows) {
+                var perRow = Math.ceil(weeks / rows);
+                var byWidth = (box.w - gap * (perRow - 1)) / perRow;
+                var byHeight = ((box.h - rowGap * (rows - 1)) / rows - labelH - gap * 6) / 7;
+                return Math.floor(Math.min(byWidth, byHeight, 34));
+            }
+            var rows = cellFor(2) > cellFor(1) ? 2 : 1;
+            var cell = cellFor(rows);
+            var perRow = Math.ceil(weeks / rows);
+            var gridW = perRow * cell + (perRow - 1) * gap;
+            var rowH = labelH + 7 * cell + 6 * gap;
+            var totalH = rows * rowH + (rows - 1) * rowGap;
+            var x0 = box.x + (box.w - gridW) / 2;
+            var y0 = box.y + (box.h - totalH) / 2;
+            var monthFmt = new Intl.DateTimeFormat(locale, { month: 'short' });
+            ctx.font = '600 ' + Math.max(18, Math.min(26, cell)) + 'px "Barlow Condensed", "Pretendard Variable", sans-serif';
+            ctx.textAlign = 'left';
+            var cursor = new Date(start);
+            for (var w = 0; w < weeks; w++) {
+                var row = Math.floor(w / perRow), col = w % perRow;
+                var top = y0 + row * (rowH + rowGap) + labelH;
+                for (var d = 0; d < 7; d++) {
+                    if (cursor.getFullYear() === year) {
+                        var n = counts[iso(cursor)] || 0;
+                        ctx.fillStyle = n === 0 ? 'rgba(255, 255, 255, 0.09)' : n === 1 ? 'rgba(224, 253, 83, 0.55)' : n === 2 ? 'rgba(224, 253, 83, 0.8)' : '#e0fd53';
+                        ctx.fillRect(x0 + col * (cell + gap), top + d * (cell + gap), cell, cell);
+                        if (cursor.getDate() === 1 && (rows === 2 || cursor.getMonth() % 2 === 0)) {
+                            ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
+                            ctx.fillText(monthFmt.format(cursor), x0 + col * (cell + gap), top - 10);
+                        }
+                    }
+                    cursor.setDate(cursor.getDate() + 1);
+                }
+            }
+        };
+    }
+
+    function buildCards() {
+        var pages = [];
+        var year = new Date().getFullYear();
+
+        // 1) 올해 운동한 날 + 1년 잔디
+        var log = readJson('workout-log', []);
+        var counts = {};
+        (Array.isArray(log) ? log : []).forEach(function (e) { if (e && e.d) counts[e.d] = (counts[e.d] || 0) + 1; });
+        var days = Object.keys(counts).filter(function (d) { return d.slice(0, 4) === String(year); });
+        if (days.length) {
+            pages.push({
+                kicker: 'Workout Log ' + year, title: tr('올해 운동한 날'), big: String(days.length), unit: tr('일'),
+                sub: tr('전체 기록') + ' ' + log.length, draw: drawYear(counts, year), file: '21-15-9-log-' + year
+            });
+        }
+
+        // 2) My PR: 근력(1RM 등)과 WOD 를 나눠 보여 준다
+        var stats = readJson('benchmark-stats', {});
+        var strength = {}, wods = {};
+        Object.keys(stats).forEach(function (name) {
+            if (/^\d+RM /.test(name)) strength[name] = stats[name];
+            else wods[name] = stats[name];
+        });
+        var lifts = pick(strength, ['1RM Back Squat', '1RM Deadlift', '1RM Clean & Jerk', '1RM Squat Snatch', '1RM Front Squat', '1RM Bench Press', '1RM Squat Clean', '1RM Overhead Squat'], 8);
+        if (lifts.length) {
+            pages.push({
+                kicker: 'My PR · Strength', title: lifts[0][0], big: lifts[0][1],
+                rows: lifts.slice(1), sub: lifts.length > 1 ? '' : '', file: '21-15-9-pr-strength'
+            });
+        }
+        var records = pick(wods, ['Fran', 'Grace', 'Helen', 'Diane', 'Murph', 'Cindy', 'Annie', 'Karen', 'Isabel', 'Jackie', 'DT', 'Fight Gone Bad'], 8);
+        if (records.length) {
+            pages.push({
+                kicker: 'My PR · WOD', title: records[0][0], big: records[0][1],
+                rows: records.slice(1), file: '21-15-9-pr-wod'
+            });
+        }
+
+        // 3) Benchmark WOD (The Girls) 기록: { 'Fran_male': { min, sec } }
+        var girls = readJson('bm-records', {});
+        var girlMap = {};
+        Object.keys(girls).forEach(function (key) {
+            var rec = girls[key];
+            if (!rec || (rec.min === '' && rec.sec === '') || (rec.min === undefined && rec.sec === undefined)) return;
+            var name = key.replace(/_(male|female)$/, '');
+            var amrap = name === 'Cindy' || name === 'Mary';
+            girlMap[name] = amrap ? (rec.min || 0) + 'R+' + (rec.sec || 0) : (rec.min || 0) + ':' + pad(Number(rec.sec) || 0);
+        });
+        var girlRows = pick(girlMap, ['Fran', 'Grace', 'Isabel', 'Diane', 'Helen', 'Cindy', 'Annie', 'Karen'], 8);
+        if (girlRows.length) {
+            pages.push({
+                kicker: 'Benchmark WODs', title: girlRows[0][0], big: girlRows[0][1],
+                rows: girlRows.slice(1), file: '21-15-9-benchmark'
+            });
+        }
+
+        // 4) 1RM · 역도 PR: 종목별 최고 기록
+        if (typeof PRHistory !== 'undefined') {
+            var summary = PRHistory.getSummary(null);
+            var labels = {};
+            Object.keys(PRHistory.LABELS).forEach(function (src) {
+                Object.keys(PRHistory.LABELS[src]).forEach(function (k) { labels[k] = PRHistory.LABELS[src][k]; });
+            });
+            var bests = Object.keys(labels).filter(function (k) { return summary[k]; }).map(function (k) {
+                return [tr(labels[k]), summary[k].best.weight + summary[k].best.unit];
+            });
+            if (bests.length) {
+                pages.push({
+                    kicker: 'Lifting PR', title: bests[0][0], big: bests[0][1],
+                    rows: bests.slice(1, 9), file: '21-15-9-lifting-pr'
+                });
+            }
+        }
+        return pages;
+    }
+
+    document.getElementById('my-card').addEventListener('click', function () {
+        var pages = buildCards();
+        if (!pages.length) { showToast(tr('카드로 만들 기록이 아직 없습니다.')); return; }
+        ShareCard.open({ pages: pages });
+    });
+
     renderSummary();
     renderPersist();
 })();

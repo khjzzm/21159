@@ -11,6 +11,8 @@
  *       file: '21-15-9-1rm'              // 저장 파일 이름 (확장자 제외)
  *   });
  *
+ * 여러 장: ShareCard.open({ pages: [ {...}, {...} ] })  좌우로 넘기고 한 장씩 또는 모두 저장한다.
+ *
  * 정사각형(1080×1080)과 스토리(1080×1920) 두 가지 크기로 저장·공유할 수 있다.
  */
 var ShareCard = (function () {
@@ -183,53 +185,103 @@ var ShareCard = (function () {
     }
 
     var overlay = null;
+    var pagerKey = null;
 
     function close() {
         if (!overlay) return;
         overlay.remove();
         overlay = null;
         document.removeEventListener('keydown', onKey);
+        if (pagerKey) document.removeEventListener('keydown', pagerKey);
+        pagerKey = null;
     }
 
     function onKey(e) { if (e.key === 'Escape') close(); }
 
+    // opts 하나(한 장) 또는 { pages: [opts, ...] } (여러 장)
     function open(opts) {
         close();
+        var pages = opts.pages && opts.pages.length ? opts.pages : [opts];
+        var index = 0;
         var format = 'square';
+        var many = pages.length > 1;
         overlay = document.createElement('div');
         overlay.className = 'sc-overlay';
         overlay.innerHTML =
-            '<div class="sc-panel" role="dialog" aria-modal="true" aria-label="' + tr('이미지 카드') + '">' +
+            '<div class="sc-panel' + (many ? ' sc-many' : '') + '" role="dialog" aria-modal="true" aria-label="' + tr('이미지 카드') + '">' +
             '<div class="sc-head"><strong>' + tr('이미지 카드') + '</strong>' +
             '<button type="button" class="sc-close" aria-label="' + tr('닫기') + '">×</button></div>' +
+            '<div class="sc-stage">' +
+            (many ? '<button type="button" class="sc-nav" data-step="-1" aria-label="' + tr('이전') + '">‹</button>' : '') +
             '<div class="sc-preview"></div>' +
+            (many ? '<button type="button" class="sc-nav" data-step="1" aria-label="' + tr('다음') + '">›</button>' : '') +
+            '</div>' +
+            (many ? '<div class="sc-dots" data-no-i18n>' + pages.map(function (_, i) { return '<button type="button" data-page="' + i + '" aria-label="' + (i + 1) + '"></button>'; }).join('') + '</div>' : '') +
             '<div class="segmented sc-format" role="group">' +
             '<button type="button" class="active" data-format="square">' + tr('정사각형') + '</button>' +
             '<button type="button" data-format="story">' + tr('스토리') + '</button></div>' +
             '<div class="sc-actions">' +
-            '<button type="button" class="btn btn-secondary" data-act="save">' + tr('이미지 저장') + '</button>' +
+            '<button type="button" class="btn btn-secondary" data-act="save">' + tr(many ? '이 장 저장' : '이미지 저장') + '</button>' +
+            (many ? '<button type="button" class="btn btn-secondary" data-act="save-all">' + tr('모두 저장') + '</button>' : '') +
             '<button type="button" class="btn btn-primary" data-act="share">' + tr('공유하기') + '</button></div></div>';
         document.body.appendChild(overlay);
         var preview = overlay.querySelector('.sc-preview');
         var shareBtn = overlay.querySelector('[data-act="share"]');
         if (!canShareFiles()) shareBtn.hidden = true;
 
+        function fileName(i) {
+            var page = pages[i];
+            return (page.file || opts.file || '21-15-9') + (many && !page.file ? '-' + (i + 1) : '') + (format === 'story' ? '-story' : '') + '.png';
+        }
+
         function render() {
             return fontsReady().then(function () {
                 if (!overlay) return null;
-                var canvas = draw(opts, format);
+                var canvas = draw(pages[index], format);
                 preview.innerHTML = '';
                 preview.appendChild(canvas);
                 preview.className = 'sc-preview is-' + format;
+                overlay.querySelectorAll('.sc-dots button').forEach(function (dot, i) { dot.classList.toggle('active', i === index); });
                 return canvas;
             });
         }
         var current = render();
 
-        function fileName() { return (opts.file || '21-15-9') + (format === 'story' ? '-story' : '') + '.png'; }
+        function blobOf(i) {
+            return fontsReady().then(function () { return toBlob(draw(pages[i], format)); });
+        }
+
+        function go(next) {
+            index = (next + pages.length) % pages.length;
+            current = render();
+        }
+
+        function act(kind) {
+            if (kind === 'save') {
+                current.then(function (canvas) { return canvas ? toBlob(canvas) : null; }).then(function (blob) { if (blob) download(blob, fileName(index)); });
+                return;
+            }
+            // 모두 저장 / 공유: 전체 장을 차례로 만든다
+            Promise.all(pages.map(function (_, i) { return blobOf(i); })).then(function (blobs) {
+                if (kind === 'save-all') {
+                    // 브라우저가 연속 다운로드를 막지 않도록 조금씩 띄운다
+                    blobs.forEach(function (blob, i) { setTimeout(function () { if (blob) download(blob, fileName(i)); }, i * 350); });
+                    return;
+                }
+                var files = blobs.map(function (blob, i) { return new File([blob], fileName(i), { type: 'image/png' }); });
+                var payload = navigator.canShare && navigator.canShare({ files: files }) ? files : [files[index]];
+                return navigator.share({ files: payload, title: '21-15-9' }).catch(function (err) {
+                    if (!err || err.name !== 'AbortError') download(blobs[index], fileName(index));
+                });
+            });
+        }
 
         overlay.addEventListener('click', function (e) {
             if (e.target === overlay || e.target.closest('.sc-close')) { close(); return; }
+            var nav = e.target.closest('[data-step]');
+            if (nav) { go(index + Number(nav.getAttribute('data-step'))); return; }
+            var dot = e.target.closest('[data-page]');
+            if (dot) { go(Number(dot.getAttribute('data-page'))); return; }
             var formatBtn = e.target.closest('[data-format]');
             if (formatBtn) {
                 format = formatBtn.getAttribute('data-format');
@@ -237,16 +289,22 @@ var ShareCard = (function () {
                 current = render();
                 return;
             }
-            var act = e.target.closest('[data-act]');
-            if (!act) return;
-            current.then(function (canvas) { return canvas ? toBlob(canvas) : null; }).then(function (blob) {
-                if (!blob) return;
-                if (act.getAttribute('data-act') === 'save') { download(blob, fileName()); return; }
-                var file = new File([blob], fileName(), { type: 'image/png' });
-                return navigator.share({ files: [file], title: '21-15-9' }).catch(function (err) {
-                    if (!err || err.name !== 'AbortError') download(blob, fileName());
-                });
-            });
+            var actBtn = e.target.closest('[data-act]');
+            if (actBtn) act(actBtn.getAttribute('data-act'));
+        });
+        // 좌우 화살표 키와 밀기로도 넘긴다
+        pagerKey = many ? function (e) {
+            if (e.key === 'ArrowLeft') go(index - 1);
+            else if (e.key === 'ArrowRight') go(index + 1);
+        } : null;
+        if (pagerKey) document.addEventListener('keydown', pagerKey);
+        var startX = null;
+        preview.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+        preview.addEventListener('touchend', function (e) {
+            if (!many || startX === null) return;
+            var dx = e.changedTouches[0].clientX - startX;
+            if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
+            startX = null;
         });
         document.addEventListener('keydown', onKey);
         overlay.querySelector('.sc-close').focus();

@@ -1598,3 +1598,51 @@ html.fx-lite .hud-canvas { display: none; }
 
 .pr-item-delete:hover { color: var(--danger); border-color: var(--danger); }
 .pr-modal-footer[hidden] { display: none; }
+
+/* 이미지 카드 여러 장 넘기기 */
+.sc-stage {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.sc-stage .sc-preview { flex: 1; min-width: 0; margin-bottom: 0; }
+
+.sc-nav {
+    flex: none;
+    width: 34px;
+    height: 56px;
+    padding: 0;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.sc-nav:hover { color: var(--accent-text); border-color: var(--accent-line); }
+
+.sc-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.sc-dots button {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(var(--fg-rgb), 0.22);
+    cursor: pointer;
+}
+
+.sc-dots button.active { width: 22px; border-radius: 4px; background: var(--accent-primary); }
+.sc-actions .btn { min-width: 0; padding-left: 10px; padding-right: 10px; white-space: nowrap; }
+.sc-many .sc-actions { flex-wrap: wrap; }
+.sc-many .sc-actions [data-act="share"] { flex-basis: 100%; }

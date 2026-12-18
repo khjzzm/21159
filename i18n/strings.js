@@ -834,4 +834,16 @@ rows.push(
     ["비교 대상","Compare with","比較対象","比较对象"]
 );
 
+// 내 기록 카드 (여러 장)
+rows.push(
+    ["내 기록 카드","My record cards","自分の記録カード","我的记录卡片"],
+    ["올해 운동한 날, My PR, Benchmark WOD, 역도 PR을 이미지 카드 여러 장으로 만듭니다. 정사각형과 스토리 크기로 저장하거나 공유할 수 있습니다.","Turns your training days this year, My PR, Benchmark WODs and lifting PRs into a set of image cards. Save or share them in square and story sizes.","今年の運動日数、My PR、Benchmark WOD、リフティング PR を複数枚の画像カードにします。正方形とストーリーのサイズで保存・共有できます。","将今年训练天数、My PR、Benchmark WOD、举重 PR 生成多张图片卡片。可按方形和竖版尺寸保存或分享。"],
+    ["카드 만들기","Make cards","カードを作る","生成卡片"],
+    ["카드로 만들 기록이 아직 없습니다.","There are no records to make cards from yet.","カードにする記録がまだありません。","还没有可生成卡片的记录。"],
+    ["이 장 저장","Save this card","この 1 枚を保存","保存这一张"],
+    ["모두 저장","Save all","すべて保存","全部保存"],
+    ["이전","Previous","前へ","上一张"],
+    ["다음","Next","次へ","下一张"]
+);
+
 module.exports = rows;
