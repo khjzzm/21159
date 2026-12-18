@@ -51,7 +51,11 @@
     var ICON_CLOSE = SVG_OPEN + '<path d="M6 6l12 12M18 6L6 18"/></svg>';
     var SVG_SMALL = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
     var ICON_SUN = SVG_SMALL + '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+    var ICON_SEARCH = SVG_SMALL + '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>';
     var ICON_MOON = SVG_SMALL + '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+
+    // 명령 팔레트(js/fx.js)가 같은 메뉴를 쓴다
+    window.SITE_MENU = MENU;
 
     // '/nsca', '/nsca/', '/nsca/index.html' → '/nsca'
     function normalize(path) {
@@ -96,6 +100,7 @@
                     '<div class="mega-menu">' + columns + '</div>' +
                 '</div>' +
             '</nav>' +
+            '<button class="palette-toggle" id="paletteToggle" type="button" aria-label="Search (Ctrl+K)">' + ICON_SEARCH + '<kbd>Ctrl K</kbd></button>' +
             renderLangSwitch() +
             '<button class="theme-toggle" id="themeToggle" type="button"></button>' +
             '<button class="hamburger-menu" id="hamburgerMenu" aria-label="메뉴 열기" aria-expanded="false" aria-controls="sidebarNav">' + ICON_MENU + '</button>';

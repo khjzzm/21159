@@ -1,4 +1,4 @@
-const CACHE_NAME = '21-15-9-v1.12.18';
+const CACHE_NAME = '21-15-9-v1.13.0';
 const urlsToCache = [
   '/',
   '/index.html',
@@ -30,8 +30,10 @@ const urlsToCache = [
   '/i18n/ja.js',
   '/i18n/zh.js',
   '/js/nav.js',
+  '/js/fx.js',
   '/js/script.js',
   '/js/landing.js',
+  '/js/barbell3d.js',
   '/js/input-validation.js',
   '/js/pwa.js',
   '/js/pr-history.js',
@@ -45,6 +47,7 @@ const urlsToCache = [
   '/crossfit-wod/open.js',
   '/crossfit-wod/open.css',
   '/timer/timer.js',
+  '/timer/timer-fx.js',
   '/timer/timer.css',
   '/weightlifting-record/records-data.js',
   '/weightlifting-record/records.js',
@@ -72,6 +75,7 @@ const urlsToCache = [
   '/open-percentile/',
   '/open-percentile/index.html',
   '/open-percentile/percentile.js',
+  '/open-percentile/percentile-fx.js',
   '/open-percentile/percentile.css',
   '/sinclair/',
   '/sinclair/index.html',

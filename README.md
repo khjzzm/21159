@@ -149,6 +149,15 @@
 - `js/landing.js`가 구간별 진행률을 CSS 변수 `--p`로 넣고, `css/index.css`가 그 값으로 움직임을 계산 (외부 라이브러리 없음)
 - "움직임 줄이기" 설정에서는 고정 연출 없이 정적 화면으로 표시
 - 사진 출처와 라이선스: `img/landing/CREDITS.md`
+- 히어로 HUD(격자·스캔 라인·계기 표시)와 별자리 배경, WebGL 3D 바벨(`js/barbell3d.js`, WebGL 불가 시 CSS 바벨로 대체)
+
+### ✨ 화면 연출
+- 공통(`js/fx.js`): 결과 숫자 굴림, 카드 마우스 스포트라이트, 제목 스크램블, 명령 팔레트(`Ctrl/⌘ + K` 또는 `/`), 진동(`window.haptic`)
+- 페이지 전환: CSS View Transitions (`@view-transition`, 지원 브라우저만)
+- 타이머(`timer/timer-fx.js`): 자릿수 굴림, 진행 막대, 전체 화면, 마지막 구간 화면 테두리 맥박
+- Open Percentile(`open-percentile/percentile-fx.js`): 분포 곡선 위 내 위치, 결과 이미지 카드 저장·공유
+- Open Workouts 통계: 동작 × 연도 히트맵
+- "움직임 줄이기" 설정에서는 모든 연출이 꺼짐
 
 ## 기술 스택
 
@@ -212,6 +221,8 @@ node tools/bump-version.js --check  # sw.js 프리캐시 누락만 검사
 │   ├── nav.js              # 메뉴 정의(MENU), 헤더/사이드바 렌더링
 │   ├── script.js           # 단위 변환, 토스트, 공유, 공통 유틸
 │   ├── landing.js          # 랜딩 페이지 스크롤 연출
+│   ├── barbell3d.js        # 랜딩 3D 바벨 (WebGL)
+│   ├── fx.js               # 공통 화면 연출, 명령 팔레트, 진동
 │   ├── input-validation.js # 입력 필드 유효성 검사
 │   ├── pr-history.js       # PR 기록 저장/조회 (nsca, weightlifting)
 │   └── pwa.js              # SW 등록, 설치 프롬프트, 업데이트 알림

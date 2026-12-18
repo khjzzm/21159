@@ -251,3 +251,8 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 });
+
+// 플레이트를 올리고 내릴 때 짧게 진동한다 (지원 기기만)
+document.addEventListener('click', function (e) {
+    if (window.haptic && e.target.closest('.plate-btn, .plate, #reset-btn')) window.haptic(12);
+});

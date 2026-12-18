@@ -1160,3 +1160,184 @@ html.i18n-pending body { visibility: hidden; }
 /* 일본어·중국어는 Pretendard 에 글자가 없으므로 언어별 시스템 글꼴로 이어 받는다 */
 html[lang='ja'] body { font-family: 'Pretendard', 'Hiragino Sans', 'Yu Gothic UI', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', sans-serif; }
 html[lang='zh-Hans'] body { font-family: 'Pretendard', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; }
+
+/* =========================
+   연출 (js/fx.js)
+========================= */
+/* 페이지를 옮길 때 깜빡임 없이 부드럽게 넘어간다 (지원 브라우저만, 헤더는 그대로 둔다) */
+@view-transition {
+    navigation: auto;
+}
+
+.header-container {
+    view-transition-name: site-header;
+}
+
+::view-transition-old(root) {
+    animation: vt-out 0.18s ease both;
+}
+
+::view-transition-new(root) {
+    animation: vt-in 0.28s ease both;
+}
+
+@keyframes vt-out {
+    to { opacity: 0; transform: translateY(-8px); }
+}
+
+@keyframes vt-in {
+    from { opacity: 0; transform: translateY(12px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation: none;
+    }
+}
+
+/* 카드 위에서 커서를 따라다니는 빛 */
+.fx-spot-on :is(.tool-card, .stat-tile, .index-item, .card, .wod-card, .workout-card, .season-card, .bm-item, .repeat-card) {
+    position: relative;
+}
+
+.fx-spot-on :is(.tool-card, .stat-tile, .index-item, .card, .wod-card, .workout-card, .season-card, .bm-item, .repeat-card)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(224, 253, 83, 0.12), transparent 62%);
+    opacity: 0;
+    transition: opacity 0.25s;
+}
+
+.fx-spot-on :is(.tool-card, .stat-tile, .index-item, .card, .wod-card, .workout-card, .season-card, .bm-item, .repeat-card):hover::after {
+    opacity: 1;
+}
+
+:root[data-theme="light"] .fx-spot-on :is(.tool-card, .stat-tile, .index-item, .card, .wod-card, .workout-card, .season-card, .bm-item, .repeat-card)::after {
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(7, 93, 198, 0.08), transparent 62%);
+}
+
+/* 명령 팔레트 */
+.cmdk-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 12vh 16px 16px;
+    background: rgba(0, 0, 0, 0.6);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+.cmdk {
+    width: 100%;
+    max-width: 560px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-medium);
+    border-radius: 16px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+    color: var(--text-primary);
+}
+
+.cmdk-input-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border-light);
+    color: var(--text-tertiary);
+}
+
+.cmdk-input {
+    flex: 1;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    font-size: 17px;
+    color: var(--text-primary);
+}
+
+.cmdk-input:focus {
+    outline: none;
+    border: none;
+    box-shadow: none;
+}
+
+.cmdk kbd {
+    padding: 2px 6px;
+    border: 1px solid var(--border-medium);
+    border-radius: 5px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-tertiary);
+}
+
+.cmdk-list {
+    list-style: none;
+    max-height: min(52vh, 420px);
+    margin: 0;
+    padding: 6px;
+    overflow-y: auto;
+}
+
+.cmdk-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 11px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.cmdk-item.active {
+    background: var(--nav-hover);
+}
+
+.cmdk-label {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+.cmdk-item.active .cmdk-label {
+    color: var(--accent-text);
+}
+
+.cmdk-group {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+}
+
+.cmdk-empty {
+    padding: 20px 12px;
+    text-align: center;
+    color: var(--text-tertiary);
+}
+
+.cmdk-foot {
+    display: flex;
+    gap: 16px;
+    padding: 10px 16px;
+    border-top: 1px solid var(--border-light);
+    font-size: 12px;
+    color: var(--text-tertiary);
+}
+
+.cmdk-foot kbd {
+    margin-right: 4px;
+}

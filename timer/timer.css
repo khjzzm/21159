@@ -333,3 +333,148 @@
         font-size: clamp(1.2rem, 4vw, 1.8rem);
     }
 } 
+/* =========================
+   타이머 화면 연출 (timer-fx.js)
+========================= */
+.timer-display {
+    position: relative;
+    overflow: hidden;
+}
+
+/* 은은한 격자 배경 */
+.timer-display::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(var(--fg-rgb), 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(var(--fg-rgb), 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 80% at 50% 45%, #000 20%, transparent 100%);
+    mask-image: radial-gradient(ellipse 70% 80% at 50% 45%, #000 20%, transparent 100%);
+}
+
+.timer-main {
+    position: relative;
+}
+
+.time-display {
+    font-size: clamp(4.5rem, 16vw, 11rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0;
+}
+
+.time-display .td,
+.time-display .td-sep {
+    display: inline-block;
+}
+
+.time-display .td {
+    min-width: 0.56em;
+    text-align: center;
+}
+
+.time-display .td-sep {
+    margin: 0 0.04em;
+    opacity: 0.7;
+    transform: translateY(-0.06em);
+}
+
+/* 바뀐 자리만 위에서 굴러 내려온다 */
+.time-display .td.tick {
+    animation: td-roll 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes td-roll {
+    from { transform: translateY(-0.35em); opacity: 0; filter: blur(4px); }
+    to { transform: none; opacity: 1; filter: none; }
+}
+
+.timer-progress {
+    width: min(100%, 560px);
+    height: 6px;
+    margin: 18px auto 0;
+    border-radius: 3px;
+    background: rgba(var(--fg-rgb), 0.1);
+    overflow: hidden;
+}
+
+.timer-progress-fill {
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--accent-primary);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.9s linear;
+}
+
+.timer-display.warning .timer-progress-fill { background: var(--warn); }
+.timer-display.danger .timer-progress-fill { background: var(--danger); }
+
+.timer-fullscreen {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    color: var(--text-tertiary);
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.timer-fullscreen:hover {
+    color: var(--accent-text);
+    border-color: var(--accent-line);
+}
+
+.timer-fullscreen[hidden] { display: none; }
+
+/* 전체 화면: 숫자만 크게 */
+.timer-display:fullscreen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    background: var(--bg-body);
+}
+
+.timer-display:fullscreen .time-display { font-size: min(30vw, 62vh); }
+.timer-display:fullscreen .timer-label { font-size: clamp(1.2rem, 3vw, 2.4rem); }
+.timer-display:fullscreen .timer-progress { width: 70vw; height: 10px; margin-top: 4vh; }
+
+/* 마지막 구간: 화면 가장자리가 맥박친다 */
+body:has(.timer-display.danger)::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 900;
+    pointer-events: none;
+    box-shadow: inset 0 0 90px 10px rgba(255, 77, 77, 0.55);
+    animation: edge-pulse 0.9s ease-in-out infinite;
+}
+
+@keyframes edge-pulse {
+    0%, 100% { opacity: 0.25; }
+    50% { opacity: 1; }
+}
+
+@media (max-width: 1024px) and (orientation: landscape) {
+    .time-display { font-size: clamp(3rem, 24vw, 12rem); }
+    .timer-fullscreen { display: none; }
+}

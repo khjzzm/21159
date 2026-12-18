@@ -449,3 +449,87 @@
         height: 44px;
     }
 }
+
+/* =========================
+   분포 곡선과 이미지 카드 버튼 (percentile-fx.js)
+========================= */
+.pct-curve {
+    max-width: 560px;
+    margin: 8px auto 12px;
+}
+
+.pct-curve[hidden],
+.pct-actions[hidden],
+.pct-actions [hidden] {
+    display: none;
+}
+
+.pct-curve svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.curve-line {
+    fill: none;
+    stroke: var(--text-primary);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-dasharray: 900;
+    stroke-dashoffset: 900;
+}
+
+.curve-area { opacity: 0; }
+.curve-base { stroke: var(--border-medium); stroke-width: 1; }
+.curve-marker { stroke: var(--accent-text); stroke-width: 2; opacity: 0; }
+.curve-dot { fill: var(--accent-primary); stroke: var(--bg-primary); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+
+.curve-me {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    fill: var(--accent-text);
+    opacity: 0;
+}
+
+.curve-axis {
+    font-size: 14px;
+    font-weight: 600;
+    fill: var(--text-tertiary);
+}
+
+.is-drawn .curve-line { animation: curve-draw 1s ease-out forwards; }
+.is-drawn .curve-area { animation: curve-fade 0.6s ease-out 0.5s forwards; }
+.is-drawn .curve-marker,
+.is-drawn .curve-me { animation: curve-fade 0.3s ease-out 0.9s forwards; }
+.is-drawn .curve-dot { animation: curve-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) 0.9s forwards; }
+
+@keyframes curve-draw { to { stroke-dashoffset: 0; } }
+@keyframes curve-fade { to { opacity: 1; } }
+@keyframes curve-pop { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: scale(1); } }
+
+.curve-caption {
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.curve-caption b {
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--accent-text);
+}
+
+.pct-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .curve-line { stroke-dashoffset: 0; }
+    .curve-area, .curve-marker, .curve-dot, .curve-me { opacity: 1; }
+}

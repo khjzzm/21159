@@ -449,6 +449,44 @@ document.addEventListener('DOMContentLoaded', function() {
             return sbar(b[0], bucketCounts[i], Math.max.apply(null, bucketCounts), i === buckets.length - 1 ? 'tone-c' : 'tone-a');
         }).join('');
 
+        // 동작 × 연도 히트맵
+        (function () {
+            var host = document.getElementById('move-heatmap');
+            var detail = document.getElementById('heatmap-detail');
+            if (!host) return;
+            var cols = years.slice().sort(function (a, b) { return a - b; });
+            var rows = movementData.filter(function (m) { return m.name !== 'Dumbbell work'; });
+            var html = '<div class="hm-row hm-head"><span class="hm-name"></span>' + cols.map(function (y) {
+                return '<span class="hm-year" data-no-i18n>' + String(y).slice(2) + '</span>';
+            }).join('') + '</div>';
+            html += rows.map(function (m) {
+                return '<div class="hm-row"><span class="hm-name" data-no-i18n>' + m.name + '</span>' + cols.map(function (y) {
+                    var hits = openWorkouts.filter(function (w) { return w.year === y && w.moves.indexOf(m.name) !== -1; });
+                    if (!hits.length) return '<span class="hm-cell"></span>';
+                    var label = m.name + ' · ' + y + ' · ' + hits.map(function (w) { return w.number; }).join(', ');
+                    return '<button type="button" class="hm-cell lv' + Math.min(3, hits.length) + '" data-no-i18n data-label="' + label + '" aria-label="' + label + '">' + hits.length + '</button>';
+                }).join('') + '</div>';
+            }).join('');
+            host.style.setProperty('--hm-cols', cols.length);
+            host.innerHTML = html;
+
+            function pick(cell) {
+                var current = host.querySelector('.hm-cell.is-on');
+                if (current) current.classList.remove('is-on');
+                cell.classList.add('is-on');
+                detail.setAttribute('data-no-i18n', '');
+                detail.textContent = cell.getAttribute('data-label');
+            }
+            host.addEventListener('click', function (e) {
+                var cell = e.target.closest('button.hm-cell');
+                if (cell) { pick(cell); if (window.haptic) window.haptic(10); }
+            });
+            host.addEventListener('mouseover', function (e) {
+                var cell = e.target.closest('button.hm-cell');
+                if (cell) pick(cell);
+            });
+        })();
+
         // 오래 안 나온 동작
         var drought = movementData.filter(function (m) { return m.count >= 3 && m.last && m.name !== 'Dumbbell work'; })
             .sort(function (a, b) { return a.last.year - b.last.year || b.count - a.count; }).slice(0, 8);

@@ -601,4 +601,20 @@ for (const name of ['Jackie', 'Fight Gone Bad', 'Fran/Nancy', 'Grace/Isabel/Eliz
     rows.push([`${name} (여)`, `${name} (W)`, `${name} (女子)`, `${name} (女)`]);
 }
 
+// 화면 연출: 타이머 전체 화면, 퍼센타일 곡선·이미지 카드, 오픈 히트맵
+rows.push(
+    ['전체 화면', 'Fullscreen', '全画面', '全屏'],
+    ['한국', 'Korea', '韓国', '韩国'],
+    ['이미지 저장', 'Save image', '画像を保存', '保存图片'],
+    ['공유하기', 'Share', '共有する', '分享'],
+    ['분포 곡선 위의 내 위치', 'My position on the distribution curve', '分布曲線上の自分の位置', '我在分布曲线上的位置'],
+    ['참가자의', 'Ahead of', '参加者の', '领先'],
+    ['보다 앞섰습니다', 'of athletes', 'より上位です', '的参赛者'],
+    ['동작 × 연도 히트맵', 'Movement × Year Heatmap', '種目 × 年 ヒートマップ', '动作 × 年份 热力图'],
+    ['해마다 각 동작이 몇 개의 워크아웃에 나왔는지. 칸을 누르면 어떤 워크아웃인지 보여 줍니다.',
+        'How many workouts each movement appeared in per year. Tap a cell to see which workouts.',
+        '各種目が年ごとにいくつのワークアウトに登場したか。マスを押すとどのワークアウトか表示します。',
+        '每个动作每年出现在多少个训练中。点击格子可查看具体训练。']
+);
+
 module.exports = rows;

@@ -363,10 +363,13 @@
         resultBar.style.width = '100%';
         resultMarker.style.left = Math.min(98, barWidth) + '%';
 
-        var divLabel = currentDivision === 1 ? '남자' : '여자';
+        var tr = window.t || function (s) { return s; };
+        var divLabel = tr(currentDivision === 1 ? '남자' : '여자');
+        resultMeta.setAttribute('data-no-i18n', '');
         resultMeta.textContent = year + ' Open ' + year.toString().slice(2) + '.' + currentEvent +
-            ' · ' + divLabel + ' RX · 한국';
+            ' · ' + divLabel + ' RX · ' + tr('한국');
 
+        if (window.PercentileFx) PercentileFx.show({ pct: pct, rank: rank, total: total });
         resultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
@@ -375,6 +378,7 @@
         calcBtn.disabled = false;
         resultSection.style.display = 'block';
         resultPct.style.fontSize = '';
+        if (window.PercentileFx) PercentileFx.hide();
         resultPct.textContent = '—';
         resultRank.textContent = msg;
         resultBar.style.width = '0';
@@ -387,6 +391,7 @@
         calcBtn.disabled = false;
         resultSection.style.display = 'block';
         var eventLabel = currentYear.toString().slice(2) + '.' + currentEvent;
+        if (window.PercentileFx) PercentileFx.hide();
         resultPct.textContent = 'WOD IN PROGRESS';
         resultPct.style.fontSize = '28px';
         resultRank.textContent = eventLabel + ' 이벤트가 아직 진행 중입니다. 종료 후 결과가 반영됩니다.';

@@ -101,8 +101,24 @@
             height: 0,
             progress: -1,
             rail: el.querySelector('.rail'),
+            barbell: null,
             scrubs: Array.prototype.slice.call(el.querySelectorAll('[data-scrub]')).map(parseScrub)
         };
+    });
+
+    // ---------- 3D 바벨 (WebGL 을 쓸 수 있을 때만, 아니면 CSS 2D 바벨 그대로) ----------
+    tracks.forEach(function (t) {
+        var canvas = t.el.querySelector('.barbell3d');
+        if (!canvas || !window.Barbell3D) return;
+        var bar = Barbell3D.create(canvas);
+        if (!bar) return;
+        t.barbell = bar;
+        canvas.parentNode.classList.add('has-3d');
+        // 마우스 위치에 따라 살짝 기울인다
+        t.el.addEventListener('pointermove', function (e) {
+            var rect = t.el.getBoundingClientRect();
+            bar.setTilt((e.clientX - rect.left) / rect.width * 2 - 1, (e.clientY - rect.top) / rect.height * 2 - 1);
+        }, { passive: true });
     });
 
     /**
@@ -178,6 +194,7 @@
             if (p === t.progress) return;
             t.progress = p;
             t.el.style.setProperty('--p', p);
+            if (t.barbell) t.barbell.setProgress(p);
             t.scrubs.forEach(function (s) {
                 var text = s.value(p);
                 if (text !== s.last) {
@@ -204,4 +221,90 @@
 
     measure();
     update();
+
+    // ---------- 히어로 HUD: 점과 선이 떠다니는 데이터 배경 + 계기판 숫자 ----------
+    (function initHud() {
+        var canvas = document.getElementById('hud-canvas');
+        var hero = document.querySelector('.hero');
+        if (!canvas || !hero || !canvas.getContext) return;
+        var ctx = canvas.getContext('2d');
+        var points = [];
+        var pointer = { x: -9999, y: -9999 };
+        var running = false;
+        var w = 0, h = 0, dpr = 1;
+
+        function resize() {
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            w = canvas.clientWidth;
+            h = canvas.clientHeight;
+            canvas.width = Math.round(w * dpr);
+            canvas.height = Math.round(h * dpr);
+            // 화면 넓이에 비례한 개수 (휴대폰에서는 적게)
+            var count = Math.max(28, Math.min(90, Math.round(w * h / 16000)));
+            points = [];
+            for (var i = 0; i < count; i++) {
+                points.push({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.32, vy: (Math.random() - 0.5) * 0.32, r: Math.random() * 1.6 + 0.6 });
+            }
+        }
+
+        function frame() {
+            if (!running) return;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.clearRect(0, 0, w, h);
+            var link = Math.min(170, Math.max(110, w / 9));
+            for (var i = 0; i < points.length; i++) {
+                var p = points[i];
+                p.x += p.vx; p.y += p.vy;
+                if (p.x < 0 || p.x > w) p.vx *= -1;
+                if (p.y < 0 || p.y > h) p.vy *= -1;
+                // 커서 가까이의 점은 밀려난다
+                var dx = p.x - pointer.x, dy = p.y - pointer.y, d2 = dx * dx + dy * dy;
+                if (d2 < 19600) { var f = (1 - d2 / 19600) * 0.6; p.x += dx / Math.sqrt(d2 + 1) * f; p.y += dy / Math.sqrt(d2 + 1) * f; }
+
+                for (var j = i + 1; j < points.length; j++) {
+                    var q = points[j];
+                    var ex = p.x - q.x, ey = p.y - q.y, dist = Math.sqrt(ex * ex + ey * ey);
+                    if (dist < link) {
+                        ctx.strokeStyle = 'rgba(224, 253, 83, ' + ((1 - dist / link) * 0.22).toFixed(3) + ')';
+                        ctx.lineWidth = 1;
+                        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+                    }
+                }
+                ctx.fillStyle = 'rgba(224, 253, 83, 0.6)';
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+            }
+            requestAnimationFrame(frame);
+        }
+
+        hero.addEventListener('pointermove', function (e) {
+            var rect = canvas.getBoundingClientRect();
+            pointer.x = e.clientX - rect.left;
+            pointer.y = e.clientY - rect.top;
+        }, { passive: true });
+        hero.addEventListener('pointerleave', function () { pointer.x = pointer.y = -9999; });
+        window.addEventListener('resize', resize);
+
+        // 히어로가 화면에 보일 때만 그린다
+        new IntersectionObserver(function (entries) {
+            var visible = entries[0].isIntersecting;
+            if (visible && !running) { running = true; requestAnimationFrame(frame); }
+            else if (!visible) running = false;
+        }, { threshold: 0 }).observe(hero);
+        resize();
+
+        // 계기판 숫자: 스크롤 위치와 현재 시각
+        var scrollEl = document.getElementById('hud-scroll');
+        var clockEl = document.getElementById('hud-clock');
+        function pad(n, len) { var s = String(n); while (s.length < len) s = '0' + s; return s; }
+        function tick() {
+            var d = new Date();
+            if (clockEl) clockEl.textContent = pad(d.getHours(), 2) + ':' + pad(d.getMinutes(), 2) + ':' + pad(d.getSeconds(), 2);
+        }
+        tick();
+        setInterval(tick, 1000);
+        window.addEventListener('scroll', function () {
+            var max = document.documentElement.scrollHeight - window.innerHeight;
+            if (scrollEl) scrollEl.textContent = pad(Math.round(clamp01(window.pageYOffset / Math.max(1, max)) * 100), 3);
+        }, { passive: true });
+    })();
 })();

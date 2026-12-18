@@ -476,7 +476,7 @@ a.nav-trigger.active {
 /* 언어 선택 */
 .lang-switch {
     position: relative;
-    margin-left: auto;
+    margin-left: 8px;
     flex-shrink: 0;
 }
 
@@ -534,3 +534,37 @@ a.nav-trigger.active {
 
 .lang-option:hover { background: var(--nav-hover); color: var(--text-primary); }
 .lang-option.active { color: var(--accent-text); font-weight: 700; }
+
+/* 검색(명령 팔레트) 버튼 */
+.palette-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    margin-left: auto;
+    padding: 0 12px;
+    flex-shrink: 0;
+    background: transparent;
+    border: 1px solid var(--border-light);
+    border-radius: 18px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.palette-toggle:hover {
+    color: var(--accent-text);
+    border-color: var(--accent-line);
+}
+
+.palette-toggle kbd {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-tertiary);
+}
+
+@media (max-width: 768px) {
+    .palette-toggle { width: 36px; padding: 0; justify-content: center; }
+    .palette-toggle kbd { display: none; }
+}

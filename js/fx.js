@@ -1,0 +1,264 @@
+/**
+ * 사이트 공통 연출
+ *   1. 숫자 굴림: 결과 숫자가 바뀔 때 이전 값에서 새 값까지 굴러간다
+ *   2. 카드 스포트라이트: 카드 위에서 빛이 커서를 따라다닌다 (마우스가 있는 기기만)
+ *   3. 제목 스크램블: 페이지 제목이 뒤섞였다가 맞춰진다
+ *   4. 명령 팔레트: Ctrl+K (또는 /) 로 페이지 검색·이동
+ *   5. 진동: window.haptic(ms)
+ * "움직임 줄이기" 설정에서는 1~3 을 끈다.
+ */
+(function () {
+    'use strict';
+
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    // ---------- 5. 진동 ----------
+    window.haptic = function (pattern) {
+        try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) { /* 미지원 */ }
+    };
+
+    // ---------- 1. 숫자 굴림 ----------
+    var ROLL_SELECTOR = '.tool-result-value, .stat-tile-value:not(.is-text), #result-pct, [data-roll]';
+    var NUMBER = /\d[\d,]*(?:\.\d+)?/;
+    var CLOCK = /\d+(?::\d{2})+/;
+
+    function parseValue(text) {
+        var clock = text.match(CLOCK);
+        if (clock) {
+            var secs = clock[0].split(':').reduce(function (acc, p) { return acc * 60 + Number(p); }, 0);
+            return { kind: 'clock', value: secs, raw: clock[0], index: clock.index, parts: clock[0].split(':').length };
+        }
+        var num = text.match(NUMBER);
+        if (!num) return null;
+        var clean = num[0].replace(/,/g, '');
+        return { kind: 'number', value: Number(clean), raw: num[0], index: num.index, decimals: (clean.split('.')[1] || '').length, grouped: num[0].indexOf(',') !== -1 };
+    }
+
+    function formatValue(parsed, value) {
+        if (parsed.kind === 'clock') {
+            var s = Math.max(0, Math.round(value));
+            var out = [];
+            for (var i = 0; i < parsed.parts; i++) {
+                var unit = i === parsed.parts - 1 ? s : s % 60;
+                out.unshift(i === parsed.parts - 1 ? String(unit) : (unit < 10 ? '0' : '') + unit);
+                s = Math.floor(s / 60);
+            }
+            return out.join(':');
+        }
+        var fixed = value.toFixed(parsed.decimals);
+        return parsed.grouped ? Number(fixed).toLocaleString('en-US', { minimumFractionDigits: parsed.decimals, maximumFractionDigits: parsed.decimals }) : fixed;
+    }
+
+    function watchRoll(el) {
+        if (el._roll) return;
+        el._roll = { last: el.textContent, busy: false };
+        new MutationObserver(function () {
+            var state = el._roll;
+            if (state.busy) return;
+            var next = el.textContent;
+            var from = parseValue(state.last);
+            var to = parseValue(next);
+            state.last = next;
+            // 숫자가 그대로면(번역으로 글자만 바뀐 경우 등) 굴리지 않는다
+            if (!from || !to || from.kind !== to.kind || from.value === to.value) return;
+
+            var before = next.slice(0, to.index);
+            var after = next.slice(to.index + to.raw.length);
+            var start = performance.now();
+            var duration = 520;
+            state.busy = true;
+            (function frame(now) {
+                var t = Math.min(1, (now - start) / duration);
+                var eased = 1 - Math.pow(1 - t, 3);
+                el.textContent = before + formatValue(to, from.value + (to.value - from.value) * eased) + after;
+                if (t < 1) { requestAnimationFrame(frame); return; }
+                el.textContent = next;
+                // 번역기가 마지막 글자를 바꿀 시간을 준 뒤 기준값을 다시 잡는다
+                setTimeout(function () { state.last = el.textContent; state.busy = false; }, 0);
+            })(start);
+        }).observe(el, { childList: true, characterData: true, subtree: true });
+    }
+
+    function initRoll() {
+        if (reduceMotion) return;
+        document.querySelectorAll(ROLL_SELECTOR).forEach(watchRoll);
+        // 나중에 그려지는 결과(통계 타일 등)도 잡는다
+        new MutationObserver(function (records) {
+            records.forEach(function (rec) {
+                for (var i = 0; i < rec.addedNodes.length; i++) {
+                    var node = rec.addedNodes[i];
+                    if (node.nodeType !== 1) continue;
+                    if (node.matches && node.matches(ROLL_SELECTOR)) watchRoll(node);
+                    if (node.querySelectorAll) node.querySelectorAll(ROLL_SELECTOR).forEach(watchRoll);
+                }
+            });
+        }).observe(document.body, { childList: true, subtree: true });
+    }
+
+    // ---------- 2. 카드 스포트라이트 ----------
+    var SPOT_SELECTOR = '.tool-card, .stat-tile, .index-item, .card, .wod-card, .workout-card, .season-card, .bm-item, .repeat-card';
+
+    function initSpotlight() {
+        if (!canHover || reduceMotion) return;
+        document.documentElement.classList.add('fx-spot-on');
+        document.addEventListener('pointermove', function (e) {
+            var card = e.target.closest && e.target.closest(SPOT_SELECTOR);
+            if (!card) return;
+            var rect = card.getBoundingClientRect();
+            card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+            card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+        }, { passive: true });
+    }
+
+    // ---------- 3. 제목 스크램블 ----------
+    function scramble(el) {
+        var finalText = el.textContent;
+        if (!/^[\x20-\x7E]+$/.test(finalText)) return; // 영문 제목만
+        var glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/-';
+        var start = performance.now();
+        var duration = 620;
+        el.setAttribute('aria-label', finalText);
+        (function frame(now) {
+            var t = Math.min(1, (now - start) / duration);
+            var settled = Math.floor(finalText.length * t);
+            var out = '';
+            for (var i = 0; i < finalText.length; i++) {
+                var ch = finalText.charAt(i);
+                out += i < settled || ch === ' ' ? ch : glyphs.charAt(Math.floor(Math.random() * glyphs.length));
+            }
+            el.textContent = out;
+            if (t < 1) requestAnimationFrame(frame);
+            else el.textContent = finalText;
+        })(start);
+    }
+
+    function initScramble() {
+        if (reduceMotion) return;
+        document.querySelectorAll('.page-header h1').forEach(scramble);
+    }
+
+    // ---------- 4. 명령 팔레트 ----------
+    // 한국어로도 찾을 수 있게 페이지별 검색어를 둔다
+    var KEYWORDS = {
+        '/': '홈 메인 home',
+        '/crossfit-wod/': '오픈 워크아웃 open 통계',
+        '/hero-wod/': '히어로 헌정 murph hero',
+        '/the-girls/': '벤치마크 걸스 fran grace girls',
+        '/search-wod/': '와드 검색 search',
+        '/random-wod/': '랜덤 와드 random',
+        '/timer/': '타이머 amrap emom tabata',
+        '/pace/': '페이스 pace',
+        '/hyrox/': '하이록스 hyrox',
+        '/nsca/': '1rm 최대중량 계산',
+        '/plates/': '플레이트 바벨 plate',
+        '/convert/': '변환 파운드 킬로그램 lb kg',
+        '/erg/': '로잉 스키 바이크 칼로리 erg row',
+        '/percent/': '퍼센트 rpe prilepin',
+        '/weightlifting/': '역도 상관관계 스내치 클린 ratio',
+        '/weightlifting-record/': '역도 기록 한국기록 세계기록 record',
+        '/sinclair/': '싱클레어 sinclair robi',
+        '/open-percentile/': '퍼센타일 순위 percentile',
+        '/benchmark/': 'pr 개인 기록 my'
+    };
+
+    var palette = null;
+
+    function paletteItems() {
+        var items = [{ label: '21-15-9', group: 'Home', href: '/' }];
+        (window.SITE_MENU || []).forEach(function (group) {
+            group.items.forEach(function (item) {
+                items.push({ label: item.label.replace(/&amp;/g, '&'), group: group.title, href: item.href });
+            });
+        });
+        items.forEach(function (it) { it.search = (it.label + ' ' + it.group + ' ' + (KEYWORDS[it.href] || '')).toLowerCase(); });
+        return items;
+    }
+
+    function closePalette() {
+        if (!palette) return;
+        palette.overlay.remove();
+        document.removeEventListener('keydown', palette.onKey, true);
+        if (palette.returnFocus && palette.returnFocus.focus) palette.returnFocus.focus();
+        palette = null;
+    }
+
+    function openPalette() {
+        if (palette) return;
+        var items = paletteItems();
+        var overlay = document.createElement('div');
+        overlay.className = 'cmdk-overlay';
+        overlay.setAttribute('data-no-i18n', '');
+        overlay.innerHTML = '<div class="cmdk" role="dialog" aria-modal="true" aria-label="Search">' +
+            '<div class="cmdk-input-row"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>' +
+            '<input class="cmdk-input" type="text" autocomplete="off" spellcheck="false" placeholder="Timer, 1RM, Fran …" aria-label="Search pages"><kbd>ESC</kbd></div>' +
+            '<ul class="cmdk-list" role="listbox"></ul>' +
+            '<div class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span></div></div>';
+        document.body.appendChild(overlay);
+
+        var input = overlay.querySelector('.cmdk-input');
+        var list = overlay.querySelector('.cmdk-list');
+        var active = 0;
+        var shown = items;
+
+        function render() {
+            var q = input.value.trim().toLowerCase();
+            shown = q ? items.filter(function (it) { return q.split(/\s+/).every(function (word) { return it.search.indexOf(word) !== -1; }); }) : items;
+            active = Math.min(active, Math.max(0, shown.length - 1));
+            list.innerHTML = shown.length
+                ? shown.map(function (it, i) {
+                    return '<li role="option" data-index="' + i + '" class="cmdk-item' + (i === active ? ' active' : '') + '" aria-selected="' + (i === active) + '">' +
+                        '<span class="cmdk-label">' + it.label + '</span><span class="cmdk-group">' + it.group + '</span></li>';
+                }).join('')
+                : '<li class="cmdk-empty">No results</li>';
+            var current = list.querySelector('.cmdk-item.active');
+            if (current && current.scrollIntoView) current.scrollIntoView({ block: 'nearest' });
+        }
+
+        function go(index) {
+            var it = shown[index];
+            if (it) location.href = it.href;
+        }
+
+        function onKey(e) {
+            if (e.key === 'Escape') { e.preventDefault(); closePalette(); }
+            else if (e.key === 'ArrowDown') { e.preventDefault(); active = Math.min(shown.length - 1, active + 1); render(); }
+            else if (e.key === 'ArrowUp') { e.preventDefault(); active = Math.max(0, active - 1); render(); }
+            else if (e.key === 'Enter') { e.preventDefault(); go(active); }
+        }
+
+        input.addEventListener('input', function () { active = 0; render(); });
+        list.addEventListener('click', function (e) {
+            var li = e.target.closest('.cmdk-item');
+            if (li) go(Number(li.getAttribute('data-index')));
+        });
+        overlay.addEventListener('click', function (e) { if (e.target === overlay) closePalette(); });
+        document.addEventListener('keydown', onKey, true);
+
+        palette = { overlay: overlay, onKey: onKey, returnFocus: document.activeElement };
+        render();
+        input.focus();
+    }
+
+    window.openPalette = openPalette;
+
+    function initPalette() {
+        document.addEventListener('keydown', function (e) {
+            var typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || '')) || e.target.isContentEditable;
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); palette ? closePalette() : openPalette(); }
+            else if (e.key === '/' && !typing && !palette) { e.preventDefault(); openPalette(); }
+        });
+        var trigger = document.getElementById('paletteToggle');
+        if (trigger) trigger.addEventListener('click', openPalette);
+    }
+
+    function init() {
+        initRoll();
+        initSpotlight();
+        initScramble();
+        initPalette();
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+})();

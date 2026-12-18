@@ -690,3 +690,93 @@
     .stat-list li { flex-direction: column; gap: 2px; }
     .stat-list-meta { text-align: left; }
 }
+
+/* =========================
+   동작 × 연도 히트맵
+========================= */
+.heatmap-wrap {
+    overflow-x: auto;
+    padding-bottom: 4px;
+}
+
+.heatmap {
+    display: grid;
+    gap: 3px;
+    min-width: 620px;
+}
+
+.hm-row {
+    display: grid;
+    grid-template-columns: 170px repeat(var(--hm-cols, 16), minmax(22px, 1fr));
+    gap: 3px;
+    align-items: center;
+}
+
+.hm-name {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    padding-right: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    background: var(--bg-primary);
+}
+
+.hm-year {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--text-tertiary);
+}
+
+.hm-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 24px;
+    padding: 0;
+    border: none;
+    border-radius: 4px;
+    background: rgba(var(--fg-rgb), 0.05);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--on-accent);
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+button.hm-cell { cursor: pointer; }
+.hm-cell.lv1 { background: color-mix(in srgb, var(--accent-primary) 38%, var(--bg-primary)); color: var(--text-primary); }
+.hm-cell.lv2 { background: color-mix(in srgb, var(--accent-primary) 70%, var(--bg-primary)); }
+.hm-cell.lv3 { background: var(--accent-primary); }
+
+:root[data-theme="light"] .hm-cell.lv1 { background: color-mix(in srgb, var(--accent-text) 28%, var(--bg-primary)); color: var(--text-primary); }
+:root[data-theme="light"] .hm-cell.lv2 { background: color-mix(in srgb, var(--accent-text) 62%, var(--bg-primary)); color: #fff; }
+:root[data-theme="light"] .hm-cell.lv3 { background: var(--accent-text); color: #fff; }
+
+button.hm-cell:hover,
+.hm-cell.is-on {
+    transform: scale(1.18);
+    box-shadow: 0 0 0 2px var(--text-primary), 0 0 14px rgba(224, 253, 83, 0.5);
+    position: relative;
+    z-index: 2;
+}
+
+.heatmap-detail {
+    min-height: 20px;
+    margin: 12px 0 0;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent-text);
+}
+
+@media (max-width: 700px) {
+    .hm-row { grid-template-columns: 118px repeat(var(--hm-cols, 16), minmax(22px, 1fr)); }
+    .hm-name { font-size: 11px; }
+}
