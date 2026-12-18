@@ -979,16 +979,18 @@ input[type="number"]::-webkit-outer-spin-button {
 
 .pwa-update-button {
     position: fixed;
-    top: 80px;
-    right: 20px;
-    background: #28a745;
-    color: #fff;
+    top: 72px;
+    right: 16px;
+    background: var(--accent-primary);
+    color: var(--on-accent);
     border: none;
     border-radius: 20px;
-    padding: 8px 16px;
-    font-size: 12px;
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 700;
     cursor: pointer;
-    z-index: 1001;
+    z-index: 2600;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
     animation: slideIn 0.3s ease;
 }
 

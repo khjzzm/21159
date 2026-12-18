@@ -78,7 +78,14 @@ if (arg === 'major') { major++; minor = 0; patch = 0; }
 else if (arg === 'minor') { minor++; patch = 0; }
 else { patch++; }
 const version = major + '.' + minor + '.' + patch;
-fs.writeFileSync(swPath, sw.replace(m[0], m[1] + version + m[5]));
+sw = sw.replace(m[0], m[1] + version + m[5]);
+// 페이지가 "내가 최신 배포인가"를 확인할 때 쓰는 표시도 같은 값으로 맞춘다
+if (!/const BUILD = '\d+';/.test(sw)) {
+    console.error('sw.js 에서 BUILD 를 찾지 못했습니다.');
+    process.exit(1);
+}
+sw = sw.replace(/const BUILD = '\d+';/, "const BUILD = '" + stamp + "';");
+fs.writeFileSync(swPath, sw);
 console.log('CACHE_NAME → 21-15-9-v' + version);
 
 // 4. 번역본 다시 생성 (새 ?v= 값이 번역본에도 들어가게)
