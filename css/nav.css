@@ -158,11 +158,24 @@ a.nav-trigger.active {
     font-size: initial;
 }
 
-.nav-mega-wrapper:hover .mega-menu {
+/* 열리는 조건: 마우스를 올렸을 때(마우스가 있는 기기만), 터치로 눌러 열었을 때(.is-open),
+   키보드로 메뉴 안에 들어왔을 때(:focus-within) */
+.nav-mega-wrapper.is-open .mega-menu,
+.nav-mega-wrapper:focus-within .mega-menu {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
 }
+
+@media (hover: hover) {
+    .nav-mega-wrapper:hover .mega-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+}
+
+a.nav-trigger.is-pressed { color: rgba(var(--fg-rgb), 0.9) !important; }
 
 .mega-col {
     display: flex;

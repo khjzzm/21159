@@ -278,6 +278,44 @@
     }
     syncThemeUi();
 
+    // ---------- 메가 메뉴: 터치와 키보드 ----------
+    // 마우스는 올리면 열린다(CSS :hover). 손가락은 "올리기"가 없어서 상단 메뉴를 누르면 곧바로
+    // 그 페이지로 넘어가 버렸다. 터치·펜으로 누른 첫 번째는 메뉴만 열고, 열린 상태에서 다시 누르면 이동한다.
+    (function initMegaMenu() {
+        var wrapper = document.querySelector('.nav-mega-wrapper');
+        if (!wrapper) return;
+        var lastPointer = 'mouse';
+        var openedBy = null;     // 메뉴를 연 상단 항목
+
+        function setOpen(trigger) {
+            openedBy = trigger;
+            wrapper.classList.toggle('is-open', !!trigger);
+            wrapper.querySelectorAll('.nav-trigger').forEach(function (el) {
+                el.classList.toggle('is-pressed', el === trigger);
+            });
+        }
+
+        document.addEventListener('pointerdown', function (e) {
+            lastPointer = e.pointerType || 'mouse';
+            // 메뉴 바깥을 누르면 닫는다
+            if (openedBy && !e.target.closest('.nav-mega-wrapper')) setOpen(null);
+        }, true);
+
+        wrapper.addEventListener('click', function (e) {
+            var trigger = e.target.closest('.nav-trigger');
+            if (!trigger || lastPointer === 'mouse') return;
+            if (openedBy === trigger) return;       // 같은 항목을 한 번 더 누름 → 그 페이지로 이동
+            e.preventDefault();
+            setOpen(trigger);
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && openedBy) setOpen(null);
+        });
+        // 뒤로 가기로 돌아왔을 때 열린 채 남지 않게 한다
+        window.addEventListener('pageshow', function () { setOpen(null); });
+    })();
+
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', initSidebar);
     } else {
