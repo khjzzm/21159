@@ -134,12 +134,6 @@
         }
     }
 
-    function escapeHtml(str) {
-        const div = document.createElement('div');
-        div.textContent = str;
-        return div.innerHTML;
-    }
-
     function createCard(wod) {
         const card = document.createElement('div');
         card.className = 'wod-card';

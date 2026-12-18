@@ -1,4 +1,4 @@
-const CACHE_NAME = '21-15-9-v1.11.0';
+const CACHE_NAME = '21-15-9-v1.12.0';
 const urlsToCache = [
   '/',
   '/index.html',
@@ -23,11 +23,13 @@ const urlsToCache = [
   '/css/common.css',
   '/css/nav.css',
   '/css/index.css',
+  '/css/404.css',
+  '/css/lift-controls.css',
+  '/js/nav.js',
   '/js/script.js',
   '/js/landing.js',
   '/js/input-validation.js',
   '/js/pwa.js',
-  '/js/visitor-counter.js',
   '/js/pr-history.js',
   '/manifest.json',
   '/weightlifting/weightlifting.js',
@@ -48,9 +50,12 @@ const urlsToCache = [
   '/hero-wod/hero-wod.css',
   '/hero-wod/hero_data.js',
   '/search-wod/search-wod.css',
+  '/search-wod/search-wod.js',
+  '/search-wod/wod-data.js',
   '/random-wod/',
   '/random-wod/index.html',
   '/random-wod/random-wod.css',
+  '/random-wod/random-wod.js',
   '/erg/',
   '/erg/index.html',
   '/erg/erg.js',
@@ -68,9 +73,9 @@ const urlsToCache = [
   '/benchmark/benchmark.js',
   '/benchmark/benchmark.css',
   '/assets/favicon.svg',
-  '/assets/icon-192.svg',
-  '/assets/icon-512.svg',
-  '/assets/og-image.svg',
+  '/assets/icon-192.png',
+  '/assets/icon-512.png',
+  '/assets/apple-touch-icon.png',
   '/404.html'
 ];
 

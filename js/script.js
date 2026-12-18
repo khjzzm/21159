@@ -39,13 +39,7 @@ function convertWeight(weight, fromUnit, toUnit) {
  */
 function updateUnitDisplay() {
     document.querySelectorAll('.unit-display').forEach(span => {
-        // weightlifting.js에서는 소문자, 1rm.js에서는 그대로 사용
-        // 페이지별로 다르게 처리
-        if (window.location.pathname.includes('weightlifting.html')) {
-            span.textContent = currentUnit.toLowerCase();
-        } else {
-            span.textContent = currentUnit;
-        }
+        span.textContent = currentUnit;
     });
 }
 
@@ -67,20 +61,19 @@ function showToast(message) {
     }, 100);
 }
 
-// 백분율 계산 함수
-function calculatePercentage(value, total) {
-    return ((value / total) * 100).toFixed(1);
+// HTML 이스케이프
+function escapeHtml(str) {
+    var div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
 }
 
-// 공유 모달 관련 함수
-function showShareModal() {
-    var modal = document.getElementById('share-modal');
-    if (modal) modal.style.display = 'block';
-}
-
-function hideShareModal() {
-    var modal = document.getElementById('share-modal');
-    if (modal) modal.style.display = 'none';
+// 오프라인 안내 배너 (el: 배너로 바꿀 요소)
+function showOfflineBanner(el, msg) {
+    el.innerHTML = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l22 22M16.72 11.06A10.94 10.94 0 0119 12.55M5 12.55a10.94 10.94 0 015.17-2.39M10.71 5.05A16 16 0 0122.56 9M1.42 9a15.91 15.91 0 014.7-2.88M8.53 16.11a6 6 0 016.95 0M12 20h.01"/></svg>' +
+        '<strong>오프라인 상태입니다</strong>' + (msg || '인터넷 연결 후 다시 시도해주세요.');
+    el.className = 'offline-banner';
+    el.style.display = 'block';
 }
 
 // Web Share API 헬퍼
@@ -144,22 +137,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    window.addEventListener('click', function(event) {
-        var shareModal = document.getElementById('share-modal');
-        if (shareModal && event.target === shareModal) {
-            hideShareModal();
-        }
-    });
-
-    var printBtn = document.getElementById('print-btn');
-    if (printBtn) {
-        printBtn.addEventListener('click', function() {
-            window.print();
-            hideShareModal();
-        });
-    }
-
-    initSidebarNavigation();
     initSkipLink();
 });
 
@@ -179,193 +156,4 @@ function initSkipLink() {
     skipLink.className = 'skip-link';
     skipLink.textContent = '본문으로 건너뛰기';
     document.body.insertBefore(skipLink, document.body.firstChild);
-}
-
-// 사이드바 네비게이션 초기화
-function initSidebarNavigation() {
-    // HTML에 사이드바 구조 추가
-    const sidebarHTML = `
-        <div class="sidebar-overlay" id="sidebarOverlay"></div>
-        <nav class="sidebar-nav" id="sidebarNav" aria-label="모바일 메뉴" aria-hidden="true">
-            <div class="sidebar-header">
-                <span class="sidebar-title">21-15-9</span>
-                <button class="sidebar-close" id="sidebarClose" aria-label="메뉴 닫기">✕</button>
-            </div>
-            <div class="sidebar-content">
-                <div class="nav-group">
-                    <div class="nav-group-title">CrossFit</div>
-                    <a href="/crossfit-wod/" class="sidebar-nav-item">CrossFit Open</a>
-                    <a href="/hero-wod/" class="sidebar-nav-item">Hero & Tribute Workouts</a>
-                    <a href="/the-girls/" class="sidebar-nav-item">The Girls</a>
-                    <a href="/open-percentile/" class="sidebar-nav-item">Open Percentile</a>
-                    <a href="/benchmark/" class="sidebar-nav-item">Benchmark Stats</a>
-                </div>
-                <div class="nav-group">
-                    <div class="nav-group-title">WOD</div>
-                    <a href="/search-wod/" class="sidebar-nav-item">Search WOD</a>
-                    <a href="/random-wod/" class="sidebar-nav-item">Random WOD <span class="sidebar-highlight-badge">N</span></a>
-                    <a href="/timer/" class="sidebar-nav-item">Timer</a>
-                </div>
-                <div class="nav-group">
-                    <div class="nav-group-title">Calculator</div>
-                    <a href="/nsca/" class="sidebar-nav-item">NSCA 1RM</a>
-                    <a href="/convert/" class="sidebar-nav-item">LB / KG Converter</a>
-                    <a href="/plates/" class="sidebar-nav-item">Plate Calculator</a>
-                    <a href="/erg/" class="sidebar-nav-item">Erg Calculator</a>
-                </div>
-                <div class="nav-group">
-                    <div class="nav-group-title">Weightlifting</div>
-                    <a href="/weightlifting/" class="sidebar-nav-item">Lift Correlation</a>
-                    <a href="/weightlifting-record/" class="sidebar-nav-item">Weightlifting Record</a>
-                </div>
-                <nav class="sidebar-secondary" aria-label="Secondary">
-                    <ul>
-                        <li><a href="https://khjzzm.github.io/" target="_blank" rel="noopener" class="sidebar-ext-link">Blog</a></li>
-                        <li class="sidebar-sep" aria-hidden="true">|</li>
-                        <li><a href="https://github.com/khjzzm" target="_blank" rel="noopener" class="sidebar-ext-link">GitHub</a></li>
-                        <li class="sidebar-sep" aria-hidden="true">|</li>
-                        <li><a href="mailto:khjzzm@gmail.com" class="sidebar-ext-link">Mail</a></li>
-                    </ul>
-                </nav>
-            </div>
-        </nav>
-    `;
-
-    // 페이지에 사이드바 추가
-    document.body.insertAdjacentHTML('beforeend', sidebarHTML);
-
-    // 헤더에 햄버거 버튼 및 모바일 제목 추가
-    const headerContent = document.querySelector('.header-content');
-    if (headerContent) {
-        // 모바일 헤더 제목 - 21-15-9 (홈 링크)
-        const headerTitle = document.createElement('a');
-        headerTitle.className = 'header-title';
-        headerTitle.textContent = '21-15-9';
-        headerTitle.href = '/';
-        headerContent.insertBefore(headerTitle, headerContent.firstChild);
-
-        // 햄버거 버튼 (오른쪽, margin-left:auto)
-        const hamburgerButton = document.createElement('button');
-        hamburgerButton.className = 'hamburger-menu';
-        hamburgerButton.id = 'hamburgerMenu';
-        hamburgerButton.innerHTML = '☰';
-        hamburgerButton.setAttribute('aria-label', '메뉴 열기');
-        hamburgerButton.setAttribute('aria-expanded', 'false');
-        hamburgerButton.setAttribute('aria-controls', 'sidebarNav');
-        headerContent.appendChild(hamburgerButton);
-    }
-
-    // 현재 페이지에 맞는 active 상태 설정
-    setActiveSidebarItem();
-
-    // 이벤트 리스너 등록
-    const hamburgerMenu = document.getElementById('hamburgerMenu');
-    const sidebarOverlay = document.getElementById('sidebarOverlay');
-    const sidebarClose = document.getElementById('sidebarClose');
-    const sidebarNav = document.getElementById('sidebarNav');
-
-    if (hamburgerMenu) {
-        hamburgerMenu.addEventListener('click', toggleSidebar);
-    }
-
-    if (sidebarClose) {
-        sidebarClose.addEventListener('click', closeSidebar);
-    }
-
-    // ESC 키로 사이드바 닫기 + 포커스 트랩
-    document.addEventListener('keydown', function(e) {
-        if (!sidebarNav || !sidebarNav.classList.contains('open')) return;
-
-        if (e.key === 'Escape') {
-            closeSidebar();
-            return;
-        }
-
-        // 포커스 트랩: Tab 키를 사이드바 내부로 제한
-        if (e.key === 'Tab') {
-            const focusable = sidebarNav.querySelectorAll('a[href], button, input, [tabindex]:not([tabindex="-1"])');
-            const first = focusable[0];
-            const last = focusable[focusable.length - 1];
-
-            if (e.shiftKey) {
-                if (document.activeElement === first) {
-                    e.preventDefault();
-                    last.focus();
-                }
-            } else {
-                if (document.activeElement === last) {
-                    e.preventDefault();
-                    first.focus();
-                }
-            }
-        }
-    });
-}
-
-// 사이드바 토글
-function toggleSidebar() {
-    const sidebarNav = document.getElementById('sidebarNav');
-    const hamburger = document.getElementById('hamburgerMenu');
-    if (sidebarNav) {
-        const isOpen = sidebarNav.classList.toggle('open');
-        document.body.style.overflow = isOpen ? 'hidden' : '';
-        sidebarNav.setAttribute('aria-hidden', !isOpen);
-        if (hamburger) {
-            hamburger.innerHTML = isOpen ? '✕' : '☰';
-            hamburger.setAttribute('aria-expanded', isOpen);
-            hamburger.setAttribute('aria-label', isOpen ? '메뉴 닫기' : '메뉴 열기');
-        }
-        // 열릴 때 첫 번째 링크에 포커스
-        if (isOpen) {
-            const firstLink = sidebarNav.querySelector('.sidebar-nav-item');
-            if (firstLink) firstLink.focus();
-        }
-    }
-}
-
-// 사이드바 닫기
-function closeSidebar() {
-    const sidebarNav = document.getElementById('sidebarNav');
-    const hamburger = document.getElementById('hamburgerMenu');
-    if (sidebarNav) {
-        sidebarNav.classList.remove('open');
-        sidebarNav.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-        if (hamburger) {
-            hamburger.innerHTML = '☰';
-            hamburger.setAttribute('aria-expanded', 'false');
-            hamburger.setAttribute('aria-label', '메뉴 열기');
-            hamburger.focus();
-        }
-    }
-}
-
-// 현재 페이지에 맞는 사이드바 active 상태 설정
-function setActiveSidebarItem() {
-    const currentPath = window.location.pathname;
-    const sidebarItems = document.querySelectorAll('.sidebar-nav-item');
-
-    sidebarItems.forEach(item => {
-        const href = item.getAttribute('href');
-        let isActive = false;
-
-        // 정확한 경로 매칭
-        if (currentPath === '/' || currentPath === '/index.html') {
-            isActive = (href === '/');
-        } else {
-            // 경로 정규화 (끝의 슬래시 제거, index.html 제거)
-            const normalizedCurrent = currentPath.replace(/\/$/, '').replace('/index.html', '');
-            const normalizedHref = href.replace(/\/$/, '');
-
-            isActive = normalizedCurrent === normalizedHref;
-        }
-
-        if (isActive) {
-            item.classList.add('active');
-            item.setAttribute('aria-current', 'page');
-        } else {
-            item.classList.remove('active');
-            item.removeAttribute('aria-current');
-        }
-    });
 }

@@ -5,7 +5,7 @@ const YEARS = [2024, 2025, 2026];
 const DIVISIONS = [1, 2]; // 1=Male, 2=Female
 const EVENTS = [1, 2, 3];
 const PER_PAGE = 50;
-const DATA_DIR = path.join(__dirname, 'data');
+const DATA_DIR = path.join(__dirname, '..', 'open-percentile', 'data');
 
 const BASE_URL = 'https://c3po.crossfit.com/api/leaderboards/v2/competitions/open';
 

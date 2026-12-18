@@ -34,8 +34,8 @@
     <meta property="og:description" content="스내치, 클린앤저크, 스쿼트 등 웨이트리프팅 동작 간의 상관관계를 계산하는 전문 도구">
     <meta property="og:url" content="https://21-15-9.com/weightlifting">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="https://21-15-9.com/assets/og-image.svg">
-    <meta property="og:image:type" content="image/svg+xml">
+    <meta property="og:image" content="https://21-15-9.com/assets/og-image.png">
+    <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="21-15-9 웨이트리프팅 동작 계산기">
@@ -44,21 +44,21 @@
     <meta property="og:updated_time" content="2026-03-10T00:00:00+09:00">
     
     <!-- 카카오톡 최적화 -->
-    <meta property="og:image:secure_url" content="https://21-15-9.com/assets/og-image.svg">
-    <meta name="thumbnail" content="https://21-15-9.com/assets/og-image.svg">
+    <meta property="og:image:secure_url" content="https://21-15-9.com/assets/og-image.png">
+    <meta name="thumbnail" content="https://21-15-9.com/assets/og-image.png">
     
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="웨이트리프팅 동작 계산기 | 21-15-9">
     <meta name="twitter:description" content="스내치, 클린앤저크, 스쿼트 등 웨이트리프팅 동작 간의 상관관계를 계산하는 전문 도구">
-    <meta name="twitter:image" content="https://21-15-9.com/assets/og-image.svg">
+    <meta name="twitter:image" content="https://21-15-9.com/assets/og-image.png">
     <meta name="twitter:image:alt" content="21-15-9 웨이트리프팅 동작 계산기">
     
     <title>웨이트리프팅 동작 상관관계 | 21-15-9</title>
     
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-    <link rel="apple-touch-icon" href="/assets/favicon.svg">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
     
     <!-- PWA Manifest -->
     <link rel="manifest" href="/manifest.json">
@@ -68,9 +68,10 @@
     <meta name="apple-mobile-web-app-title" content="21-15-9">
     
     <link rel="canonical" href="https://21-15-9.com/weightlifting">
-    <link rel="stylesheet" href="/css/common.css?v=1773380465">
-    <link rel="stylesheet" href="/css/nav.css?v=1773380465">
-    <link rel="stylesheet" href="weightlifting.css?v=1773380465">
+    <link rel="stylesheet" href="/css/common.css?v=1797554635">
+    <link rel="stylesheet" href="/css/nav.css?v=1797554635">
+    <link rel="stylesheet" href="/css/lift-controls.css?v=1797554635">
+    <link rel="stylesheet" href="weightlifting.css?v=1797554635">
 
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -96,46 +97,9 @@
 </head>
 <body>
     <header class="header-container" role="banner">
-            <div class="header-content">
-                <nav class="nav-tabs" aria-label="메인 메뉴">
-                    <a href="/" class="nav-item">21-15-9</a>
-                    <div class="nav-mega-wrapper">
-                        <a href="/crossfit-wod/" class="nav-item nav-trigger">CrossFit</a>
-                        <a href="/search-wod/" class="nav-item nav-trigger">WOD</a>
-                        <a href="/convert/" class="nav-item nav-trigger">Calculator</a>
-                        <a href="/weightlifting/" class="nav-item nav-trigger active">Weightlifting</a>
-                        <div class="mega-menu">
-                            <div class="mega-col">
-                                <div class="mega-col-title">CrossFit</div>
-                                <a href="/crossfit-wod/" class="mega-item">CrossFit Open</a>
-                                <a href="/hero-wod/" class="mega-item">Hero & Tribute Workouts</a>
-                                <a href="/the-girls/" class="mega-item">The Girls</a>
-                                <a href="/open-percentile/" class="mega-item">Open Percentile</a>
-                                <a href="/benchmark/" class="mega-item">Benchmark Stats</a>
-                            </div>
-                            <div class="mega-col">
-                                <div class="mega-col-title">WOD</div>
-                                <a href="/search-wod/" class="mega-item">Search WOD</a>
-                                <a href="/random-wod/" class="mega-item mega-highlight">Random WOD<span class="mega-highlight-badge">new</span></a>
-                                <a href="/timer/" class="mega-item">Timer</a>
-                            </div>
-                            <div class="mega-col">
-                                <div class="mega-col-title">Calculator</div>
-                                <a href="/nsca/" class="mega-item">NSCA 1RM</a>
-                                <a href="/convert/" class="mega-item">LB / KG Converter</a>
-                                <a href="/plates/" class="mega-item">Plate Calculator</a>
-                                <a href="/erg/" class="mega-item">Erg Calculator</a>
-                            </div>
-                            <div class="mega-col">
-                                <div class="mega-col-title">Weightlifting</div>
-                                <a href="/weightlifting/" class="mega-item active">Lift Correlation</a>
-                                <a href="/weightlifting-record/" class="mega-item">Weightlifting Record</a>
-                            </div>
-                        </div>
-                    </div>
-                </nav>
-            </div>
-        </header>
+        <div class="header-content"></div>
+    </header>
+    <script src="/js/nav.js?v=1797554635"></script>
 
     <main class="wrapper" id="main-content">
         <div class="container">
@@ -308,11 +272,10 @@
                  (adsbygoogle = window.adsbygoogle || []).push({});
             </script>
         </div>
-    </main>    <script src="/js/script.js?v=1773380465"></script>
-    <script src="/js/pwa.js?v=1773380465"></script>
-    <script src="/js/visitor-counter.js?v=1773380465"></script>
-    <script src="/js/input-validation.js?v=1773380465"></script>
-    <script src="/js/pr-history.js?v=1773380465"></script>
-    <script src="weightlifting.js?v=1773380465"></script>
+    </main>    <script src="/js/script.js?v=1797554635"></script>
+    <script src="/js/pwa.js?v=1797554635"></script>
+    <script src="/js/input-validation.js?v=1797554635"></script>
+    <script src="/js/pr-history.js?v=1797554635"></script>
+    <script src="weightlifting.js?v=1797554635"></script>
 </body>
 </html> 

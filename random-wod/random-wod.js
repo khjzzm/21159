@@ -22,12 +22,6 @@ document.addEventListener('DOMContentLoaded', function () {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    function escapeHtml(str) {
-        var div = document.createElement('div');
-        div.textContent = str;
-        return div.innerHTML;
-    }
-
     function renderCard(wod) {
         var workoutText = wod.workout.join('\n').trim();
         var postedBy = (wod.posted_by && wod.posted_by.text) || '';
@@ -106,20 +100,12 @@ document.addEventListener('DOMContentLoaded', function () {
         showNext();
     }
 
-    function showOfflineBanner(msg) {
-        var errEl = document.getElementById('random-wod-error');
-        errEl.innerHTML = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l22 22M16.72 11.06A10.94 10.94 0 0119 12.55M5 12.55a10.94 10.94 0 015.17-2.39M10.71 5.05A16 16 0 0122.56 9M1.42 9a15.91 15.91 0 014.7-2.88M8.53 16.11a6 6 0 016.95 0M12 20h.01"/></svg>' +
-            '<strong>오프라인 상태입니다</strong>' + (msg || '인터넷 연결 후 다시 시도해주세요.');
-        errEl.className = 'offline-banner';
-        errEl.style.display = 'block';
-    }
-
     function fetchRandomWod(callback) {
         document.getElementById('random-wod-card').innerHTML = '';
         document.getElementById('random-wod-error').style.display = 'none';
 
         if (!navigator.onLine) {
-            showOfflineBanner();
+            showOfflineBanner(document.getElementById('random-wod-error'));
             return;
         }
 

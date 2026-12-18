@@ -11,95 +11,160 @@
   "lang": "ko",
   "icons": [
     {
-      "src": "/assets/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "/assets/icon-192.svg",
+      "src": "/assets/icon-192.png",
       "sizes": "192x192",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/assets/icon-512.svg",
+      "src": "/assets/icon-512.png",
       "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/favicon.svg",
+      "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     }
   ],
-  "categories": ["health", "fitness", "sports", "utilities"],
+  "categories": [
+    "health",
+    "fitness",
+    "sports",
+    "utilities"
+  ],
   "shortcuts": [
     {
       "name": "Timer",
       "short_name": "타이머",
       "description": "For Time, AMRAP, EMOM, TABATA 크로스핏 타이머",
-      "url": "/timer",
-      "icons": [{ "src": "/assets/favicon.svg", "sizes": "any" }]
+      "url": "/timer/",
+      "icons": [
+        {
+          "src": "/assets/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     },
     {
       "name": "Random WOD",
       "short_name": "Random WOD",
       "description": "오늘의 랜덤 크로스핏 워크아웃",
-      "url": "/random-wod",
-      "icons": [{ "src": "/assets/favicon.svg", "sizes": "any" }]
+      "url": "/random-wod/",
+      "icons": [
+        {
+          "src": "/assets/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     },
     {
       "name": "Search WOD",
       "short_name": "Search WOD",
       "description": "동작, 장비별 크로스핏 워크아웃 검색",
-      "url": "/search-wod",
-      "icons": [{ "src": "/assets/favicon.svg", "sizes": "any" }]
+      "url": "/search-wod/",
+      "icons": [
+        {
+          "src": "/assets/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     },
     {
       "name": "Plate Calculator",
       "short_name": "플레이트",
       "description": "올림픽 규격 바벨 플레이트 조합 계산기",
-      "url": "/plates",
-      "icons": [{ "src": "/assets/favicon.svg", "sizes": "any" }]
+      "url": "/plates/",
+      "icons": [
+        {
+          "src": "/assets/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     },
     {
       "name": "NSCA 1RM",
       "short_name": "1RM",
       "description": "NSCA 공식 기반 스쿼트, 벤치프레스, 데드리프트 1RM~10RM 최대중량 계산기",
-      "url": "/nsca",
-      "icons": [{ "src": "/assets/favicon.svg", "sizes": "any" }]
+      "url": "/nsca/",
+      "icons": [
+        {
+          "src": "/assets/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     },
     {
       "name": "LB / KG Converter",
       "short_name": "변환기",
       "description": "파운드와 킬로그램 무게 단위 변환기",
-      "url": "/convert",
-      "icons": [{ "src": "/assets/favicon.svg", "sizes": "any" }]
+      "url": "/convert/",
+      "icons": [
+        {
+          "src": "/assets/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     },
     {
       "name": "Erg Calculator",
       "short_name": "Erg Calc",
       "description": "로잉, 어썰트바이크, 스키에르그 페이스 & 칼로리 계산기",
-      "url": "/erg",
-      "icons": [{ "src": "/assets/favicon.svg", "sizes": "any" }]
+      "url": "/erg/",
+      "icons": [
+        {
+          "src": "/assets/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     },
     {
       "name": "Open Percentile",
       "short_name": "Percentile",
       "description": "크로스핏 오픈 점수 한국 상위 퍼센타일 계산기",
-      "url": "/open-percentile",
-      "icons": [{ "src": "/assets/favicon.svg", "sizes": "any" }]
+      "url": "/open-percentile/",
+      "icons": [
+        {
+          "src": "/assets/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     },
     {
       "name": "CrossFit Open",
       "short_name": "오픈",
       "description": "2011년부터 2026년까지 크로스핏 오픈 워크아웃 전체 아카이브",
-      "url": "/crossfit-wod",
-      "icons": [{ "src": "/assets/favicon.svg", "sizes": "any" }]
+      "url": "/crossfit-wod/",
+      "icons": [
+        {
+          "src": "/assets/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     },
     {
       "name": "Benchmark Stats",
       "short_name": "Benchmark",
       "description": "크로스핏 벤치마크 개인 기록 관리",
-      "url": "/benchmark",
-      "icons": [{ "src": "/assets/favicon.svg", "sizes": "any" }]
+      "url": "/benchmark/",
+      "icons": [
+        {
+          "src": "/assets/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }

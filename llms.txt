@@ -29,6 +29,11 @@
 - 레벨별 목표 시간 (Beginner / Intermediate / Advanced / Elite)
 - 남녀별 레벨 기준 분리
 
+### Benchmark Stats
+- URL: https://21-15-9.com/benchmark/
+- CrossFit Games 선수 프로필 기준 벤치마크 개인 기록 관리
+- Strength, Rep Max, Gymnastics, Cardio, WOD 카테고리
+
 ### NSCA 1RM Calculator
 - URL: https://21-15-9.com/nsca/
 - NSCA 공식 기반 1RM~10RM 최대중량 추정

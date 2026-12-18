@@ -79,6 +79,11 @@
 - Concept2 공식 기반 체중 보정 칼로리 표시
 - 장비별 독립 패널 및 실시간 계산
 
+### 📝 Benchmark Stats
+- CrossFit Games 선수 프로필 기준 벤치마크 개인 기록 관리
+- Strength / Rep Max / Gymnastics / Cardio / WOD 카테고리 및 검색
+- 기록 localStorage 저장 및 공유
+
 ### 🔍 Search WOD
 - 동작, 장비별 크로스핏 워크아웃 검색
 - 필터 조합으로 원하는 WOD 찾기
@@ -96,12 +101,6 @@
 - Service Worker 기반 오프라인 캐싱
 - 오프라인/온라인 상태 감지 및 알림
 
-### 👥 방문자수 추적 시스템
-- 실시간 오늘 방문자수 및 총 방문자수 표시
-- 30분 세션 타임아웃으로 중복 방문 방지
-- Google Analytics 4 연동 상세 분석
-- LocalStorage 기반 클라이언트 사이드 추적
-
 ### 🚫 404 페이지
 - CrossFit 테마 디자인으로 브랜드 일관성 유지
 - 메인 페이지 및 인기 페이지 바로가기 제공
@@ -111,7 +110,7 @@
 - HTML5
 - CSS3 (반응형 디자인)
 - JavaScript (ES6+)
-- Google Analytics 4
+- Google Analytics 4, Google AdSense
 - PWA (Service Worker)
 
 ## 설치 및 실행
@@ -121,9 +120,27 @@
 git clone https://github.com/khjzzm/21159.git
 ```
 
-2. 웹 서버 실행
-- 로컬 웹 서버를 사용하여 프로젝트 실행
-- 또는 `index.html` 파일을 브라우저에서 직접 열기
+2. 로컬 웹 서버 실행 (절대 경로를 사용하므로 `index.html`을 직접 열면 동작하지 않습니다)
+```bash
+npx serve .
+# 또는
+python -m http.server 8000
+```
+
+## 배포
+
+GitHub Pages로 배포합니다. CSS/JS를 수정했다면 푸시 전에 캐시 버전을 갱신하세요.
+
+```bash
+node tools/bump-version.js          # HTML의 ?v= 와 sw.js CACHE_NAME(patch) 갱신
+node tools/bump-version.js minor    # minor 버전 증가
+node tools/bump-version.js --check  # sw.js 프리캐시 누락만 검사
+```
+
+- 메뉴 항목 추가/변경: `js/nav.js`의 `MENU` 한 곳만 수정 (헤더 메가메뉴와 모바일 사이드바에 함께 반영)
+- 새 페이지 추가 시: `sw.js` 프리캐시 목록, `sitemap.xml`, `llms.txt`, `manifest.json`도 함께 갱신
+- OG 이미지/아이콘 PNG는 `assets/`의 SVG 원본을 래스터화한 것 (SVG 수정 시 PNG도 다시 생성)
+- 오픈 퍼센타일 데이터 갱신: `node tools/fetch-open-data.js`
 
 ## 브라우저 지원
 
@@ -141,69 +158,37 @@ git clone https://github.com/khjzzm/21159.git
 ├── sw.js                   # Service Worker (오프라인 캐싱)
 ├── manifest.json           # PWA 매니페스트
 ├── css/                    # 공통 스타일
-│   ├── common.css          # 변수, 리셋, 기본 요소
-│   ├── nav.css             # 네비게이션 및 사이드바
-│   └── index.css           # 랜딩 페이지
+│   ├── common.css          # 변수, 리셋, 기본 요소, 토스트, PWA 버튼
+│   ├── nav.css             # 헤더 메가메뉴 및 사이드바
+│   ├── index.css           # 랜딩 페이지
+│   ├── 404.css             # 404 페이지
+│   └── lift-controls.css   # nsca/, weightlifting/ 공통 컨트롤
 ├── js/                     # 공통 스크립트
-│   ├── script.js           # 단위 변환, 토스트, 사이드바
+│   ├── nav.js              # 메뉴 정의(MENU), 헤더/사이드바 렌더링
+│   ├── script.js           # 단위 변환, 토스트, 공유, 공통 유틸
 │   ├── landing.js          # 랜딩 페이지 애니메이션
 │   ├── input-validation.js # 입력 필드 유효성 검사
-│   ├── pwa.js              # PWA 설치 프롬프트, 업데이트 알림
-│   └── visitor-counter.js  # 방문자수 추적
-├── assets/                 # 이미지 및 아이콘
-│   ├── favicon.svg         # 파비콘
-│   ├── icon-192.svg        # PWA 아이콘 192x192
-│   ├── icon-512.svg        # PWA 아이콘 512x512
-│   └── og-image.svg        # Open Graph 이미지
+│   ├── pr-history.js       # PR 기록 저장/조회 (nsca, weightlifting)
+│   └── pwa.js              # SW 등록, 설치 프롬프트, 업데이트 알림
+├── assets/                 # 아이콘 및 OG 이미지 (SVG 원본 + PNG)
+├── img/                    # 랜딩 페이지 배경 이미지 (WebP)
+├── tools/                  # 개발용 Node 스크립트 (사이트에서 사용하지 않음)
+│   ├── bump-version.js     # 캐시 버전 갱신 + 프리캐시 검사
+│   └── fetch-open-data.js  # 오픈 리더보드 데이터 수집
 ├── weightlifting/          # 웨이트리프팅 동작 상관관계
-│   ├── index.html
-│   ├── weightlifting.js
-│   └── weightlifting.css
 ├── nsca/                   # NSCA 기반 1RM 최대중량
-│   ├── index.html
-│   ├── 1rm.js
-│   └── 1rm.css
 ├── convert/                # LB / KG Converter
-│   ├── index.html
-│   ├── convert.js
-│   └── convert.css
 ├── plates/                 # Plate Calculator
-│   ├── index.html
-│   ├── plates.js
-│   └── plates.css
-├── crossfit-wod/           # CrossFit Open 워크아웃 아카이브
-│   ├── index.html
-│   ├── open.js
-│   └── open.css
-├── hero-wod/               # Hero & Tribute Workouts
-│   ├── index.html
-│   ├── hero-wod.js
-│   ├── hero-wod.css
-│   └── hero_data.js
-├── weightlifting-record/  # Weightlifting Record
-│   ├── index.html
-│   ├── records.js
-│   └── records.css
-├── timer/                  # 크로스핏 타이머
-│   ├── index.html
-│   ├── timer.js
-│   └── timer.css
-├── the-girls/              # The Girls 벤치마크 WOD
-│   ├── index.html
-│   ├── the-girls.js
-│   └── the-girls.css
-├── open-percentile/        # 오픈 퍼센타일 계산기
-│   ├── index.html
-│   ├── percentile.js
-│   └── percentile.css
 ├── erg/                    # Erg Calculator
-│   ├── index.html
-│   ├── erg.js
-│   └── erg.css
-├── search-wod/             # Search WOD
-│   ├── index.html
-│   └── search-wod.css
-└── random-wod/             # Random WOD
-    ├── index.html
-    └── random-wod.css
+├── crossfit-wod/           # CrossFit Open 워크아웃 아카이브
+├── hero-wod/               # Hero & Tribute Workouts (hero_data.js)
+├── the-girls/              # The Girls 벤치마크 WOD
+├── open-percentile/        # 오픈 퍼센타일 계산기 (data/*.json)
+├── benchmark/              # Benchmark Stats
+├── search-wod/             # Search WOD (wod-data.js)
+├── random-wod/             # Random WOD
+├── weightlifting-record/   # Weightlifting Record
+└── timer/                  # 크로스핏 타이머
 ```
+
+각 페이지 폴더는 `index.html` + 전용 CSS/JS로 구성됩니다.

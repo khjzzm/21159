@@ -383,19 +383,19 @@
 
 /* PERCENTILE */
 .showcase-section:nth-child(2)::before {
-    background-image: url('/img/bg-percentile.jpg');
+    background-image: url('/img/bg-percentile.webp');
     opacity: 0.1;
 }
 
 /* CROSSFIT ARCHIVE */
 .showcase-section:nth-child(3)::before {
-    background-image: url('/img/bg-crossfit.jpeg');
+    background-image: url('/img/bg-crossfit.webp');
     opacity: 0.1;
 }
 
 /* WOD */
 .showcase-section:nth-child(4)::before {
-    background-image: url('/img/bg-wod.jpg');
+    background-image: url('/img/bg-wod.webp');
     opacity: 0.1;
 }
 
@@ -407,7 +407,7 @@
 
 /* WEIGHTLIFTING */
 .showcase-section:nth-child(6)::before {
-    background-image: url('/img/bg-weightlifting.jpg');
+    background-image: url('/img/bg-weightlifting.webp');
     opacity: 0.1;
 }
 

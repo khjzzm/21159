@@ -38,12 +38,11 @@ function showInstallPrompt() {
 
     const wrap = document.createElement('div');
     wrap.id = 'pwa-install-btn';
-    wrap.style.cssText = 'position:fixed;bottom:20px;right:20px;z-index:1000;';
+    wrap.className = 'pwa-install';
 
     const btn = document.createElement('button');
     btn.textContent = '앱 설치';
     btn.className = 'pwa-install-button';
-    btn.style.cssText = 'background:#e0fd53;color:#1a1a1a;border:none;border-radius:25px;padding:12px 20px;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 4px 12px rgba(224,253,83,0.3);transition:all 0.3s ease;';
 
     btn.addEventListener('click', async () => {
         if (!deferredPrompt) return;
@@ -55,7 +54,8 @@ function showInstallPrompt() {
 
     const closeBtn = document.createElement('button');
     closeBtn.textContent = '✕';
-    closeBtn.style.cssText = 'position:absolute;top:-6px;right:-6px;background:#333;color:#999;border:none;border-radius:50%;width:18px;height:18px;font-size:10px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;';
+    closeBtn.className = 'pwa-install-close';
+    closeBtn.setAttribute('aria-label', '닫기');
     closeBtn.addEventListener('click', (e) => { e.stopPropagation(); hideInstallPrompt(); });
 
     wrap.appendChild(btn);
@@ -75,7 +75,6 @@ function showUpdateNotification() {
     const btn = document.createElement('button');
     btn.textContent = '새 버전 업데이트';
     btn.className = 'pwa-update-button';
-    btn.style.cssText = 'position:fixed;top:80px;right:20px;background:#28a745;color:white;border:none;border-radius:20px;padding:8px 16px;font-size:12px;cursor:pointer;z-index:1001;animation:slideIn 0.3s ease;';
 
     btn.addEventListener('click', () => window.location.reload());
     document.body.appendChild(btn);
