@@ -1,9 +1,11 @@
 document.addEventListener('DOMContentLoaded', function() {
     generateKoreanTables();
-    generateAmateurTables();
+    generateSimpleTables('am', WEIGHTLIFTING_RECORDS.amateur);
+    generateSimpleTables('wr', WEIGHTLIFTING_RECORDS.world, { world: true });
     initRecordTypeTabs();
     initKoreanFilters();
-    initAmateurFilters();
+    initGenderFilter('amGender', 'amateur-section', 'am');
+    initGenderFilter('wrGender', 'world-section', 'wr');
     applyRowClasses();
 });
 
@@ -20,6 +22,12 @@ function initRecordTypeTabs() {
             });
             document.getElementById(btn.dataset.type + '-section').classList.add('active');
         });
+    });
+
+    // 주소의 #world, #amateur 로 탭을 바로 열 수 있다
+    var hashType = location.hash.slice(1);
+    document.querySelectorAll('.record-type-btn').forEach(function(btn) {
+        if (btn.dataset.type === hashType) btn.click();
     });
 }
 
@@ -55,19 +63,19 @@ function initKoreanFilters() {
     });
 }
 
-// ========== Amateur Record Filters ==========
-function initAmateurFilters() {
-    document.querySelectorAll('.segment-btn[data-am-gender]').forEach(function(btn) {
+// ========== Gender Filter (동호인기록, 세계기록) ==========
+// dataKey: 버튼의 dataset 키 (amGender ↔ data-am-gender), prefix: 표 컨테이너 id 접두사
+function initGenderFilter(dataKey, sectionId, prefix) {
+    var attr = dataKey.replace(/[A-Z]/g, function(c) { return '-' + c.toLowerCase(); });
+    var buttons = document.querySelectorAll('.segment-btn[data-' + attr + ']');
+    buttons.forEach(function(btn) {
         btn.addEventListener('click', function() {
-            document.querySelectorAll('.segment-btn[data-am-gender]').forEach(function(b) {
-                b.classList.remove('active');
-            });
+            buttons.forEach(function(b) { b.classList.remove('active'); });
             btn.classList.add('active');
-            var gender = btn.dataset.amGender;
-            document.querySelectorAll('#amateur-section .records-section').forEach(function(sec) {
+            document.querySelectorAll('#' + sectionId + ' .records-section').forEach(function(sec) {
                 sec.classList.remove('active');
             });
-            document.getElementById('am-' + gender + '-records').classList.add('active');
+            document.getElementById(prefix + '-' + btn.dataset[dataKey] + '-records').classList.add('active');
         });
     });
 }
@@ -91,16 +99,19 @@ function generateKoreanTables() {
     });
 }
 
-function generateAmateurTables() {
+// 성별 표만 있는 기록 (동호인기록, 세계기록)
+function generateSimpleTables(prefix, tables, options) {
     ['men', 'women'].forEach(function(gender) {
         var div = document.createElement('div');
         div.className = 'table-container';
-        div.innerHTML = generateRecordTable(WEIGHTLIFTING_RECORDS.amateur[gender]);
-        document.getElementById('am-' + gender + '-records').appendChild(div);
+        div.innerHTML = generateRecordTable(tables[gender], options);
+        document.getElementById(prefix + '-' + gender + '-records').appendChild(div);
     });
 }
 
-function generateRecordTable(table) {
+// options.world: 소속 대신 국가를 표시하고 생년 열을 뺀다
+function generateRecordTable(table, options) {
+    var isWorld = !!(options && options.world);
     var lifts = [
         { key: 'snatch', name: '인상', cls: 'lift-snatch', recordCls: 'snatch' },
         { key: 'cj', name: '용상', cls: 'lift-cj', recordCls: 'clean-jerk' },
@@ -110,7 +121,8 @@ function generateRecordTable(table) {
     var html = '<p class="records-asof">' + escapeHtml(table.asOf) + ' 기준</p>';
     html += '<table class="records-table"><thead><tr>';
     html += '<th>체급</th><th>종목</th><th>기록</th><th>성명</th>';
-    html += '<th>소속</th><th>생년</th><th>수립대회</th><th>수립일</th>';
+    html += '<th>' + (isWorld ? '국가' : '소속') + '</th>' + (isWorld ? '' : '<th>생년</th>');
+    html += '<th>수립대회</th><th>수립일</th>';
     html += '</tr></thead><tbody>';
 
     table.classes.forEach(function(weightClass) {
@@ -130,7 +142,7 @@ function generateRecordTable(table) {
             html += '<td class="' + lift.recordCls + '">' + rec[0] + '</td>';
             html += '<td class="athlete">' + (isStandard ? '기준기록' : cell(1)) + '</td>';
             html += '<td class="affiliation">' + cell(2) + '</td>';
-            html += '<td class="birth-year">' + cell(3) + '</td>';
+            if (!isWorld) html += '<td class="birth-year">' + cell(3) + '</td>';
             html += '<td class="competition">' + cell(4) + '</td>';
             html += '<td class="date">' + cell(5) + '</td>';
             html += '</tr>';

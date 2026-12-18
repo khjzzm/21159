@@ -24,12 +24,12 @@
 
     <meta name="google-site-verification" content="hIQZKOIVsdm5-LaQ_C8z2D_3Cd7BJeeAjin0nF3FmWc">
     <title>역도 기록 | 21-15-9</title>
-    <meta name="description" content="역도 한국기록, 동호인기록 - 인상, 용상, 합계 기록과 선수 정보">
-    <meta name="keywords" content="역도, 한국기록, 동호인기록, 인상, 용상, 합계, 웨이트리프팅">
+    <meta name="description" content="역도 한국기록, 세계기록, 동호인기록 - 인상, 용상, 합계 기록과 선수 정보">
+    <meta name="keywords" content="역도, 한국기록, 세계기록, 동호인기록, 인상, 용상, 합계, 웨이트리프팅">
 
     <!-- Open Graph -->
     <meta property="og:title" content="역도 기록 | 21-15-9">
-    <meta property="og:description" content="역도 한국기록, 동호인기록 현황 - 인상, 용상, 합계 기록과 선수 정보">
+    <meta property="og:description" content="역도 한국기록, 세계기록, 동호인기록 현황 - 인상, 용상, 합계 기록과 선수 정보">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://21-15-9.com/weightlifting-record/">
     <meta property="og:image" content="https://21-15-9.com/assets/og-image.png">
@@ -40,7 +40,7 @@
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="역도 기록 | 21-15-9">
-    <meta name="twitter:description" content="역도 한국기록, 동호인기록 - 인상, 용상, 합계 기록과 선수 정보">
+    <meta name="twitter:description" content="역도 한국기록, 세계기록, 동호인기록 - 인상, 용상, 합계 기록과 선수 정보">
     <meta name="twitter:image" content="https://21-15-9.com/assets/og-image.png">
 
     <!-- Favicon -->
@@ -48,9 +48,9 @@
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="/css/common.css?v=1797556008">
-    <link rel="stylesheet" href="/css/nav.css?v=1797556008">
-    <link rel="stylesheet" href="records.css?v=1797556008">
+    <link rel="stylesheet" href="/css/common.css?v=1797556395">
+    <link rel="stylesheet" href="/css/nav.css?v=1797556395">
+    <link rel="stylesheet" href="records.css?v=1797556395">
 
     <!-- PWA Manifest -->
     <link rel="manifest" href="/manifest.json">
@@ -85,18 +85,19 @@
     <header class="header-container" role="banner">
         <div class="header-content"></div>
     </header>
-    <script src="/js/nav.js?v=1797556008"></script>
+    <script src="/js/nav.js?v=1797556395"></script>
 
     <main class="wrapper" id="main-content">
         <div class="container">
             <div class="page-header">
                 <h1>Weightlifting Records</h1>
-                <p>한국기록 · 동호인기록</p>
+                <p>한국기록 · 세계기록 · 동호인기록</p>
             </div>
 
             <!-- Record Type Tabs -->
             <div class="record-type-tabs">
                 <button class="record-type-btn active" data-type="korean">한국기록</button>
+                <button class="record-type-btn" data-type="world">세계기록</button>
                 <button class="record-type-btn" data-type="amateur">동호인기록</button>
             </div>
 
@@ -118,6 +119,18 @@
                 <div id="kr-women-records" class="records-section"></div>
             </div>
 
+            <!-- ========== 세계기록 ========== -->
+            <div class="record-type-section" id="world-section">
+                <div class="filter-bar">
+                    <div class="segment-control">
+                        <button class="segment-btn active" data-wr-gender="men">남자</button>
+                        <button class="segment-btn" data-wr-gender="women">여자</button>
+                    </div>
+                </div>
+                <div id="wr-men-records" class="records-section active"></div>
+                <div id="wr-women-records" class="records-section"></div>
+            </div>
+
             <!-- ========== 동호인기록 ========== -->
             <div class="record-type-section" id="amateur-section">
                 <div class="filter-bar">
@@ -130,7 +143,7 @@
                 <div id="am-women-records" class="records-section"></div>
             </div>
 
-            <p class="records-note">출처: <a href="http://www.weightlifting.or.kr/" target="_blank" rel="noopener">대한역도연맹</a> 한국기록표(2026.12.17) · 동호인기록표(2026.12.01). 소속은 수립 당시 소속이며, 학교 뒤 숫자는 학년입니다. <span class="standard-label">기준기록</span>은 2026년 체급 개편으로 정해진 기준으로, 아직 수립자가 없는 기록입니다. 동호인기록은 대한역도연맹 주최대회 기록만 인정됩니다.</p>
+            <p class="records-note">출처: <a href="http://www.weightlifting.or.kr/" target="_blank" rel="noopener">대한역도연맹</a> 한국기록표(2026.12.17) · 동호인기록표(2026.12.01). 소속은 수립 당시 소속이며, 학교 뒤 숫자는 학년입니다. <span class="standard-label">기준기록</span>은 2026년 체급 개편으로 정해진 기준으로, 아직 수립자가 없는 기록입니다. 동호인기록은 대한역도연맹 주최대회 기록만 인정됩니다. 세계기록은 2026년 8월 IWF 체급 개편 이후 기록으로, 위키백과의 IWF 세계기록 목록을 2026.12.18에 확인한 내용입니다.</p>
 
         </div>
         <!-- 컨텐츠 하단 광고 -->
@@ -150,9 +163,9 @@
     <!-- Toast Container -->
     <div id="toast-container"></div>
 
-    <!-- Scripts -->    <script src="/js/script.js?v=1797556008"></script>
-    <script src="/js/pwa.js?v=1797556008"></script>
-    <script src="records-data.js?v=1797556008"></script>
-    <script src="records.js?v=1797556008"></script>
+    <!-- Scripts -->    <script src="/js/script.js?v=1797556395"></script>
+    <script src="/js/pwa.js?v=1797556395"></script>
+    <script src="records-data.js?v=1797556395"></script>
+    <script src="records.js?v=1797556395"></script>
 </body>
 </html>

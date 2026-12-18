@@ -61,7 +61,7 @@
 
 ### Weightlifting Record
 - URL: https://21-15-9.com/weightlifting-record/
-- 대한역도연맹 한국기록(일반/주니어/학생/중학생) 및 동호인기록
+- 대한역도연맹 한국기록(일반/주니어/학생/중학생), IWF 세계기록, 동호인기록
 - 남녀 체급별 인상(Snatch), 용상(Clean & Jerk), 합계(Total)
 
 ### Search WOD
