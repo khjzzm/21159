@@ -1,21 +1,207 @@
-(function() {
-    var wrapper = document.querySelector('.landing-wrapper');
-    if (!wrapper) return;
+/**
+ * 랜딩 페이지 스크롤 연출
+ *
+ * - [data-track] 구간마다 스크롤 진행률(0~1)을 CSS 변수 --p 로,
+ *   구간이 화면에 들어오는 정도(0~1)를 --e 로 넣는다.
+ *   실제 움직임(확대, 페이드, 가로 이동)은 css/index.css 가 --p 로 계산한다.
+ * - [data-scrub] 숫자는 진행률에 맞춰 값이 바뀐다 (무게, 퍼센트, 타이머).
+ * - [data-count] 숫자는 화면에 들어올 때 한 번 올라간다.
+ * - "움직임 줄이기" 설정이거나 sticky 미지원이면 고정 연출 없이 정적으로 보여 준다.
+ */
+(function () {
+    var root = document.documentElement;
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var canPin = window.CSS && CSS.supports && (CSS.supports('position', 'sticky') || CSS.supports('position', '-webkit-sticky'));
+    var scrolly = !reduceMotion && canPin;
 
-    // reveal 애니메이션
-    var observer = new IntersectionObserver(function(entries) {
-        entries.forEach(function(entry) {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-            }
+    function clamp01(v) {
+        return v < 0 ? 0 : v > 1 ? 1 : v;
+    }
+
+    // ---------- 선언문: 단어 단위로 쪼개기 ----------
+    var noSpaces = window.I18N && (I18N.lang === 'ja' || I18N.lang === 'zh');
+    document.querySelectorAll('[data-words]').forEach(function (el) {
+        if (window.I18N) I18N.apply(el);
+        var index = 0;
+        // 강조(<span class="accent">)는 유지하면서 텍스트 노드만 단어로 나눈다
+        Array.prototype.slice.call(el.childNodes).forEach(function (node) {
+            var isAccent = node.nodeType === 1;
+            var text = node.textContent;
+            var frag = document.createDocumentFragment();
+            (noSpaces ? text.match(/[\s]+|[^\s、。，．,.]{1,2}[、。，．,.]?/g) || [] : text.split(/(\s+)/)).forEach(function (part) {
+                if (!part) return;
+                if (/^\s+$/.test(part)) {
+                    frag.appendChild(document.createTextNode(' '));
+                    return;
+                }
+                var span = document.createElement('span');
+                span.className = isAccent ? 'w accent' : 'w';
+                span.style.setProperty('--i', index++);
+                span.textContent = part;
+                frag.appendChild(span);
+            });
+            el.replaceChild(frag, node);
         });
-    }, { root: wrapper, threshold: 0.15 });
-    document.querySelectorAll('.reveal, .reveal-from-left, .reveal-from-right').forEach(function(el) {
-        observer.observe(el);
+        el.style.setProperty('--n', index);
     });
-    setTimeout(function() {
-        document.querySelectorAll('.hero-content .reveal').forEach(function(el) {
-            el.classList.add('visible');
+
+    // ---------- 퍼센타일 점 100개 ----------
+    document.querySelectorAll('[data-people]').forEach(function (el) {
+        var me = Number(el.getAttribute('data-people'));
+        var html = '';
+        for (var i = 0; i < 100; i++) {
+            html += '<i style="--i:' + i + '"' + (i === me ? ' class="me"' : '') + '></i>';
+        }
+        el.innerHTML = html;
+    });
+
+    // ---------- 화면에 들어올 때: 떠오르기 + 숫자 카운트 ----------
+    function formatNumber(value, decimals) {
+        return value.toLocaleString('ko-KR', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    }
+
+    function countUp(el) {
+        var target = Number(el.getAttribute('data-count'));
+        if (reduceMotion) return; // HTML에 이미 최종 값이 들어 있다
+        var start = null;
+        var duration = 1400;
+        function frame(now) {
+            if (start === null) start = now;
+            var t = clamp01((now - start) / duration);
+            var eased = 1 - Math.pow(1 - t, 3);
+            el.textContent = formatNumber(Math.round(target * eased), 0);
+            if (t < 1) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+    }
+
+    if ('IntersectionObserver' in window) {
+        var seen = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                var el = entry.target;
+                el.classList.add('in');
+                if (el.hasAttribute('data-count')) countUp(el);
+                seen.unobserve(el);
+            });
+        }, { threshold: 0.25 });
+        document.querySelectorAll('.rv, [data-count]').forEach(function (el) { seen.observe(el); });
+    } else {
+        document.querySelectorAll('.rv').forEach(function (el) { el.classList.add('in'); });
+    }
+
+    if (!scrolly) return;
+    root.classList.add('scrolly');
+
+    // ---------- 스크롤 진행률 ----------
+    var tracks = Array.prototype.slice.call(document.querySelectorAll('[data-track]')).map(function (el) {
+        return {
+            el: el,
+            top: 0,
+            height: 0,
+            progress: -1,
+            rail: el.querySelector('.rail'),
+            scrubs: Array.prototype.slice.call(el.querySelectorAll('[data-scrub]')).map(parseScrub)
+        };
+    });
+
+    /**
+     * data-scrub 형식
+     *   "steps:0=20,0.21=70,0.36=110"  → 진행률이 기준을 넘을 때마다 값이 바뀐다
+     *   "range:100>8.3@0.12-0.72:1"    → 구간 안에서 100 → 8.3 으로 보간 (소수 1자리)
+     *   "clock:0>1275@0.1-0.75"        → 초를 mm:ss 로 표시
+     */
+    function parseScrub(el) {
+        var spec = el.getAttribute('data-scrub');
+        var kind = spec.slice(0, spec.indexOf(':'));
+        var body = spec.slice(kind.length + 1);
+
+        if (kind === 'steps') {
+            var steps = body.split(',').map(function (pair) {
+                var parts = pair.split('=');
+                return { at: Number(parts[0]), value: parts[1] };
+            });
+            return { el: el, last: null, value: function (p) {
+                var out = steps[0].value;
+                for (var i = 0; i < steps.length; i++) if (p >= steps[i].at) out = steps[i].value;
+                return out;
+            } };
+        }
+
+        var m = body.match(/^([\d.]+)>([\d.]+)@([\d.]+)-([\d.]+)(?::(\d+))?$/);
+        var from = Number(m[1]), to = Number(m[2]), a = Number(m[3]), b = Number(m[4]);
+        var decimals = Number(m[5] || 0);
+        return { el: el, last: null, value: function (p) {
+            var v = from + (to - from) * clamp01((p - a) / (b - a));
+            if (kind === 'clock') {
+                var s = Math.round(v);
+                var mm = Math.floor(s / 60), ss = s % 60;
+                return (mm < 10 ? '0' : '') + mm + ':' + (ss < 10 ? '0' : '') + ss;
+            }
+            return formatNumber(v, decimals);
+        } };
+    }
+
+    function measure() {
+        var scrollY = window.pageYOffset;
+        tracks.forEach(function (t) {
+            var rect = t.el.getBoundingClientRect();
+            t.top = rect.top + scrollY;
+            t.height = rect.height;
+            if (t.rail) {
+                // 가로 갤러리: 마지막 카드가 화면 안에 들어올 만큼만 이동
+                var shift = Math.max(0, t.rail.scrollWidth - window.innerWidth);
+                t.el.style.setProperty('--shift', shift + 'px');
+            }
+            t.progress = -1;
         });
-    }, 100);
+    }
+
+    function update() {
+        ticking = false;
+        var scrollY = window.pageYOffset;
+        var vh = window.innerHeight;
+        tracks.forEach(function (t) {
+            var span = t.height - vh;
+            var raw = span > 0 ? (scrollY - t.top) / span : (scrollY >= t.top ? 1 : 0);
+            // 화면 근처에 있을 때만 합성 레이어 힌트를 준다
+            t.el.classList.toggle('is-active', scrollY + vh > t.top - vh && scrollY < t.top + t.height + vh);
+
+            // --e: 구간 윗변이 화면 아래 끝(0)에서 위 끝(1)까지 올라온 정도
+            var e = Math.round(clamp01((scrollY + vh - t.top) / vh) * 1000) / 1000;
+            if (e !== t.enter) {
+                t.enter = e;
+                t.el.style.setProperty('--e', e);
+            }
+
+            var p = Math.round(clamp01(raw) * 2000) / 2000;
+            if (p === t.progress) return;
+            t.progress = p;
+            t.el.style.setProperty('--p', p);
+            t.scrubs.forEach(function (s) {
+                var text = s.value(p);
+                if (text !== s.last) {
+                    s.last = text;
+                    s.el.textContent = text;
+                }
+            });
+        });
+    }
+
+    var ticking = false;
+    function requestUpdate() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(update);
+    }
+
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', function () { measure(); requestUpdate(); });
+    window.addEventListener('load', function () { measure(); requestUpdate(); });
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () { measure(); requestUpdate(); });
+    }
+
+    measure();
+    update();
 })();

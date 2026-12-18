@@ -1,36 +1,45 @@
 /* =========================
+   Fonts (자체 호스팅, SIL Open Font License)
+   제목·메뉴·숫자: Barlow Condensed / 작은 라벨: Roboto Mono / 본문: Pretendard
+========================= */
+@font-face { font-family: 'Barlow Condensed'; font-weight: 500; font-style: normal; font-display: swap; src: url('/assets/fonts/barlow-condensed-500.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 600; font-style: normal; font-display: swap; src: url('/assets/fonts/barlow-condensed-600.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 700; font-style: normal; font-display: swap; src: url('/assets/fonts/barlow-condensed-700.woff2') format('woff2'); }
+@font-face { font-family: 'Roboto Mono'; font-weight: 700; font-style: normal; font-display: swap; src: url('/assets/fonts/roboto-mono-700.woff2') format('woff2'); }
+
+/* =========================
    CSS Variables & Color Themes
 ========================= */
 :root {
     /* Dark Theme - CrossFit Games Style */
-    --bg-primary: #17171c;
-    --bg-secondary: #1e1e24;
-    --bg-tertiary: #2c2c35;
-    --bg-body: #121417;
-    --text-primary: #f9fafb;
-    --text-secondary: #b0b8c1;
-    --text-tertiary: #8b95a1;
+    --bg-primary: #0c0c0c;
+    --bg-secondary: #181818;
+    --bg-tertiary: #262626;
+    --bg-body: #000000;
+    --text-primary: #ffffff;
+    --text-secondary: #c2c2c6;
+    --text-tertiary: #8e8e93;
 
     /* Brand Colors - CrossFit Lime */
     --accent-primary: #e0fd53;
     --accent-secondary: #c8e019;
     --accent-tertiary: #e8ff7a;
-    --crossfit-black: #191f28;
-    --crossfit-dark: #333d4b;
+    --crossfit-black: #000000;
+    --crossfit-dark: #262626;
 
     /* Navigation & UI */
-    --nav-bg: #1e1e24;
-    --nav-active: var(--accent-primary);
+    --nav-bg: #181818;
+    --nav-active: var(--accent-text);
     --nav-hover: rgba(224, 253, 83, 0.15);
 
     /* Buttons */
     --btn-primary: var(--accent-primary);
     --btn-primary-hover: var(--accent-tertiary);
-    --btn-secondary: #3c4049;
-    --btn-secondary-hover: #4e5968;
+    --btn-secondary: #2e2e2e;
+    --btn-secondary-hover: #3d3d3d;
 
     /* Links */
-    --link-color: var(--accent-primary);
+    --link-color: var(--accent-text);
     --link-hover: var(--accent-secondary);
 
     /* Borders & Shadows */
@@ -47,10 +56,103 @@
     --font-size-xl: 1.25rem;   /* 20px */
     --font-size-2xl: 1.5rem;   /* 24px */
 
+    /* Theme-aware tokens (다크 기본값) */
+    --accent-text: #e0fd53;        /* 글자로 쓰는 강조색 */
+    --accent-line: #e0fd53;        /* 선으로 쓰는 강조색 */
+    --surface: #000000;            /* 헤더, 표 배경 */
+    --surface-2: #181818;
+    --surface-3: #262626;
+    --surface-4: #333;
+    --surface-deep: #0c0c0c;
+    --line: #333;
+    --line-soft: #2a2a2a;
+    --scroll-thumb: #444;
+    --fg-rgb: 255, 255, 255;       /* rgba(var(--fg-rgb), a) 로 반투명 전경색 */
+    --info: #53c8fd;
+    --good: #53fdc8;
+    --warn: #fbbf24;
+    --blue: #60a5fa;
+    --danger: #ff4d4d;
+    color-scheme: dark;
+
+    /* Type */
+    --font-display: 'Barlow Condensed', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'Roboto Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
     /* Line Heights */
     --line-height-tight: 1.25;
     --line-height-normal: 1.5;
     --line-height-relaxed: 1.75;
+}
+
+/* =========================
+   Light Theme
+   <html data-theme="light"> 일 때 적용. 값만 바꾸고 규칙은 공유한다.
+========================= */
+:root[data-theme="light"] {
+    --bg-primary: #f4f4f0;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #e8e8e2;
+    --bg-body: #f4f4f0;
+    --text-primary: #000000;
+    --text-secondary: #3a3a3a;
+    --text-tertiary: #6d6d6d;
+
+    --accent-secondary: #cfe946;
+    --accent-tertiary: #d6f04a;
+    --accent-text: #075dc6;        /* 밝은 바탕의 강조 글자·링크는 파랑 */
+    --accent-line: #075dc6;
+    --crossfit-black: #ffffff;
+    --crossfit-dark: #e8e8e2;
+
+    --nav-bg: #ffffff;
+    --nav-hover: rgba(7, 93, 198, 0.08);
+
+    --btn-secondary: #e4e4de;
+    --btn-secondary-hover: #d8d8d1;
+
+    --border-light: rgba(0, 0, 0, 0.12);
+    --border-medium: rgba(0, 0, 0, 0.22);
+    --shadow-light: 0 1px 4px rgba(0, 0, 0, 0.06);
+    --shadow-medium: 0 4px 16px rgba(0, 0, 0, 0.1);
+
+    --surface: #ffffff;
+    --surface-2: #f4f4f0;
+    --surface-3: #e8e8e2;
+    --surface-4: #dcdcdc;
+    --surface-deep: #ecece6;
+    --line: #dcdcdc;
+    --line-soft: #e8e8e2;
+    --scroll-thumb: #c4c4c0;
+    --fg-rgb: 0, 0, 0;
+    --info: #075dc6;
+    --good: #0a7d5e;
+    --warn: #9a6200;
+    --blue: #075dc6;
+    --danger: #cf2a2a;
+    color-scheme: light;
+}
+
+/* 헤더와 모바일 메뉴는 두 모드 모두 검정 (기준 사이트와 동일) */
+:root[data-theme="light"] .header-container,
+:root[data-theme="light"] .sidebar-nav {
+    --bg-primary: #0c0c0c;
+    --bg-secondary: #181818;
+    --bg-tertiary: #262626;
+    --text-primary: #ffffff;
+    --text-secondary: #c2c2c6;
+    --text-tertiary: #8e8e93;
+    --accent-text: #e0fd53;
+    --accent-line: #e0fd53;
+    --nav-bg: #181818;
+    --nav-active: #e0fd53;
+    --nav-hover: rgba(224, 253, 83, 0.15);
+    --border-light: rgba(255, 255, 255, 0.08);
+    --border-medium: rgba(255, 255, 255, 0.15);
+    --surface: #000000;
+    --line: #333;
+    --fg-rgb: 255, 255, 255;
+    color: #ffffff;
 }
 
 /* =========================
@@ -126,8 +228,8 @@
 }
 
 .pr-modal {
-    background: #1e1e24;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--bg-secondary);
+    border: 1px solid rgba(var(--fg-rgb), 0.1);
     border-radius: 16px;
     width: 100%;
     max-width: 480px;
@@ -142,20 +244,20 @@
     align-items: center;
     justify-content: space-between;
     padding: 20px 24px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(var(--fg-rgb), 0.08);
 }
 
 .pr-modal-header h3 {
     font-size: 18px;
     font-weight: 700;
-    color: #f9fafb;
+    color: var(--text-primary);
     margin: 0;
 }
 
 .pr-modal-close {
     background: none;
     border: none;
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(var(--fg-rgb), 0.5);
     font-size: 24px;
     cursor: pointer;
     padding: 0;
@@ -181,23 +283,23 @@
     justify-content: space-between;
     align-items: center;
     padding: 10px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(var(--fg-rgb), 0.06);
 }
 
 .pr-exercise-name {
     font-size: 14px;
     font-weight: 600;
-    color: #b0b8c1;
+    color: var(--text-secondary);
 }
 
 .pr-best {
     font-size: 18px;
     font-weight: 800;
-    color: #e0fd53;
+    color: var(--accent-text);
 }
 
 .pr-best.pr-empty {
-    color: rgba(255, 255, 255, 0.2);
+    color: rgba(var(--fg-rgb), 0.2);
 }
 
 .pr-history-list {
@@ -209,26 +311,26 @@
     justify-content: space-between;
     padding: 6px 0;
     font-size: 12px;
-    color: rgba(255, 255, 255, 0.4);
+    color: rgba(var(--fg-rgb), 0.4);
 }
 
 .pr-date {
-    color: rgba(255, 255, 255, 0.25);
+    color: rgba(var(--fg-rgb), 0.25);
 }
 
 .pr-weight {
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(var(--fg-rgb), 0.5);
 }
 
 .pr-note {
-    color: rgba(255, 255, 255, 0.25);
+    color: rgba(var(--fg-rgb), 0.25);
     font-size: 11px;
     margin-left: 4px;
 }
 
 .pr-empty-message {
     text-align: center;
-    color: rgba(255, 255, 255, 0.3);
+    color: rgba(var(--fg-rgb), 0.3);
     font-size: 14px;
     padding: 32px 0;
     line-height: 1.8;
@@ -239,13 +341,13 @@
     justify-content: flex-end;
     gap: 8px;
     padding: 12px 24px 16px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid rgba(var(--fg-rgb), 0.08);
 }
 
 .pr-clear-btn {
     background: none;
     border: 1px solid rgba(255, 77, 77, 0.4);
-    color: #ff4d4d;
+    color: var(--danger);
     font-size: 12px;
     padding: 6px 14px;
     border-radius: 6px;
@@ -255,13 +357,13 @@
 
 .pr-clear-btn:hover {
     background: rgba(255, 77, 77, 0.1);
-    border-color: #ff4d4d;
+    border-color: var(--danger);
 }
 
 .pr-share-btn {
     background: none;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(var(--fg-rgb), 0.1);
+    color: rgba(var(--fg-rgb), 0.3);
     font-size: 12px;
     padding: 6px 14px;
     border-radius: 6px;
@@ -271,8 +373,8 @@
 }
 
 .pr-share-btn:hover {
-    border-color: var(--accent-primary);
-    color: var(--accent-primary);
+    border-color: var(--accent-line);
+    color: var(--accent-text);
 }
 
 /* =========================
@@ -330,12 +432,14 @@ body {
 }
 
 .page-header h1 {
-    font-size: 22px;
-    font-weight: 800;
-    color: var(--accent-primary);
+    font-family: var(--font-display);
+    font-size: clamp(36px, 5vw, 52px);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--text-primary);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin: 0 0 4px;
+    letter-spacing: 0;
+    margin: 0 0 8px;
 }
 
 .page-header p {
@@ -348,7 +452,7 @@ body {
     content: '';
     display: block;
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(224, 253, 83, 0.6), transparent);
+    background: var(--line);
 }
 
 /* =========================
@@ -389,26 +493,26 @@ body {
 }
 
 .description strong {
-    color: var(--accent-primary);
+    color: var(--accent-text);
     font-weight: 600;
 }
 
 /* Link Styles */
-a:not(.nav-item):not(.sidebar-nav-item):not(.hero-btn):not(.feature-card):not(.section-cta):not(.showcase-cta):not(.hl-card-link):not(.apple-stat):not(.footer-link):not(.mega-item):not(.nav-trigger):not(.sidebar-ext-link):not(.header-title):not(.no-rep-btn) {
+body:not(.landing) a:not(.nav-item):not(.sidebar-nav-item):not(.hero-btn):not(.feature-card):not(.section-cta):not(.showcase-cta):not(.hl-card-link):not(.apple-stat):not(.footer-link):not(.mega-item):not(.nav-trigger):not(.sidebar-ext-link):not(.header-title):not(.no-rep-btn) {
     color: var(--link-color);
     text-decoration: none;
     transition: all 0.3s ease;
     font-weight: 500;
 }
 
-a:not(.nav-item):not(.sidebar-nav-item):not(.hero-btn):not(.feature-card):not(.section-cta):not(.showcase-cta):not(.hl-card-link):not(.apple-stat):not(.footer-link):not(.mega-item):not(.nav-trigger):not(.sidebar-ext-link):not(.header-title):not(.no-rep-btn):hover {
+body:not(.landing) a:not(.nav-item):not(.sidebar-nav-item):not(.hero-btn):not(.feature-card):not(.section-cta):not(.showcase-cta):not(.hl-card-link):not(.apple-stat):not(.footer-link):not(.mega-item):not(.nav-trigger):not(.sidebar-ext-link):not(.header-title):not(.no-rep-btn):hover {
     color: var(--link-hover);
     background-color: rgba(224, 253, 83, 0.1);
     padding: 2px 4px;
     border-radius: 4px;
 }
 
-a:not(.nav-item):not(.sidebar-nav-item):not(.hero-btn):not(.feature-card):not(.section-cta):not(.showcase-cta):not(.hl-card-link):not(.apple-stat):not(.footer-link):not(.mega-item):not(.nav-trigger):not(.sidebar-ext-link):not(.header-title):not(.no-rep-btn):focus {
+body:not(.landing) a:not(.nav-item):not(.sidebar-nav-item):not(.hero-btn):not(.feature-card):not(.section-cta):not(.showcase-cta):not(.hl-card-link):not(.apple-stat):not(.footer-link):not(.mega-item):not(.nav-trigger):not(.sidebar-ext-link):not(.header-title):not(.no-rep-btn):focus {
     outline: 2px solid rgba(224, 253, 83, 0.3);
     outline-offset: 2px;
 }
@@ -446,7 +550,7 @@ input {
 select:focus,
 input:focus {
     outline: none;
-    border-color: var(--accent-primary);
+    border-color: var(--accent-line);
     box-shadow: 0 0 0 2px rgba(224, 253, 83, 0.25);
 }
 
@@ -503,7 +607,7 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 
 .search-box input:focus {
-    border-color: var(--accent-primary);
+    border-color: var(--accent-line);
 }
 
 .search-box input::placeholder {
@@ -539,7 +643,7 @@ input[type="number"]::-webkit-outer-spin-button {
     z-index: 50;
     display: none;
     scrollbar-width: thin;
-    scrollbar-color: #444 transparent;
+    scrollbar-color: var(--scroll-thumb) transparent;
 }
 
 .search-autocomplete.show {
@@ -562,7 +666,7 @@ input[type="number"]::-webkit-outer-spin-button {
 
 .search-autocomplete-item mark {
     background: none;
-    color: #e0fd53;
+    color: var(--accent-text);
     font-weight: 700;
 }
 
@@ -589,7 +693,7 @@ input[type="number"]::-webkit-outer-spin-button {
 .coming-soon-inner h2 {
     font-size: 32px;
     font-weight: 800;
-    color: #e0fd53;
+    color: var(--accent-text);
     text-transform: uppercase;
     letter-spacing: 2px;
     margin: 0 0 16px;
@@ -597,7 +701,7 @@ input[type="number"]::-webkit-outer-spin-button {
 
 .coming-soon-inner p {
     font-size: 16px;
-    color: #6b7684;
+    color: var(--text-tertiary);
     margin: 0;
 }
 
@@ -698,7 +802,7 @@ input[type="number"]::-webkit-outer-spin-button {
     }
 
     .page-header h1 {
-        font-size: 22px;
+        font-size: 34px;
     }
 
     .description {
@@ -772,7 +876,7 @@ input[type="number"]::-webkit-outer-spin-button {
     }
 
     .page-header h1 {
-        font-size: 18px;
+        font-size: 30px;
     }
 
     .description {
@@ -845,8 +949,8 @@ input[type="number"]::-webkit-outer-spin-button {
     position: absolute;
     top: -6px;
     right: -6px;
-    background: #333;
-    color: #999;
+    background: var(--surface-4);
+    color: var(--text-tertiary);
     border: none;
     border-radius: 50%;
     width: 20px;
@@ -934,10 +1038,12 @@ input[type="number"]::-webkit-outer-spin-button {
     gap: 8px;
     padding: 12px 24px;
     border: 1px solid transparent;
-    border-radius: var(--radius-md);
-    font-family: inherit;
-    font-size: 15px;
-    font-weight: 700;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     cursor: pointer;
     transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
@@ -958,8 +1064,8 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 
 .btn-secondary:hover {
-    border-color: var(--accent-primary);
-    color: var(--accent-primary);
+    border-color: var(--accent-line);
+    color: var(--accent-text);
 }
 
 /* =========================
@@ -974,7 +1080,7 @@ summary:focus-visible,
 [tabindex]:not([tabindex="-1"]):focus-visible,
 input[type="checkbox"]:focus-visible,
 input[type="radio"]:focus-visible {
-    outline: 2px solid var(--accent-primary) !important;
+    outline: 2px solid var(--accent-line) !important;
     outline-offset: 2px;
 }
 
@@ -993,3 +1099,52 @@ input[type="radio"]:focus-visible {
 body:has(.reset-btn-fixed) .pwa-install {
     bottom: calc(68px + env(safe-area-inset-bottom, 0px));
 }
+
+/* =========================
+   Display Type
+   영문 제목·이름·큰 숫자는 압축체(Barlow Condensed)로 통일한다.
+   한글은 글꼴에 없어서 자동으로 Pretendard 로 표시된다.
+========================= */
+.nav-item,
+.header-title,
+.mega-col-title,
+.sidebar-title,
+.nav-group-title,
+.sidebar-nav-item,
+.mega-item,
+.segmented > button,
+.time-display,
+.timer-label,
+.total-weight,
+.pct-hero-event,
+.pct-hero-division,
+.wod-name,
+.workout-number,
+.year-title,
+.bm-name,
+.random-wod-title,
+.wod-result-title,
+.weight-class,
+.no-rep-code,
+.no-rep-title {
+    font-family: var(--font-display);
+    letter-spacing: 0.01em;
+}
+
+.nav-item { font-size: 16px; font-weight: 600; letter-spacing: 0.04em; }
+.header-title { font-size: 24px; font-weight: 700; letter-spacing: 0; }
+.mega-item, .sidebar-nav-item { font-size: 17px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.03em; }
+.segmented > button { font-size: 16px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; }
+.time-display { font-weight: 600; letter-spacing: 0; }
+.wod-name, .bm-name, .random-wod-title, .wod-result-title { text-transform: uppercase; font-weight: 600; }
+.workout-number, .year-title { font-weight: 600; }
+
+/* =========================
+   다국어 (js/i18n.js)
+========================= */
+/* 번역이 적용될 때까지 본문을 숨겨 한글이 번쩍이지 않게 한다 */
+html.i18n-pending body { visibility: hidden; }
+
+/* 일본어·중국어는 Pretendard 에 글자가 없으므로 언어별 시스템 글꼴로 이어 받는다 */
+html[lang='ja'] body { font-family: 'Pretendard', 'Hiragino Sans', 'Yu Gothic UI', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', sans-serif; }
+html[lang='zh-Hans'] body { font-family: 'Pretendard', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; }

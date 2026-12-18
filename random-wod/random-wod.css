@@ -43,7 +43,7 @@
 .random-wod-title {
     font-size: 42px;
     font-weight: 900;
-    color: var(--accent-primary);
+    color: var(--accent-text);
     margin: 0 0 8px;
     line-height: 1.2;
     letter-spacing: -1px;
@@ -135,7 +135,7 @@
 }
 
 .btn-reroll:hover:not(:disabled) {
-    border-color: var(--accent-primary);
+    border-color: var(--accent-line);
     color: var(--text-primary);
 }
 
@@ -174,7 +174,7 @@
     align-items: center;
     font-size: 13px;
     font-weight: 700;
-    color: var(--accent-primary);
+    color: var(--accent-text);
     background: rgba(224, 253, 83, 0.08);
     border-left: 1px solid var(--border-light);
     font-variant-numeric: tabular-nums;
@@ -204,7 +204,7 @@
 .countdown-num {
     font-size: 64px;
     font-weight: 900;
-    color: var(--accent-primary);
+    color: var(--accent-text);
 }
 
 .countdown-num.pop {

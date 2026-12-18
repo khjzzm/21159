@@ -64,7 +64,7 @@
 .bm-card-name {
     font-size: 20px;
     font-weight: 800;
-    color: var(--accent-primary);
+    color: var(--accent-text);
     letter-spacing: -0.3px;
 }
 
@@ -123,29 +123,29 @@
     background: rgba(224, 253, 83, 0.08);
     border: 1px solid rgba(224, 253, 83, 0.15);
 }
-.bm-level-elite .bm-level-label { color: #e0fd53; }
-.bm-level-elite .bm-level-time { color: #e0fd53; }
+.bm-level-elite .bm-level-label { color: var(--accent-text); }
+.bm-level-elite .bm-level-time { color: var(--accent-text); }
 
 .bm-level-advanced {
     background: rgba(83, 253, 200, 0.06);
     border: 1px solid rgba(83, 253, 200, 0.12);
 }
-.bm-level-advanced .bm-level-label { color: #53fdc8; }
-.bm-level-advanced .bm-level-time { color: #53fdc8; }
+.bm-level-advanced .bm-level-label { color: var(--good); }
+.bm-level-advanced .bm-level-time { color: var(--good); }
 
 .bm-level-intermediate {
     background: rgba(83, 200, 253, 0.06);
     border: 1px solid rgba(83, 200, 253, 0.12);
 }
-.bm-level-intermediate .bm-level-label { color: #53c8fd; }
-.bm-level-intermediate .bm-level-time { color: #53c8fd; }
+.bm-level-intermediate .bm-level-label { color: var(--info); }
+.bm-level-intermediate .bm-level-time { color: var(--info); }
 
 .bm-level-beginner {
     background: rgba(107, 118, 132, 0.08);
     border: 1px solid rgba(107, 118, 132, 0.15);
 }
-.bm-level-beginner .bm-level-label { color: #6b7684; }
-.bm-level-beginner .bm-level-time { color: #6b7684; }
+.bm-level-beginner .bm-level-label { color: var(--text-tertiary); }
+.bm-level-beginner .bm-level-time { color: var(--text-tertiary); }
 
 /* 현재 레벨 하이라이트 */
 .bm-level.current {
@@ -188,7 +188,7 @@
 
 .bm-record-inputs input:focus {
     outline: none;
-    border-color: var(--accent-primary);
+    border-color: var(--accent-line);
     box-shadow: 0 0 0 2px rgba(224, 253, 83, 0.15);
 }
 
@@ -210,19 +210,19 @@
 }
 
 .bm-my-level[data-level="elite"] {
-    color: #e0fd53;
+    color: var(--accent-text);
     background: rgba(224, 253, 83, 0.1);
 }
 .bm-my-level[data-level="advanced"] {
-    color: #53fdc8;
+    color: var(--good);
     background: rgba(83, 253, 200, 0.1);
 }
 .bm-my-level[data-level="intermediate"] {
-    color: #53c8fd;
+    color: var(--info);
     background: rgba(83, 200, 253, 0.1);
 }
 .bm-my-level[data-level="beginner"] {
-    color: #6b7684;
+    color: var(--text-tertiary);
     background: rgba(107, 118, 132, 0.1);
 }
 

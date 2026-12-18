@@ -38,7 +38,7 @@
   "shortcuts": [
     {
       "name": "Timer",
-      "short_name": "타이머",
+      "short_name": "Timer",
       "description": "For Time, AMRAP, EMOM, TABATA 크로스핏 타이머",
       "url": "/timer/",
       "icons": [
@@ -63,8 +63,8 @@
       ]
     },
     {
-      "name": "Search WOD",
-      "short_name": "Search WOD",
+      "name": "WOD Search",
+      "short_name": "WOD Search",
       "description": "동작, 장비별 크로스핏 워크아웃 검색",
       "url": "/search-wod/",
       "icons": [
@@ -77,7 +77,7 @@
     },
     {
       "name": "Plate Calculator",
-      "short_name": "플레이트",
+      "short_name": "Plate",
       "description": "올림픽 규격 바벨 플레이트 조합 계산기",
       "url": "/plates/",
       "icons": [
@@ -89,7 +89,7 @@
       ]
     },
     {
-      "name": "NSCA 1RM",
+      "name": "1RM Calculator",
       "short_name": "1RM",
       "description": "NSCA 공식 기반 스쿼트, 벤치프레스, 데드리프트 1RM~10RM 최대중량 계산기",
       "url": "/nsca/",
@@ -103,7 +103,7 @@
     },
     {
       "name": "LB / KG Converter",
-      "short_name": "변환기",
+      "short_name": "LB / KG Converter",
       "description": "파운드와 킬로그램 무게 단위 변환기",
       "url": "/convert/",
       "icons": [
@@ -116,7 +116,7 @@
     },
     {
       "name": "Erg Calculator",
-      "short_name": "Erg Calc",
+      "short_name": "Erg",
       "description": "로잉, 어썰트바이크, 스키에르그 페이스 & 칼로리 계산기",
       "url": "/erg/",
       "icons": [
@@ -129,7 +129,7 @@
     },
     {
       "name": "Open Percentile",
-      "short_name": "Percentile",
+      "short_name": "Open Percentile",
       "description": "크로스핏 오픈 점수 한국 상위 퍼센타일 계산기",
       "url": "/open-percentile/",
       "icons": [
@@ -141,8 +141,8 @@
       ]
     },
     {
-      "name": "CrossFit Open",
-      "short_name": "오픈",
+      "name": "Open Workouts",
+      "short_name": "Open Workouts",
       "description": "2011년부터 2026년까지 크로스핏 오픈 워크아웃 전체 아카이브",
       "url": "/crossfit-wod/",
       "icons": [
@@ -154,8 +154,8 @@
       ]
     },
     {
-      "name": "Benchmark Stats",
-      "short_name": "Benchmark",
+      "name": "My PR",
+      "short_name": "My PR",
       "description": "크로스핏 벤치마크 개인 기록 관리",
       "url": "/benchmark/",
       "icons": [

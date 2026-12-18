@@ -233,7 +233,7 @@ function showPRModal(source, exerciseLabels) {
 
     // 전체 삭제
     overlay.querySelector('.pr-clear-btn').addEventListener('click', function () {
-        if (confirm('모든 PR 기록을 삭제하시겠습니까?')) {
+        if (confirm(t('모든 PR 기록을 삭제하시겠습니까?'))) {
             PRHistory.clearAll();
             overlay.remove();
             showToast('PR 기록이 삭제되었습니다.');

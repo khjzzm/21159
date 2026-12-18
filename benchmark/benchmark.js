@@ -253,12 +253,12 @@
             return;
         }
 
-        var text = 'My Benchmark Stats\n\n' + lines.join('\n');
-        shareContent('My Benchmark Stats', text, false);
+        var text = 'My PR\n\n' + lines.join('\n');
+        shareContent('My PR', text, false);
     }
 
     function handleClear() {
-        if (!confirm('모든 벤치마크 기록을 삭제하시겠습니까?')) return;
+        if (!confirm(t('모든 벤치마크 기록을 삭제하시겠습니까?'))) return;
         stats = {};
         saveStats();
         document.querySelectorAll('.bm-input').forEach(function (input) {

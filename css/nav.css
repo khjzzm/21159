@@ -7,8 +7,8 @@
     left: 0;
     right: 0;
     z-index: 1000;
-    background: #1a1a1a;
-    border-bottom: 1px solid #333;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
     padding: 0;
 }
 
@@ -28,7 +28,7 @@
     display: none;
     background: transparent !important;
     border: none !important;
-    color: rgba(255, 255, 255, 0.8);
+    color: rgba(var(--fg-rgb), 0.8);
     font-size: 24px;
     cursor: pointer;
     padding: 10px;
@@ -54,20 +54,20 @@
     box-shadow: none !important;
     border: none !important;
     transform: none;
-    color: rgba(255, 255, 255, 0.8);
+    color: rgba(var(--fg-rgb), 0.8);
 }
 
 .hamburger-menu:hover {
     background: transparent !important;
     border: none !important;
     transform: none;
-    color: #fff;
+    color: var(--text-primary);
 }
 
 /* 모바일 헤더 제목 (PC에서 숨김) */
 .header-title {
     display: none;
-    color: #e0fd53;
+    color: var(--accent-text);
     font-size: 18px;
     font-weight: 700;
     letter-spacing: -0.5px;
@@ -86,7 +86,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #fff;
+    color: var(--text-primary);
     text-decoration: none;
     font-size: 13px;
     font-weight: 500;
@@ -101,15 +101,14 @@
 .nav-tabs > a.nav-item:first-child {
     font-weight: 800;
     font-size: 16px;
-    color: #e0fd53;
+    color: var(--accent-text);
     margin-right: 8px;
     letter-spacing: -0.5px;
     text-transform: none;
 }
 
 .nav-item.active {
-    color: #e0fd53;
-    font-weight: 600;
+    color: var(--accent-text);
 }
 
 /* PC 메가 메뉴 */
@@ -123,15 +122,15 @@
 .nav-trigger {
     cursor: pointer;
     user-select: none;
-    color: rgba(255, 255, 255, 0.45);
+    color: rgba(var(--fg-rgb), 0.45);
 }
 
 a.nav-trigger:hover {
-    color: rgba(255, 255, 255, 0.8) !important;
+    color: rgba(var(--fg-rgb), 0.8) !important;
 }
 
 a.nav-trigger.active {
-    color: #e0fd53 !important;
+    color: var(--accent-text) !important;
 }
 
 .mega-menu {
@@ -139,12 +138,12 @@ a.nav-trigger.active {
     top: 56px;
     left: 0;
     right: 0;
-    background: #1e1e24;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--bg-secondary);
+    border-top: 1px solid rgba(var(--fg-rgb), 0.08);
+    border-bottom: 1px solid rgba(var(--fg-rgb), 0.08);
     display: flex;
     justify-content: center;
-    gap: 48px;
+    gap: 32px;
     padding: 24px 32px;
     opacity: 0;
     visibility: hidden;
@@ -169,17 +168,17 @@ a.nav-trigger.active {
     display: flex;
     flex-direction: column;
     gap: 4px;
-    min-width: 100px;
+    min-width: 150px;
 }
 
 .mega-col-title {
     font-size: 11px !important;
     font-weight: 700 !important;
-    color: rgba(255, 255, 255, 0.35) !important;
+    color: rgba(var(--fg-rgb), 0.35) !important;
     text-transform: uppercase !important;
     letter-spacing: 1.5px !important;
     padding: 0 12px 8px !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(var(--fg-rgb), 0.06);
     margin-bottom: 4px;
     height: auto !important;
 }
@@ -192,7 +191,7 @@ a.nav-trigger.active {
     font-size: 14px;
     font-weight: 500;
     border-radius: 6px;
-    transition: all 0.15s;
+    transition: color 0.15s, background-color 0.15s;
     white-space: nowrap;
     height: auto;
     text-transform: none;
@@ -200,15 +199,14 @@ a.nav-trigger.active {
     justify-content: flex-start;
 }
 
+/* 마우스를 올려도 크기·여백은 바꾸지 않는다 (열 폭이 변하면 메뉴 전체가 흔들린다) */
 .mega-menu a.mega-item:hover {
-    color: #e0fd53;
-    background: rgba(224, 253, 83, 0.08);
-    padding-left: 16px;
+    color: var(--accent-text);
+    background: var(--nav-hover);
 }
 
 .mega-menu a.mega-item.active {
-    color: #e0fd53;
-    font-weight: 600;
+    color: var(--accent-text);
 }
 
 .mega-menu a.mega-item.mega-highlight {
@@ -239,7 +237,7 @@ a.nav-trigger.active {
     width: 100%;
     height: calc(100vh - 48px);
     height: calc(100dvh - 48px);
-    background: #1a1a1a;
+    background: var(--surface);
     z-index: 999;
     display: flex;
     flex-direction: column;
@@ -296,7 +294,7 @@ a.nav-trigger.active {
 .nav-group-title {
     font-size: 11px;
     font-weight: 700;
-    color: rgba(255, 255, 255, 0.3);
+    color: rgba(var(--fg-rgb), 0.3);
     text-transform: uppercase;
     letter-spacing: 2px;
     padding: 12px 32px 8px;
@@ -305,7 +303,7 @@ a.nav-trigger.active {
 
 .sidebar-nav-item {
     display: block;
-    color: rgba(255, 255, 255, 0.7);
+    color: rgba(var(--fg-rgb), 0.7);
     text-decoration: none;
     padding: 10px 32px;
     font-size: 18px;
@@ -316,12 +314,12 @@ a.nav-trigger.active {
 }
 
 .sidebar-nav-item:hover {
-    color: #e0fd53;
+    color: var(--accent-text);
     background: transparent;
 }
 
 .sidebar-nav-item.active {
-    color: #e0fd53;
+    color: var(--accent-text);
     background: transparent;
     border-left: none;
     font-weight: 700;
@@ -347,7 +345,7 @@ a.nav-trigger.active {
 .sidebar-secondary {
     margin-top: auto;
     padding: 16px 32px 24px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid rgba(var(--fg-rgb), 0.08);
 }
 
 .sidebar-secondary ul {
@@ -365,13 +363,13 @@ a.nav-trigger.active {
 }
 
 .sidebar-sep {
-    color: rgba(255, 255, 255, 0.15);
+    color: rgba(var(--fg-rgb), 0.15);
     font-size: 12px;
     user-select: none;
 }
 
 .sidebar-secondary a {
-    color: rgba(255, 255, 255, 0.2);
+    color: rgba(var(--fg-rgb), 0.2);
     text-decoration: none;
     font-size: 13px;
     font-weight: 500;
@@ -379,7 +377,7 @@ a.nav-trigger.active {
 }
 
 .sidebar-secondary a:hover {
-    color: rgba(255, 255, 255, 0.4);
+    color: rgba(var(--fg-rgb), 0.4);
     background: none;
     padding: 0;
 }
@@ -440,3 +438,99 @@ a.nav-trigger.active {
 .hamburger-menu svg {
     display: block;
 }
+
+/* 테마 전환 버튼 */
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin-left: 8px;
+    padding: 0;
+    flex-shrink: 0;
+    background: transparent;
+    border: 1px solid var(--border-light);
+    border-radius: 50%;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+
+.theme-toggle:hover {
+    color: var(--accent-text);
+    border-color: var(--accent-line);
+}
+
+.theme-toggle + .hamburger-menu {
+    margin-left: 4px;
+}
+
+/* 압축체(Barlow Condensed)에 맞춘 메뉴 크기 */
+.nav-item { font-size: 17px; font-weight: 600; letter-spacing: 0.04em; }
+.nav-tabs > a.nav-item:first-child { font-size: 24px; font-weight: 700; letter-spacing: 0; }
+.header-title { font-size: 24px; font-weight: 700; letter-spacing: 0; }
+.mega-menu a.mega-item, .sidebar-nav-item { font-size: 17px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.03em; }
+.mega-col-title, .nav-group-title { font-size: 14px !important; letter-spacing: 0.08em; }
+
+/* 언어 선택 */
+.lang-switch {
+    position: relative;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.lang-toggle {
+    height: 36px;
+    min-width: 44px;
+    padding: 0 10px;
+    background: transparent;
+    border: 1px solid var(--border-light);
+    border-radius: 18px;
+    color: var(--text-secondary);
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.lang-toggle:hover,
+.lang-toggle[aria-expanded="true"] {
+    color: var(--accent-text);
+    border-color: var(--accent-line);
+}
+
+.lang-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 1100;
+    min-width: 132px;
+    padding: 6px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-medium);
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+.lang-menu[hidden] { display: none; }
+
+.lang-option {
+    display: block;
+    width: 100%;
+    padding: 9px 12px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+}
+
+.lang-option:hover { background: var(--nav-hover); color: var(--text-primary); }
+.lang-option.active { color: var(--accent-text); font-weight: 700; }

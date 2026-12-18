@@ -77,11 +77,11 @@
 
 .year-select:hover {
     background-color: var(--bg-tertiary);
-    border-color: var(--accent-primary);
+    border-color: var(--accent-line);
 }
 
 .year-select:focus {
-    border-color: var(--accent-primary);
+    border-color: var(--accent-line);
     box-shadow: 0 0 0 2px rgba(49,130,246,0.1);
 }
 
@@ -109,10 +109,10 @@
 .year-title {
     font-size: 28px;
     font-weight: bold;
-    color: var(--accent-primary);
+    color: var(--accent-text);
     margin-bottom: 24px;
     padding-bottom: 12px;
-    border-bottom: 2px solid var(--accent-primary);
+    border-bottom: 2px solid var(--accent-line);
     display: flex;
     align-items: baseline;
     gap: 12px;
@@ -147,7 +147,7 @@
 
 .workout-card:hover {
     box-shadow: 0 4px 16px rgba(224, 253, 83, 0.2);
-    border-color: var(--accent-primary);
+    border-color: var(--accent-line);
     transform: translateY(-2px);
 }
 
@@ -164,7 +164,7 @@
 .workout-number {
     font-size: 20px;
     font-weight: bold;
-    color: var(--accent-primary);
+    color: var(--accent-text);
 }
 
 .workout-type {
@@ -311,7 +311,7 @@
 .stats-title {
     font-size: 28px;
     font-weight: bold;
-    color: var(--accent-primary);
+    color: var(--accent-text);
     margin-bottom: 8px;
 }
 
@@ -438,12 +438,12 @@
 }
 
 .repeat-badge.exact {
-    color: #e0fd53;
+    color: var(--accent-text);
     background: rgba(224, 253, 83, 0.1);
 }
 
 .repeat-badge.similar {
-    color: #53c8fd;
+    color: var(--info);
     background: rgba(83, 200, 253, 0.1);
 }
 

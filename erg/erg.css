@@ -19,7 +19,7 @@
 .glossary-term {
     font-size: 13px;
     font-weight: 700;
-    color: var(--accent-primary);
+    color: var(--accent-text);
 }
 
 .glossary-desc {
@@ -69,7 +69,7 @@
 
 .erg-weight-bar input:focus {
     outline: none;
-    border-color: var(--accent-primary);
+    border-color: var(--accent-line);
 }
 
 .weight-unit {
@@ -105,7 +105,7 @@
 .adjusted-value {
     font-size: 18px;
     font-weight: 800;
-    color: var(--accent-primary);
+    color: var(--accent-text);
 }
 
 .label-sub {
@@ -217,7 +217,7 @@
 
 .erg-input-group input:focus {
     outline: none;
-    border-color: var(--accent-primary);
+    border-color: var(--accent-line);
     box-shadow: 0 0 0 2px rgba(224, 253, 83, 0.15);
 }
 
@@ -255,7 +255,7 @@
     padding: 0 16px;
     font-size: 20px;
     font-weight: 800;
-    color: var(--accent-primary);
+    color: var(--accent-text);
     background: rgba(224, 253, 83, 0.06);
     border: 1px solid rgba(224, 253, 83, 0.15);
     border-radius: 8px;
@@ -293,7 +293,7 @@
 }
 
 .erg-ref-table .highlight-row td {
-    color: var(--accent-primary);
+    color: var(--accent-text);
     font-weight: 700;
 }
 
@@ -302,7 +302,7 @@
     margin-top: 8px;
     padding: 16px;
     border-radius: 8px;
-    background: rgba(255, 255, 255, 0.02);
+    background: rgba(var(--fg-rgb), 0.02);
 }
 
 .erg-note p {

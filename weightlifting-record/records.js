@@ -140,8 +140,8 @@ function generateRecordTable(table, options) {
             }
             html += '<td class="lift-type ' + lift.cls + '">' + lift.name + '</td>';
             html += '<td class="' + lift.recordCls + '">' + rec[0] + '</td>';
-            html += '<td class="athlete">' + (isStandard ? '기준기록' : cell(1)) + '</td>';
-            html += '<td class="affiliation">' + cell(2) + '</td>';
+            html += '<td class="athlete"' + (isStandard || isWorld ? '' : ' data-no-i18n') + '>' + (isStandard ? '기준기록' : cell(1)) + '</td>';
+            html += '<td class="affiliation"' + (isWorld ? '' : ' data-no-i18n') + '>' + cell(2) + '</td>';
             if (!isWorld) html += '<td class="birth-year">' + cell(3) + '</td>';
             html += '<td class="competition">' + cell(4) + '</td>';
             html += '<td class="date">' + cell(5) + '</td>';

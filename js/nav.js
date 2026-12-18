@@ -7,33 +7,37 @@
 (function () {
     var MENU = [
         {
-            title: 'CrossFit', href: '/crossfit-wod/', items: [
-                { href: '/crossfit-wod/', label: 'CrossFit Open' },
-                { href: '/hero-wod/', label: 'Hero &amp; Tribute Workouts' },
-                { href: '/the-girls/', label: 'The Girls' },
-                { href: '/open-percentile/', label: 'Open Percentile' },
-                { href: '/benchmark/', label: 'Benchmark Stats' }
+            title: 'Workouts', href: '/crossfit-wod/', items: [
+                { href: '/crossfit-wod/', label: 'Open Workouts' },
+                { href: '/hero-wod/', label: 'Hero WODs' },
+                { href: '/the-girls/', label: 'Benchmark WODs' }
             ]
         },
         {
-            title: 'WOD', href: '/search-wod/', items: [
-                { href: '/search-wod/', label: 'Search WOD' },
-                { href: '/random-wod/', label: 'Random WOD', isNew: true },
+            title: 'Train', href: '/search-wod/', items: [
+                { href: '/search-wod/', label: 'WOD Search' },
+                { href: '/random-wod/', label: 'Random WOD' },
                 { href: '/timer/', label: 'Timer' }
             ]
         },
         {
-            title: 'Calculator', href: '/convert/', items: [
-                { href: '/nsca/', label: 'NSCA 1RM' },
-                { href: '/convert/', label: 'LB / KG Converter' },
+            title: 'Calculator', href: '/nsca/', items: [
+                { href: '/nsca/', label: '1RM Calculator' },
                 { href: '/plates/', label: 'Plate Calculator' },
+                { href: '/convert/', label: 'LB / KG Converter' },
                 { href: '/erg/', label: 'Erg Calculator' }
             ]
         },
         {
             title: 'Weightlifting', href: '/weightlifting/', items: [
-                { href: '/weightlifting/', label: 'Lift Correlation' },
-                { href: '/weightlifting-record/', label: 'Weightlifting Record' }
+                { href: '/weightlifting/', label: 'Lift Ratio' },
+                { href: '/weightlifting-record/', label: 'Weightlifting Records' }
+            ]
+        },
+        {
+            title: 'My Record', href: '/open-percentile/', items: [
+                { href: '/open-percentile/', label: 'Open Percentile' },
+                { href: '/benchmark/', label: 'My PR' }
             ]
         }
     ];
@@ -41,6 +45,9 @@
     var SVG_OPEN = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">';
     var ICON_MENU = SVG_OPEN + '<path d="M4 7h16M4 12h16M4 17h16"/></svg>';
     var ICON_CLOSE = SVG_OPEN + '<path d="M6 6l12 12M18 6L6 18"/></svg>';
+    var SVG_SMALL = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+    var ICON_SUN = SVG_SMALL + '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+    var ICON_MOON = SVG_SMALL + '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
 
     // '/nsca', '/nsca/', '/nsca/index.html' → '/nsca'
     function normalize(path) {
@@ -85,7 +92,45 @@
                     '<div class="mega-menu">' + columns + '</div>' +
                 '</div>' +
             '</nav>' +
+            renderLangSwitch() +
+            '<button class="theme-toggle" id="themeToggle" type="button"></button>' +
             '<button class="hamburger-menu" id="hamburgerMenu" aria-label="메뉴 열기" aria-expanded="false" aria-controls="sidebarNav">' + ICON_MENU + '</button>';
+    }
+
+    // ---------- 언어 선택 ----------
+    function renderLangSwitch() {
+        var i18n = window.I18N;
+        if (!i18n) return '';
+        var options = i18n.supported.map(function (code) {
+            return '<button type="button" class="lang-option' + (code === i18n.lang ? ' active' : '') + '" data-lang-code="' + code + '" lang="' + code + '">' + i18n.names[code] + '</button>';
+        }).join('');
+        return '<div class="lang-switch" data-no-i18n>' +
+            '<button type="button" class="lang-toggle" id="langToggle" aria-haspopup="true" aria-expanded="false" aria-label="Language">' + i18n.lang.toUpperCase() + '</button>' +
+            '<div class="lang-menu" id="langMenu" hidden>' + options + '</div>' +
+        '</div>';
+    }
+
+    function initLangSwitch() {
+        var toggle = document.getElementById('langToggle');
+        var menu = document.getElementById('langMenu');
+        if (!toggle || !menu) return;
+
+        function setOpen(open) {
+            menu.hidden = !open;
+            toggle.setAttribute('aria-expanded', String(open));
+        }
+
+        toggle.addEventListener('click', function (e) {
+            e.stopPropagation();
+            setOpen(menu.hidden);
+        });
+        menu.addEventListener('click', function (e) {
+            var option = e.target.closest('[data-lang-code]');
+            if (option) window.I18N.setLang(option.getAttribute('data-lang-code'));
+            setOpen(false);
+        });
+        document.addEventListener('click', function () { setOpen(false); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
     }
 
     function renderSidebar() {
@@ -181,9 +226,37 @@
         });
     }
 
+    // ---------- 라이트/다크 테마 ----------
+    // 초기 테마는 각 페이지 head 의 인라인 스크립트가 정한다 (저장값 → 없으면 시스템 설정).
+    function currentTheme() {
+        return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+    }
+
+    function syncThemeUi() {
+        var theme = currentTheme();
+        var button = document.getElementById('themeToggle');
+        if (button) {
+            // 누르면 바뀔 모드의 아이콘을 보여 준다
+            button.innerHTML = theme === 'dark' ? ICON_SUN : ICON_MOON;
+            button.setAttribute('aria-label', theme === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환');
+        }
+    }
+
+    function toggleTheme() {
+        var next = currentTheme() === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem('theme', next); } catch (e) { /* 저장 실패는 무시 */ }
+        syncThemeUi();
+    }
+
     // 헤더는 스크립트 로드 즉시 채워 레이아웃 흔들림을 막는다
     var headerContent = document.querySelector('.header-content');
-    if (headerContent) headerContent.innerHTML = renderHeader();
+    if (headerContent) {
+        headerContent.innerHTML = renderHeader();
+        document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+        initLangSwitch();
+    }
+    syncThemeUi();
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', initSidebar);

@@ -287,7 +287,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             });
 
-            shareContent('1RM 계산 결과', shareText, false);
+            shareContent(t('1RM 계산 결과'), shareText, false);
         });
     });
 

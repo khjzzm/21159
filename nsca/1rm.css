@@ -92,7 +92,7 @@
 }
 
 .calculator-input .input-with-unit input:focus {
-    border-color: var(--accent-primary);
+    border-color: var(--accent-line);
     background: var(--bg-primary);
     outline: none;
 }
@@ -107,7 +107,7 @@
 }
 
 .calculator-input select:focus {
-    border-color: var(--accent-primary);
+    border-color: var(--accent-line);
     background-color: var(--bg-primary);
     outline: none;
 }
@@ -182,7 +182,7 @@
 }
 
 .exercise-input .input-with-unit input:focus {
-    border-color: var(--accent-primary);
+    border-color: var(--accent-line);
     background-color: var(--bg-primary);
     outline: none;
 }
@@ -242,7 +242,7 @@
 }
 
 .calculator-results--rm .result-element:nth-child(odd) {
-    background: rgba(255, 255, 255, 0.02);
+    background: rgba(var(--fg-rgb), 0.02);
 }
 
 .calculator-results--rm .result-element:hover {
@@ -256,17 +256,17 @@
 /* 입력한 회수에 해당하는 RM 강조 */
 .calculator-results--rm .result-element.selected {
     background: var(--bg-secondary);
-    border-left: 3px solid var(--accent-primary);
+    border-left: 3px solid var(--accent-line);
     padding-left: 9px;
 }
 
 .calculator-results--rm .result-element.selected .re-rm {
-    color: var(--accent-primary);
+    color: var(--accent-text);
     font-weight: 600;
 }
 
 .calculator-results--rm .result-element.selected .re-we {
-    color: var(--accent-primary);
+    color: var(--accent-text);
     font-weight: 600;
 }
 
@@ -306,7 +306,7 @@
 }
 
 .calculator-card--rm .result-element:nth-child(odd) {
-    background: rgba(255, 255, 255, 0.02);
+    background: rgba(var(--fg-rgb), 0.02);
 }
 
 .calculator-card--rm .result-element:hover {
@@ -482,7 +482,7 @@
 /* 선택된 결과값도 동일한 정렬 유지 */
 .calculator-results--rm .result-element.selected .re-rm,
 .calculator-results--rm .result-element.selected .re-we {
-    color: var(--accent-primary);
+    color: var(--accent-text);
 }
 
 /* =========================

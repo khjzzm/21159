@@ -94,7 +94,7 @@
 }
 
 .picker-open-btn:hover {
-    border-color: var(--accent-primary);
+    border-color: var(--accent-line);
     color: var(--text-secondary);
 }
 
@@ -201,7 +201,7 @@
 }
 
 .picker-search:focus {
-    border-color: var(--accent-primary);
+    border-color: var(--accent-line);
 }
 
 .picker-body {
@@ -219,7 +219,7 @@
 }
 
 .picker-body::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(var(--fg-rgb), 0.1);
     border-radius: 3px;
 }
 
@@ -258,7 +258,7 @@
 .picker-item.selected .picker-item-check {
     color: #1a1a1a;
     background: var(--accent-primary);
-    border-color: var(--accent-primary);
+    border-color: var(--accent-line);
 }
 
 .picker-item-text {
@@ -275,7 +275,7 @@
 }
 
 .picker-item.selected .picker-item-main {
-    color: var(--accent-primary);
+    color: var(--accent-text);
     font-weight: 600;
 }
 
@@ -353,7 +353,7 @@
 
 .toggle-switch[aria-checked="true"] {
     background: var(--accent-primary);
-    border-color: var(--accent-primary);
+    border-color: var(--accent-line);
 }
 
 .toggle-knob {
@@ -369,7 +369,7 @@
 
 .toggle-switch[aria-checked="true"] .toggle-knob {
     left: 20px;
-    background: #1a1a1a;
+    background: var(--surface);
 }
 
 .toggle-label {
@@ -423,7 +423,7 @@
 
 .setting-item select:hover,
 .setting-item select:focus {
-    border-color: var(--accent-primary);
+    border-color: var(--accent-line);
 }
 
 .setting-item select option {
@@ -517,7 +517,7 @@
 }
 
 .wod-result-card:hover {
-    border-color: var(--accent-primary);
+    border-color: var(--accent-line);
     box-shadow: 0 4px 16px rgba(224, 253, 83, 0.15);
     transform: translateY(-2px);
 }
@@ -531,7 +531,7 @@
 .wod-result-title {
     font-size: 18px;
     font-weight: 700;
-    color: var(--accent-primary);
+    color: var(--accent-text);
     margin: 0 0 4px;
 }
 

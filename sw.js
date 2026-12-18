@@ -1,4 +1,4 @@
-const CACHE_NAME = '21-15-9-v1.12.3';
+const CACHE_NAME = '21-15-9-v1.12.11';
 const urlsToCache = [
   '/',
   '/index.html',
@@ -25,6 +25,10 @@ const urlsToCache = [
   '/css/index.css',
   '/css/404.css',
   '/css/lift-controls.css',
+  '/js/i18n.js',
+  '/i18n/en.js',
+  '/i18n/ja.js',
+  '/i18n/zh.js',
   '/js/nav.js',
   '/js/script.js',
   '/js/landing.js',
@@ -73,6 +77,10 @@ const urlsToCache = [
   '/benchmark/index.html',
   '/benchmark/benchmark.js',
   '/benchmark/benchmark.css',
+  '/assets/fonts/barlow-condensed-500.woff2',
+  '/assets/fonts/barlow-condensed-600.woff2',
+  '/assets/fonts/barlow-condensed-700.woff2',
+  '/assets/fonts/roboto-mono-700.woff2',
   '/assets/favicon.svg',
   '/assets/icon-192.png',
   '/assets/icon-512.png',

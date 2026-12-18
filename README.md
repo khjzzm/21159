@@ -97,6 +97,24 @@
 - 결과 공유 및 클립보드 복사 기능
 - 웨이트리프팅과 1RM 데이터 독립적 저장/관리
 
+### 🌗 라이트 / 다크 모드
+- 헤더의 버튼으로 전환, 선택은 기기에 저장 (처음에는 시스템 설정을 따름)
+- 색은 `css/common.css`의 변수로 관리: `:root`가 다크 기본값, `:root[data-theme="light"]`가 라이트 값
+- 새 스타일을 쓸 때는 색을 직접 적지 말고 변수 사용 (글자 강조는 `--accent-text`, 채움은 `--accent-primary`)
+
+### 🔤 글꼴과 색 기준
+- games.crossfit.com 의 구성을 기준으로 맞춤: 압축 대문자 제목, 순검정/따뜻한 흰색 바탕, 라임 포인트, 항상 검은 헤더
+- 제목·메뉴·큰 숫자: Barlow Condensed (기준 사이트의 상용 글꼴 PF DIN 대신 쓰는 오픈 라이선스 글꼴), 작은 라벨: Roboto Mono, 본문: Pretendard
+- 글꼴 파일은 `assets/fonts/`에 자체 호스팅 (SIL Open Font License)
+
+### 🌐 다국어 (한국어 · English · 日本語 · 中文)
+- 헤더의 언어 버튼으로 전환, 선택은 기기에 저장 (처음에는 브라우저 언어를 따르고, 지원하지 않는 언어면 영어)
+- 같은 주소에서 문구만 바꾸는 방식: `js/i18n.js`가 화면의 한글 원문을 사전에서 찾아 바꿈 (마크업에 표시를 달지 않음)
+- 번역 원본은 `i18n/strings.js` 한 파일 (한국어 원문, 영어, 일본어, 중국어 간체 4칸)
+- 문구를 추가·수정했다면: `i18n/strings.js`에 줄을 추가하고 `node tools/build-i18n.js` 실행
+- 빠진 번역 찾기: 다른 언어로 바꾼 뒤 브라우저 콘솔에서 `I18N.misses()`
+- 번역하지 않는 것: 한국기록의 선수 이름·소속, 워크아웃 본문(원래 영어)
+
 ### 📱 PWA (Progressive Web App)
 - 앱 설치 프롬프트 지원
 - Service Worker 기반 오프라인 캐싱
@@ -105,6 +123,12 @@
 ### 🚫 404 페이지
 - CrossFit 테마 디자인으로 브랜드 일관성 유지
 - 메인 페이지 및 인기 페이지 바로가기 제공
+
+### 🏠 랜딩 페이지
+- 스크롤에 맞춰 장면이 바뀌는 스크롤텔링 구성 (히어로 → 선언문 → 4개 챕터 → 미니 데모 → 가로 갤러리 → 전체 도구)
+- `js/landing.js`가 구간별 진행률을 CSS 변수 `--p`로 넣고, `css/index.css`가 그 값으로 움직임을 계산 (외부 라이브러리 없음)
+- "움직임 줄이기" 설정에서는 고정 연출 없이 정적 화면으로 표시
+- 사진 출처와 라이선스: `img/landing/CREDITS.md`
 
 ## 기술 스택
 
@@ -167,14 +191,15 @@ node tools/bump-version.js --check  # sw.js 프리캐시 누락만 검사
 ├── js/                     # 공통 스크립트
 │   ├── nav.js              # 메뉴 정의(MENU), 헤더/사이드바 렌더링
 │   ├── script.js           # 단위 변환, 토스트, 공유, 공통 유틸
-│   ├── landing.js          # 랜딩 페이지 애니메이션
+│   ├── landing.js          # 랜딩 페이지 스크롤 연출
 │   ├── input-validation.js # 입력 필드 유효성 검사
 │   ├── pr-history.js       # PR 기록 저장/조회 (nsca, weightlifting)
 │   └── pwa.js              # SW 등록, 설치 프롬프트, 업데이트 알림
 ├── assets/                 # 아이콘 및 OG 이미지 (SVG 원본 + PNG)
-├── img/                    # 랜딩 페이지 배경 이미지 (WebP)
+├── img/landing/            # 랜딩 페이지 사진 (WebP, 출처는 CREDITS.md)
 ├── tools/                  # 개발용 Node 스크립트 (사이트에서 사용하지 않음)
 │   ├── bump-version.js     # 캐시 버전 갱신 + 프리캐시 검사
+│   ├── build-i18n.js       # 번역 사전 생성 (i18n/strings.js → en/ja/zh.js)
 │   └── fetch-open-data.js  # 오픈 리더보드 데이터 수집
 ├── weightlifting/          # 웨이트리프팅 동작 상관관계
 ├── nsca/                   # NSCA 기반 1RM 최대중량

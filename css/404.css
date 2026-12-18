@@ -4,7 +4,7 @@
     align-items: center;
     justify-content: center;
     min-height: 100vh;
-    background: #121417;
+    background: var(--bg-body);
     padding: 40px 20px;
 }
 
@@ -16,7 +16,7 @@
 .no-rep-code {
     font-size: 120px;
     font-weight: 900;
-    color: #e0fd53;
+    color: var(--accent-text);
     line-height: 1;
     letter-spacing: -4px;
     margin-bottom: 24px;
@@ -25,7 +25,7 @@
 .no-rep-title {
     font-size: 32px;
     font-weight: 800;
-    color: #f9fafb;
+    color: var(--text-primary);
     text-transform: uppercase;
     letter-spacing: 2px;
     margin: 0 0 16px;
@@ -33,7 +33,7 @@
 
 .no-rep-desc {
     font-size: 16px;
-    color: #6b7684;
+    color: var(--text-tertiary);
     margin: 0 0 48px;
     line-height: 1.6;
 }
@@ -72,15 +72,15 @@
 }
 
 .no-rep-btn.secondary {
-    background: rgba(255, 255, 255, 0.06);
-    color: #b0b8c1;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(var(--fg-rgb), 0.06);
+    color: var(--text-secondary);
+    border: 1px solid rgba(var(--fg-rgb), 0.12);
 }
 
 .no-rep-btn.secondary:hover {
-    background: rgba(255, 255, 255, 0.12);
-    border-color: rgba(255, 255, 255, 0.25);
-    color: #f9fafb;
+    background: rgba(var(--fg-rgb), 0.12);
+    border-color: rgba(var(--fg-rgb), 0.25);
+    color: var(--text-primary);
 }
 
 @media (max-width: 768px) {

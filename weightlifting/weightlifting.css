@@ -63,7 +63,7 @@
 }
 
 .calculator-card--movement .calculator-input .input-with-unit input:focus {
-    border-color: var(--accent-primary);
+    border-color: var(--accent-line);
     background: var(--bg-primary);
     outline: none;
 }
@@ -130,7 +130,7 @@
 }
 
 .calculator-card--movement .movement-result-row:nth-child(odd) {
-    background: rgba(255, 255, 255, 0.02);
+    background: rgba(var(--fg-rgb), 0.02);
 }
 
 .calculator-card--movement .movement-result-row:hover {
@@ -150,7 +150,7 @@
 }
 
 .calculator-card--movement .result-range .range-badge {
-    color: var(--accent-primary);
+    color: var(--accent-text);
     font-size: 0.82rem;
 }
 
@@ -228,7 +228,7 @@
 }
 
 .correlation-item .percentage {
-    color: var(--accent-primary);
+    color: var(--accent-text);
     font-weight: 500;
 }
 
@@ -237,7 +237,7 @@
 }
 
 .coefficient-row .value {
-    color: var(--accent-primary);
+    color: var(--accent-text);
     font-weight: 500;
 }
 

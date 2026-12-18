@@ -324,7 +324,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             });
 
-            shareContent('웨이트리프팅 동작 계산 결과', shareText, false);
+            shareContent(t('웨이트리프팅 동작 계산 결과'), shareText, false);
         });
     });
 

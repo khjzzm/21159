@@ -2,6 +2,8 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
+    <script>try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}</script>
+    <script src="/js/i18n.js?v=1797561741"></script>
     <script>if(location.pathname!=="/"&&!location.pathname.endsWith("/")&&location.pathname.indexOf(".")===-1)location.replace(location.pathname+"/"+location.search+location.hash);</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Preconnect -->
@@ -11,13 +13,13 @@
 
 
     <meta name="google-site-verification" content="hIQZKOIVsdm5-LaQ_C8z2D_3Cd7BJeeAjin0nF3FmWc">
-    <title>The Girls — CrossFit Benchmark WODs | 21-15-9</title>
+    <title>Benchmark WODs — The Girls 벤치마크 워크아웃 | 21-15-9</title>
     <meta name="description" content="크로스핏 The Girls 벤치마크 WOD 모음 — Fran, Grace, Diane 등 레벨별 목표 시간 가이드">
     <meta name="keywords" content="크로스핏 The Girls, Benchmark WOD, Fran, Grace, Diane, CrossFit Level, 벤치마크 워크아웃">
     <meta name="robots" content="index, follow">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="The Girls — CrossFit Benchmark WODs | 21-15-9">
+    <meta property="og:title" content="Benchmark WODs — The Girls 벤치마크 워크아웃 | 21-15-9">
     <meta property="og:description" content="크로스핏 The Girls 레벨별 목표 시간 가이드">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://21-15-9.com/the-girls/">
@@ -27,7 +29,7 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="The Girls — CrossFit Benchmark WODs | 21-15-9">
+    <meta name="twitter:title" content="Benchmark WODs — The Girls 벤치마크 워크아웃 | 21-15-9">
     <meta name="twitter:description" content="크로스핏 The Girls 레벨별 목표 시간 가이드">
     <meta name="twitter:image" content="https://21-15-9.com/assets/og-image.png">
 
@@ -55,9 +57,10 @@
     <meta name="apple-mobile-web-app-title" content="21-15-9">
 
     <link rel="canonical" href="https://21-15-9.com/the-girls/">
-    <link rel="stylesheet" href="/css/common.css?v=1797556944">
-    <link rel="stylesheet" href="/css/nav.css?v=1797556944">
-    <link rel="stylesheet" href="the-girls.css?v=1797556944">
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-condensed-600.woff2" crossorigin>
+    <link rel="stylesheet" href="/css/common.css?v=1797561741">
+    <link rel="stylesheet" href="/css/nav.css?v=1797561741">
+    <link rel="stylesheet" href="the-girls.css?v=1797561741">
 
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -74,7 +77,7 @@
             {
                 "@type": "ListItem",
                 "position": 2,
-                "name": "The Girls",
+                "name": "Benchmark WODs",
                 "item": "https://21-15-9.com/the-girls/"
             }
         ]
@@ -85,12 +88,12 @@
     <header class="header-container" role="banner">
         <div class="header-content"></div>
     </header>
-    <script src="/js/nav.js?v=1797556944"></script>
+    <script src="/js/nav.js?v=1797561741"></script>
 
     <main class="wrapper" id="main-content">
         <div class="container">
             <div class="page-header">
-                <h1>The Girls</h1>
+                <h1>Benchmark WODs</h1>
                 <p>레벨별 목표 시간 가이드</p>
             </div>
 
@@ -144,8 +147,8 @@
     </main>
 
     <div id="toast-container"></div>
-    <script src="the-girls.js?v=1797556944"></script>
-    <script src="/js/script.js?v=1797556944"></script>
-    <script src="/js/pwa.js?v=1797556944"></script>
+    <script src="the-girls.js?v=1797561741"></script>
+    <script src="/js/script.js?v=1797561741"></script>
+    <script src="/js/pwa.js?v=1797561741"></script>
 </body>
 </html>

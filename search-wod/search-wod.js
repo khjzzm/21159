@@ -1,5 +1,7 @@
 document.addEventListener('DOMContentLoaded', function() {
-    var showKr = true;
+    // 한국어가 아니면 동작·장비를 영문 이름으로만 보여 준다
+    var isKorean = !window.I18N || I18N.lang === 'ko';
+    var showKr = isKorean;
     var currentPage = 1;
     var isLoading = false;
     var noMoreResults = false;
@@ -80,7 +82,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
             var isSelected = selectedArr.indexOf(item.slug) !== -1;
             var label = showKr ? item.krName : item.name;
-            var sub = showKr ? item.name : item.krName;
+            var sub = showKr ? item.name : (isKorean ? item.krName : '');
 
             var div = document.createElement('div');
             div.className = 'picker-item' + (isSelected ? ' selected' : '');

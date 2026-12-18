@@ -12,8 +12,8 @@
 }
 
 .pause-btn {
-    border-color: var(--accent-primary);
-    color: var(--accent-primary);
+    border-color: var(--accent-line);
+    color: var(--accent-text);
 }
 
 /* 타이머 모드 선택 */
@@ -36,8 +36,8 @@
 .time-display {
     font-size: clamp(3rem, 8vw, 6rem);
     font-weight: 700;
-    color: var(--accent-primary);
-    font-family: inherit;
+    color: var(--accent-text);
+    font-family: var(--font-display);
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.02em;
     margin-bottom: 10px;
@@ -74,7 +74,7 @@
 .round-number {
     font-size: 1.5rem;
     font-weight: 700;
-    color: var(--accent-primary);
+    color: var(--accent-text);
     margin: 0 5px;
 }
 
@@ -128,8 +128,8 @@
     padding: 10px 8px;
     border: 1px solid var(--border-light);
     border-radius: 12px;
-    background: #2a2a2a;
-    color: #ffffff;
+    background: var(--surface-3);
+    color: var(--text-primary);
     font-size: 16px;
     text-align: center;
     transition: all 0.3s ease;
@@ -139,15 +139,15 @@
 
 .time-inputs input:focus {
     outline: none;
-    border-color: var(--accent-primary);
-    background: #333;
+    border-color: var(--accent-line);
+    background: var(--surface-4);
     box-shadow: 0 0 0 3px rgba(224, 253, 83, 0.1), 0 2px 8px rgba(0, 0, 0, 0.1);
     transform: translateY(-1px);
 }
 
 .time-inputs input:hover {
-    border-color: var(--accent-primary);
-    background: #333;
+    border-color: var(--accent-line);
+    background: var(--surface-4);
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
@@ -210,7 +210,7 @@
 }
 
 .timer-display.warning .time-display {
-    color: #ffd60a;
+    color: var(--warn);
     text-shadow: 0 2px 8px rgba(255, 193, 7, 0.5);
     animation: warning-pulse 1s ease-in-out infinite;
 }
@@ -221,7 +221,7 @@
 }
 
 .timer-display.danger .time-display {
-    color: #ff6b6b;
+    color: var(--danger);
     text-shadow: 0 2px 8px rgba(220, 53, 69, 0.5);
     animation: danger-pulse 0.5s ease-in-out infinite;
 }

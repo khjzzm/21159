@@ -20,7 +20,7 @@
     display: block;
     font-size: 72px;
     font-weight: 900;
-    color: var(--accent-primary);
+    color: var(--accent-text);
     line-height: 1;
     letter-spacing: -3px;
     transition: all 0.3s;
@@ -90,7 +90,7 @@
 
 .pct-field select:focus {
     outline: none;
-    border-color: var(--accent-primary);
+    border-color: var(--accent-line);
 }
 
 /* 토글 버튼 그룹 */
@@ -146,7 +146,7 @@
     letter-spacing: 0.3px;
     padding: 4px 8px;
     background: rgba(224, 253, 83, 0.1);
-    color: var(--accent-primary);
+    color: var(--accent-text);
     border-radius: 4px;
     white-space: nowrap;
 }
@@ -242,7 +242,7 @@
 .pct-time-input input:focus,
 .pct-reps-input input:focus {
     outline: none;
-    border-color: var(--accent-primary);
+    border-color: var(--accent-line);
     box-shadow: 0 0 0 2px rgba(224, 253, 83, 0.15);
 }
 
@@ -298,7 +298,7 @@
     width: 36px;
     height: 36px;
     border: 3px solid var(--border-light);
-    border-top-color: var(--accent-primary);
+    border-top-color: var(--accent-line);
     border-radius: 50%;
     margin: 0 auto 12px;
     animation: spin 0.8s linear infinite;
@@ -331,7 +331,7 @@
 .pct-big-number {
     font-size: 64px;
     font-weight: 900;
-    color: var(--accent-primary);
+    color: var(--accent-text);
     line-height: 1.1;
     margin: 8px 0;
     letter-spacing: -2px;
@@ -369,7 +369,7 @@
     top: -4px;
     width: 4px;
     height: 20px;
-    background: #fff;
+    background: var(--text-primary);
     border-radius: 2px;
     box-shadow: 0 0 6px rgba(224, 253, 83, 0.5);
     transition: left 0.6s ease;
@@ -394,7 +394,7 @@
 .pct-error {
     text-align: center;
     padding: 20px;
-    color: #ff6b6b;
+    color: var(--danger);
     font-size: 14px;
     font-weight: 600;
 }
