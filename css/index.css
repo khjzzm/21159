@@ -1169,3 +1169,10 @@ html:not(.scrolly) .rail {
 }
 
 .card-more { font-size: 13px; letter-spacing: 0.02em; }
+
+/* 랜딩 광고 영역 */
+.lp-ad {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 32px 24px 0;
+}

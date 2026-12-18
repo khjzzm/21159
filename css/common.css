@@ -424,6 +424,18 @@ body {
     display: block;
 }
 
+/* 광고 프레임은 밝은 배색 문서다. 페이지가 다크(color-scheme: dark)일 때 프레임의
+   color-scheme 이 다르면 브라우저가 프레임 뒤에 불투명한 흰 배경을 깔아 큰 흰 상자로 보인다.
+   프레임 쪽을 light 로 맞춰 투명하게 둔다. */
+iframe {
+    color-scheme: light;
+}
+
+/* 광고가 채워지지 않았으면 자리를 차지하지 않게 한다 */
+ins.adsbygoogle[data-ad-status="unfilled"] {
+    display: none !important;
+}
+
 /* 페이지 헤더 */
 .page-header {
     text-align: center;
