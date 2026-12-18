@@ -372,3 +372,54 @@ document.addEventListener('DOMContentLoaded', function() {
     window.addEventListener('scroll', animateBars);
     animateBars();
 });
+
+// ========== 2027 시즌 일정 ==========
+// 시각은 UTC. 발표는 수요일 정오(PT), 점수 제출 마감은 월요일 오후 5시(PT).
+// 날짜만 있는 항목(time 없음)은 현지 날짜로 그대로 보여 준다.
+(function () {
+    var SEASON = [
+        { name: '오픈 등록 시작', date: '2027-01-07' },
+        { name: '27.1 발표', time: '2027-02-17T20:00:00Z' },
+        { name: '27.1 제출 마감', time: '2027-02-23T01:00:00Z' },
+        { name: '27.2 발표', time: '2027-02-24T20:00:00Z' },
+        { name: '27.2 제출 마감', time: '2027-03-02T01:00:00Z' },
+        { name: '27.3 발표', time: '2027-03-03T20:00:00Z' },
+        { name: '27.3 제출 마감', time: '2027-03-09T01:00:00Z' },
+        { name: '쿼터파이널', date: '2027-03-15', end: '2027-03-22' },
+        { name: 'CrossFit Games (팜플로나)', date: '2027-07-29', end: '2027-08-01' }
+    ];
+
+    var list = document.getElementById('season-list');
+    if (!list) return;
+
+    var locale = { ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', zh: 'zh-CN' }[(window.I18N && I18N.lang) || 'ko'];
+    var dateFmt = new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric', weekday: 'short' });
+    var timeFmt = new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric', weekday: 'short', hour: 'numeric', minute: '2-digit' });
+
+    function localDate(text) {
+        var p = text.split('-').map(Number);
+        return new Date(p[0], p[1] - 1, p[2]);
+    }
+
+    var now = Date.now();
+    var nextIndex = -1;
+    var html = SEASON.map(function (ev, i) {
+        var start = ev.time ? new Date(ev.time) : localDate(ev.date);
+        // 날짜만 있는 항목은 그날(또는 종료일)이 끝날 때까지 지나지 않은 것으로 본다
+        var endsAt = ev.time ? start.getTime() : localDate(ev.end || ev.date).getTime() + 86400000;
+        var past = endsAt < now;
+        if (!past && nextIndex === -1) nextIndex = i;
+        var when = ev.time ? timeFmt.format(start) : dateFmt.format(start) + (ev.end ? ' – ' + dateFmt.format(localDate(ev.end)) : '');
+        return '<li class="' + (past ? 'past' : '') + (i === nextIndex ? ' next' : '') + '">' +
+            '<span class="season-event">' + ev.name + '</span><span class="season-when" data-no-i18n>' + when + '</span></li>';
+    }).join('');
+    list.innerHTML = html;
+
+    var nextEl = document.getElementById('season-next');
+    if (nextIndex === -1) { nextEl.textContent = ''; return; }
+    var next = SEASON[nextIndex];
+    var target = next.time ? new Date(next.time).getTime() : localDate(next.date).getTime();
+    var days = Math.ceil((target - now) / 86400000);
+    // 이름과 D-day 를 따로 넣어 각각 번역되게 한다
+    nextEl.innerHTML = '<span>다음 일정:</span> <span>' + next.name + '</span> <span data-no-i18n>· ' + (days > 0 ? 'D-' + days : '') + '</span>' + (days > 0 ? '' : '<span>진행 중</span>');
+})();

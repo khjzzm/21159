@@ -93,7 +93,7 @@ function generateKoreanTables() {
             div.className = 'table-container';
             div.dataset.age = age;
             if (i > 0) div.style.display = 'none';
-            div.innerHTML = generateRecordTable(WEIGHTLIFTING_RECORDS.korean[gender][age]);
+            div.innerHTML = generateRecordTable(WEIGHTLIFTING_RECORDS.korean[gender][age], { gender: gender });
             container.appendChild(div);
         });
     });
@@ -104,7 +104,9 @@ function generateSimpleTables(prefix, tables, options) {
     ['men', 'women'].forEach(function(gender) {
         var div = document.createElement('div');
         div.className = 'table-container';
-        div.innerHTML = generateRecordTable(tables[gender], options);
+        var opts = { gender: gender };
+        if (options) for (var key in options) opts[key] = options[key];
+        div.innerHTML = generateRecordTable(tables[gender], opts);
         document.getElementById(prefix + '-' + gender + '-records').appendChild(div);
     });
 }
@@ -122,7 +124,7 @@ function generateRecordTable(table, options) {
     html += '<table class="records-table"><thead><tr>';
     html += '<th>체급</th><th>종목</th><th>기록</th><th>성명</th>';
     html += '<th>' + (isWorld ? '국가' : '소속') + '</th>' + (isWorld ? '' : '<th>생년</th>');
-    html += '<th>수립대회</th><th>수립일</th>';
+    html += '<th>수립대회</th><th>수립일</th><th class="sinclair">Sinclair</th>';
     html += '</tr></thead><tbody>';
 
     table.classes.forEach(function(weightClass) {
@@ -145,12 +147,21 @@ function generateRecordTable(table, options) {
             if (!isWorld) html += '<td class="birth-year">' + cell(3) + '</td>';
             html += '<td class="competition">' + cell(4) + '</td>';
             html += '<td class="date">' + cell(5) + '</td>';
+            html += '<td class="sinclair">' + (lift.key === 'total' ? sinclairOf(weightClass.wc, rec[0], options && options.gender) : '') + '</td>';
             html += '</tr>';
         });
     });
 
     html += '</tbody></table>';
     return html;
+}
+
+// 합계 기록의 Sinclair 점수. 실제 계체 체중을 알 수 없어 체급 상한 체중으로 계산한 참고값이다.
+// 최중량급(+110 등)은 체중 기준이 없어 표시하지 않는다.
+function sinclairOf(weightClass, total, gender) {
+    if (!window.LiftingPoints || !gender || weightClass.charAt(0) === '+') return '';
+    var points = LiftingPoints.sinclair(total, parseFloat(weightClass), gender);
+    return points ? points.toFixed(1) : '';
 }
 
 // ========== Row Classes ==========

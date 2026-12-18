@@ -17,7 +17,9 @@
             title: 'Train', href: '/search-wod/', items: [
                 { href: '/search-wod/', label: 'WOD Search' },
                 { href: '/random-wod/', label: 'Random WOD' },
-                { href: '/timer/', label: 'Timer' }
+                { href: '/timer/', label: 'Timer' },
+                { href: '/pace/', label: 'WOD Pace' },
+                { href: '/hyrox/', label: 'HYROX Pace' }
             ]
         },
         {
@@ -25,13 +27,15 @@
                 { href: '/nsca/', label: '1RM Calculator' },
                 { href: '/plates/', label: 'Plate Calculator' },
                 { href: '/convert/', label: 'LB / KG Converter' },
-                { href: '/erg/', label: 'Erg Calculator' }
+                { href: '/erg/', label: 'Erg Calculator' },
+                { href: '/percent/', label: 'Percent Table' }
             ]
         },
         {
             title: 'Weightlifting', href: '/weightlifting/', items: [
                 { href: '/weightlifting/', label: 'Lift Ratio' },
-                { href: '/weightlifting-record/', label: 'Weightlifting Records' }
+                { href: '/weightlifting-record/', label: 'Weightlifting Records' },
+                { href: '/sinclair/', label: 'Sinclair Calculator' }
             ]
         },
         {

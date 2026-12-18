@@ -1,0 +1,277 @@
+/* =========================
+   계산 도구 공통 스타일
+   sinclair/, percent/, pace/, hyrox/ 페이지와 Open 시즌 카드가 함께 쓴다.
+========================= */
+.tool-page {
+    max-width: 880px;
+    margin: 0 auto;
+    padding-bottom: 24px;
+}
+
+.tool-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.tool-card > h2 {
+    margin: 0 0 14px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.tool-hint {
+    margin: 0 0 14px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-tertiary);
+}
+
+.tool-note {
+    margin: 12px 0 0;
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--text-tertiary);
+}
+
+/* 입력 줄 */
+.tool-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+}
+
+.tool-field label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+.tool-field input,
+.tool-field select {
+    height: 44px;
+    margin: 0;
+    padding: 0 12px;
+    font-size: 16px;
+    border: 1px solid var(--border-medium);
+    border-radius: var(--radius-md);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+.tool-time {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.tool-time span {
+    color: var(--text-tertiary);
+    font-weight: 700;
+}
+
+.tool-card .segmented {
+    margin: 0 0 14px;
+    max-width: 320px;
+}
+
+/* 결과 숫자 */
+.tool-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.tool-result {
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    background: var(--bg-primary);
+    border: 1px solid var(--border-light);
+}
+
+.tool-result-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-tertiary);
+}
+
+.tool-result-value {
+    display: block;
+    margin-top: 4px;
+    font-family: var(--font-display);
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 1.05;
+    color: var(--accent-text);
+    font-variant-numeric: tabular-nums;
+}
+
+.tool-result-sub {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--text-tertiary);
+}
+
+/* 표 */
+.tool-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.tool-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+
+.tool-table th,
+.tool-table td {
+    padding: 10px 12px;
+    text-align: right;
+    font-size: 14px;
+    border-bottom: 1px solid var(--line-soft);
+    white-space: nowrap;
+}
+
+.tool-table th:first-child,
+.tool-table td:first-child {
+    text-align: left;
+}
+
+.tool-table th {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.tool-table td {
+    color: var(--text-primary);
+}
+
+.tool-table td.strong {
+    font-weight: 700;
+    color: var(--accent-text);
+}
+
+.tool-table td.dim {
+    color: var(--text-tertiary);
+}
+
+.tool-table tr.row-total td {
+    font-weight: 700;
+    border-top: 2px solid var(--line);
+}
+
+.tool-empty {
+    padding: 20px 0 4px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-tertiary);
+}
+
+/* =========================
+   2027 시즌 일정 카드 (Open Workouts)
+========================= */
+.season-card {
+    max-width: 880px;
+    margin: 0 auto 24px;
+    padding: 20px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+}
+
+.season-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 14px;
+}
+
+.season-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--text-primary);
+}
+
+.season-next {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent-text);
+}
+
+.season-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.season-list li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 0;
+    border-top: 1px solid var(--line-soft);
+    font-size: 14px;
+}
+
+.season-list li.past {
+    opacity: 0.45;
+}
+
+.season-list li.next .season-event {
+    color: var(--accent-text);
+}
+
+.season-event {
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.season-when {
+    color: var(--text-secondary);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 480px) {
+    .tool-card,
+    .season-card {
+        padding: 16px;
+    }
+
+    .tool-result-value {
+        font-size: 34px;
+    }
+
+    .tool-table th,
+    .tool-table td {
+        padding: 8px 8px;
+        font-size: 13px;
+    }
+
+    .season-list li {
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .season-when {
+        text-align: left;
+    }
+}

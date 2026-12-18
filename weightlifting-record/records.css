@@ -291,6 +291,7 @@
 
     /* Hide columns 5+ on mobile */
     .records-table th:nth-child(n+5),
+    .records-table td.sinclair,
     .records-table td.date,
     .records-table td.affiliation,
     .records-table td.birth-year,
@@ -355,4 +356,13 @@
         max-width: 100px;
         word-break: keep-all;
     }
+}
+
+/* Sinclair 참고 점수 */
+.records-table td.sinclair {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--accent-text);
+    font-variant-numeric: tabular-nums;
 }

@@ -507,3 +507,10 @@
         font-size: 0.9rem;
     }
 }
+
+/* Percent Table 로 가는 링크 */
+.tool-link-row {
+    margin: 20px 0 0;
+    text-align: center;
+    font-size: 14px;
+}

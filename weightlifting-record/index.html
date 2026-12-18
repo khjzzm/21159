@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <script>try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}</script>
-    <script src="/js/i18n.js?v=1797561741"></script>
+    <script src="/js/i18n.js?v=1797563329"></script>
     <script>if(location.pathname!=="/"&&!location.pathname.endsWith("/")&&location.pathname.indexOf(".")===-1)location.replace(location.pathname+"/"+location.search+location.hash);</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Preconnect -->
@@ -51,9 +51,9 @@
 
     <!-- Stylesheets -->
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-condensed-600.woff2" crossorigin>
-    <link rel="stylesheet" href="/css/common.css?v=1797561741">
-    <link rel="stylesheet" href="/css/nav.css?v=1797561741">
-    <link rel="stylesheet" href="records.css?v=1797561741">
+    <link rel="stylesheet" href="/css/common.css?v=1797563329">
+    <link rel="stylesheet" href="/css/nav.css?v=1797563329">
+    <link rel="stylesheet" href="records.css?v=1797563329">
 
     <!-- PWA Manifest -->
     <link rel="manifest" href="/manifest.json">
@@ -88,7 +88,7 @@
     <header class="header-container" role="banner">
         <div class="header-content"></div>
     </header>
-    <script src="/js/nav.js?v=1797561741"></script>
+    <script src="/js/nav.js?v=1797563329"></script>
 
     <main class="wrapper" id="main-content">
         <div class="container">
@@ -147,6 +147,7 @@
             </div>
 
             <p class="records-note">출처: <a href="http://www.weightlifting.or.kr/" target="_blank" rel="noopener">대한역도연맹</a> 한국기록표(2026.12.17) · 동호인기록표(2026.12.01). 소속은 수립 당시 소속이며, 학교 뒤 숫자는 학년입니다. <span class="standard-label">기준기록</span>은 2026년 체급 개편으로 정해진 기준으로, 아직 수립자가 없는 기록입니다. 동호인기록은 대한역도연맹 주최대회 기록만 인정됩니다. 세계기록은 2026년 8월 IWF 체급 개편 이후 기록으로, 위키백과의 IWF 세계기록 목록을 2026.12.18에 확인한 내용입니다.</p>
+            <p class="records-note">Sinclair 열은 합계 기록을 체급 상한 체중으로 환산한 참고 점수입니다(실제 계체 체중이 아니므로 공식 점수와 다릅니다). 직접 계산하려면 <a href="/sinclair/">Sinclair Calculator</a>를 쓰세요.</p>
 
         </div>
         <!-- 컨텐츠 하단 광고 -->
@@ -166,9 +167,10 @@
     <!-- Toast Container -->
     <div id="toast-container"></div>
 
-    <!-- Scripts -->    <script src="/js/script.js?v=1797561741"></script>
-    <script src="/js/pwa.js?v=1797561741"></script>
-    <script src="records-data.js?v=1797561741"></script>
-    <script src="records.js?v=1797561741"></script>
+    <!-- Scripts -->    <script src="/js/script.js?v=1797563329"></script>
+    <script src="/js/pwa.js?v=1797563329"></script>
+    <script src="/js/lifting-points.js?v=1797563329"></script>
+    <script src="records-data.js?v=1797563329"></script>
+    <script src="records.js?v=1797563329"></script>
 </body>
 </html>

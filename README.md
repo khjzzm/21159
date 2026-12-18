@@ -89,6 +89,26 @@
 - 동작, 장비별 크로스핏 워크아웃 검색
 - 필터 조합으로 원하는 WOD 찾기
 
+### 🧮 Sinclair Calculator
+- 역도 Sinclair 점수 (2025~2028 계수)와 체급별 세계기록 기준 Robi 점수
+- 기록표의 합계 줄에도 Sinclair 참고 점수 표시 (체급 상한 체중 기준)
+- 계산식은 `js/lifting-points.js`
+
+### 📐 Percent Table
+- 1RM 기준 50~100% 훈련 무게표, RPE 표(RTS), Prilepin 표
+
+### 🏃 WOD Pace / HYROX Pace
+- WOD Pace: For Time 목표 시간과 렙 구성으로 세트별 통과 시간, AMRAP 목표 라운드로 라운드당 시간
+- HYROX Pace: 목표 완주 시간과 스테이션 예상 시간으로 필요한 러닝 페이스와 16개 구간 통과 시간
+
+### 📅 2027 시즌 일정
+- Open Workouts 상단에 오픈 등록·발표·제출 마감·쿼터파이널·게임즈 일정과 다음 일정까지 남은 날짜
+- 일정은 `crossfit-wod/open.js`의 `SEASON` 배열 (UTC 시각, 기기 시간대로 표시)
+
+### 📈 My PR 기록 추이와 백업
+- 값을 고칠 때마다 날짜와 함께 쌓아 그래프와 목록으로 표시
+- 내보내기/가져오기로 기기에 저장된 기록 전체를 JSON 파일로 옮김
+
 ### 🎲 Random WOD
 - 랜덤 크로스핏 워크아웃 생성기
 

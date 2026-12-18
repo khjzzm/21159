@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <script>try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}</script>
-    <script src="/js/i18n.js?v=1797561741"></script>
+    <script src="/js/i18n.js?v=1797563329"></script>
     <script>if(location.pathname!=="/"&&!location.pathname.endsWith("/")&&location.pathname.indexOf(".")===-1)location.replace(location.pathname+"/"+location.search+location.hash);</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Preconnect -->
@@ -36,9 +36,10 @@
 
     <link rel="canonical" href="https://21-15-9.com/crossfit-wod">
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-condensed-600.woff2" crossorigin>
-    <link rel="stylesheet" href="/css/common.css?v=1797561741">
-    <link rel="stylesheet" href="/css/nav.css?v=1797561741">
-    <link rel="stylesheet" href="open.css?v=1797561741">
+    <link rel="stylesheet" href="/css/common.css?v=1797563329">
+    <link rel="stylesheet" href="/css/nav.css?v=1797563329">
+    <link rel="stylesheet" href="/css/tools.css?v=1797563329">
+    <link rel="stylesheet" href="open.css?v=1797563329">
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-M7V24WCSR0"></script>
@@ -90,7 +91,7 @@
     <header class="header-container" role="banner">
         <div class="header-content"></div>
     </header>
-    <script src="/js/nav.js?v=1797561741"></script>
+    <script src="/js/nav.js?v=1797563329"></script>
 
     <main class="wrapper" id="main-content">
         <!-- 헤더 영역 -->
@@ -101,6 +102,16 @@
                 <h1>Open Workouts</h1>
                 <p>CrossFit Open Workouts Archive</p>
             </div>
+
+            <!-- 2027 시즌 일정 (내용은 open.js 의 SEASON 에서 채운다) -->
+            <section class="season-card" id="season-card" aria-labelledby="season-title">
+                <div class="season-head">
+                    <h2 class="season-title" id="season-title">2027 Season</h2>
+                    <span class="season-next" id="season-next"></span>
+                </div>
+                <ul class="season-list" id="season-list"></ul>
+                <p class="tool-note">미국 태평양 시간 기준 공식 발표를 내 기기의 시간대로 바꿔 표시합니다. 일정은 바뀔 수 있으니 <a href="https://games.crossfit.com/" target="_blank" rel="noopener">games.crossfit.com</a>에서 확인하세요.</p>
+            </section>
 
             <!-- 탭 토글 -->
             <div class="toggle-container open-toggle segmented">
@@ -1433,8 +1444,8 @@
                  (adsbygoogle = window.adsbygoogle || []).push({});
             </script>
         </div>
-    </main>    <script src="/js/script.js?v=1797561741"></script>
-    <script src="/js/pwa.js?v=1797561741"></script>
-    <script src="open.js?v=1797561741"></script>
+    </main>    <script src="/js/script.js?v=1797563329"></script>
+    <script src="/js/pwa.js?v=1797563329"></script>
+    <script src="open.js?v=1797563329"></script>
 </body>
 </html>

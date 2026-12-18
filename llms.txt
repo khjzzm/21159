@@ -72,6 +72,22 @@
 - URL: https://21-15-9.com/random-wod/
 - 랜덤 크로스핏 워크아웃 생성기
 
+### Sinclair Calculator
+- URL: https://21-15-9.com/sinclair/
+- 역도 Sinclair 점수 (2025~2028 계수)와 체급별 세계기록 기준 Robi 점수 계산
+
+### Percent Table
+- URL: https://21-15-9.com/percent/
+- 1RM 기준 50~100% 훈련 무게표, RPE 표, Prilepin 표
+
+### WOD Pace
+- URL: https://21-15-9.com/pace/
+- For Time 목표 시간과 렙 구성으로 세트별 통과 시간, AMRAP 목표 라운드로 라운드당 시간 계산
+
+### HYROX Pace
+- URL: https://21-15-9.com/hyrox/
+- HYROX 목표 완주 시간에 필요한 러닝 페이스와 구간별 통과 시간
+
 ### Timer
 - URL: https://21-15-9.com/timer/
 - For Time, AMRAP, EMOM, TABATA 4가지 타이머
