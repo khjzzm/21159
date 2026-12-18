@@ -54,6 +54,7 @@
     grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
     gap: 16px;
     padding: 8px 0 40px;
+    align-items: start;
 }
 
 /* WOD Card */
@@ -130,8 +131,8 @@
 }
 
 .toggle-arrow {
+    display: inline-flex;
     transition: transform 0.2s;
-    font-size: 10px;
 }
 
 .wod-card.expanded .toggle-arrow {

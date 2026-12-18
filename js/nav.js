@@ -38,6 +38,10 @@
         }
     ];
 
+    var SVG_OPEN = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">';
+    var ICON_MENU = SVG_OPEN + '<path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+    var ICON_CLOSE = SVG_OPEN + '<path d="M6 6l12 12M18 6L6 18"/></svg>';
+
     // '/nsca', '/nsca/', '/nsca/index.html' → '/nsca'
     function normalize(path) {
         return path.replace(/index\.html$/, '').replace(/\/$/, '');
@@ -81,7 +85,7 @@
                     '<div class="mega-menu">' + columns + '</div>' +
                 '</div>' +
             '</nav>' +
-            '<button class="hamburger-menu" id="hamburgerMenu" aria-label="메뉴 열기" aria-expanded="false" aria-controls="sidebarNav">☰</button>';
+            '<button class="hamburger-menu" id="hamburgerMenu" aria-label="메뉴 열기" aria-expanded="false" aria-controls="sidebarNav">' + ICON_MENU + '</button>';
     }
 
     function renderSidebar() {
@@ -98,7 +102,7 @@
             '<nav class="sidebar-nav" id="sidebarNav" aria-label="모바일 메뉴" aria-hidden="true">' +
                 '<div class="sidebar-header">' +
                     '<span class="sidebar-title">21-15-9</span>' +
-                    '<button class="sidebar-close" id="sidebarClose" aria-label="메뉴 닫기">✕</button>' +
+                    '<button class="sidebar-close" id="sidebarClose" aria-label="메뉴 닫기">' + ICON_CLOSE + '</button>' +
                 '</div>' +
                 '<div class="sidebar-content">' + groups +
                     '<nav class="sidebar-secondary" aria-label="Secondary"><ul>' +
@@ -122,7 +126,7 @@
         document.body.style.overflow = isOpen ? 'hidden' : '';
 
         if (hamburger) {
-            hamburger.textContent = isOpen ? '✕' : '☰';
+            hamburger.innerHTML = isOpen ? ICON_CLOSE : ICON_MENU;
             hamburger.setAttribute('aria-expanded', String(isOpen));
             hamburger.setAttribute('aria-label', isOpen ? '메뉴 닫기' : '메뉴 열기');
         }

@@ -160,7 +160,7 @@
                 rxHtml +
             '</div>' +
             '<div class="wod-tribute-toggle">' +
-                '<span class="toggle-arrow">&#9654;</span>' +
+                '<span class="toggle-arrow"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span>' +
                 '<span>Tribute</span>' +
             '</div>' +
             '<div class="wod-tribute">' +

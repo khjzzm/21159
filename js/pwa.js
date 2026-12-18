@@ -33,8 +33,20 @@ window.addEventListener('appinstalled', () => {
     showToast('21-15-9 앱이 설치되었습니다!');
 });
 
+// 닫은 뒤 30일 동안은 설치 버튼을 다시 띄우지 않는다
+var INSTALL_DISMISS_KEY = 'pwa-install-dismissed';
+var INSTALL_DISMISS_MS = 30 * 24 * 60 * 60 * 1000;
+
+function isInstallDismissed() {
+    try {
+        return Date.now() - Number(localStorage.getItem(INSTALL_DISMISS_KEY) || 0) < INSTALL_DISMISS_MS;
+    } catch (e) {
+        return false;
+    }
+}
+
 function showInstallPrompt() {
-    if (document.getElementById('pwa-install-btn')) return;
+    if (document.getElementById('pwa-install-btn') || isInstallDismissed()) return;
 
     const wrap = document.createElement('div');
     wrap.id = 'pwa-install-btn';
@@ -53,10 +65,14 @@ function showInstallPrompt() {
     });
 
     const closeBtn = document.createElement('button');
-    closeBtn.textContent = '✕';
+    closeBtn.innerHTML = '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
     closeBtn.className = 'pwa-install-close';
     closeBtn.setAttribute('aria-label', '닫기');
-    closeBtn.addEventListener('click', (e) => { e.stopPropagation(); hideInstallPrompt(); });
+    closeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        try { localStorage.setItem(INSTALL_DISMISS_KEY, String(Date.now())); } catch (err) { /* 저장 실패는 무시 */ }
+        hideInstallPrompt();
+    });
 
     wrap.appendChild(btn);
     wrap.appendChild(closeBtn);

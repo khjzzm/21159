@@ -417,7 +417,7 @@
 
     function updateSummary() {
         summaryYear.textContent = currentYear;
-        summaryDiv.textContent = currentDivision === 1 ? 'Male' : 'Female';
+        summaryDiv.textContent = currentDivision === 1 ? '남자' : '여자';
         summaryEvent.textContent = currentYear.toString().slice(2) + '.' + currentEvent;
         updateEventInfo();
         checkInProgress();

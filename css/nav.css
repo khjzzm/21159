@@ -431,3 +431,12 @@ a.nav-trigger.active {
         padding: 8px;
     }
 }
+
+/* 메뉴 아이콘 (SVG) */
+.hamburger-menu {
+    line-height: 0;
+}
+
+.hamburger-menu svg {
+    display: block;
+}

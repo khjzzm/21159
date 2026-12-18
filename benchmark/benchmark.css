@@ -163,7 +163,7 @@
 }
 
 .bm-category-count {
-    font-size: 10px;
+    font-size: 11px;
     color: var(--text-tertiary);
     background: var(--bg-tertiary);
     padding: 2px 7px;
@@ -326,7 +326,7 @@
     }
 
     .bm-name {
-        font-size: 10px;
+        font-size: 11px;
     }
 
     .bm-input {

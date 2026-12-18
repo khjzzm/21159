@@ -646,3 +646,21 @@
         padding: 10px 16px;
     }
 }
+
+/* 데스크톱: 동작 · 장비 필터를 나란히, 설정은 전체 폭 */
+@media (min-width: 900px) {
+    .filter-area {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        align-items: start;
+    }
+
+    .filter-area > * {
+        margin-bottom: 0;
+    }
+
+    .filter-area > :nth-child(n+3) {
+        grid-column: 1 / -1;
+    }
+}
