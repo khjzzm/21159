@@ -1287,3 +1287,46 @@ html:not(.scrolly) .hud-scan { animation: none; display: none; }
 @media (max-width: 900px) {
     .barbell.has-3d { height: 240px; }
 }
+
+/* =========================
+   터치 기기(휴대폰·태블릿) 성능 조정  — js/landing.js 가 html.lp-touch 를 붙인다
+   매 프레임 다시 칠해야 하는 속성(clip-path, filter, backdrop-filter)을 빼고
+   합성만으로 끝나는 transform / opacity 로 바꾼다. 장면 구성은 그대로다.
+========================= */
+html.lp-touch .hero-bg,
+html.lp-touch .finale-bg,
+html.lp-touch .chapter-media img { filter: none; }
+
+/* 02 doors: 가로로 펼쳐지며 나타난다 */
+html.lp-touch .fx-doors .chapter-media {
+    clip-path: none;
+    opacity: var(--t);
+    transform: scaleX(calc(0.55 + var(--t) * 0.45));
+}
+
+/* 03 iris: 가운데에서 커지며 나타난다 */
+html.lp-touch .fx-iris .chapter-media {
+    clip-path: none;
+    opacity: var(--t);
+    transform: scale(calc(0.72 + var(--t) * 0.28));
+    border-radius: calc((1 - var(--t)) * 40px);
+    overflow: hidden;
+}
+
+/* 04 slash: 왼쪽에서 밀려 들어온다 */
+html.lp-touch .fx-slash .chapter-media {
+    clip-path: none;
+    transform: translateX(calc((1 - var(--t)) * -100%));
+}
+
+html.lp-touch .tool {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(18, 19, 22, 0.86);
+}
+
+html.lp-touch .hud-canvas,
+html.lp-touch .hud-scan { display: none; }
+
+/* 손가락 스크롤은 값이 이미 부드럽게 따라오므로 글자 전환 지연은 뺀다 */
+html.lp-touch .manifesto-text .w { transition: none; }

@@ -1,4 +1,4 @@
-const CACHE_NAME = '21-15-9-v1.14.12';
+const CACHE_NAME = '21-15-9-v1.14.13';
 const urlsToCache = [
   '/',
   '/index.html',

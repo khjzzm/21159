@@ -93,6 +93,17 @@
     if (!scrolly) return;
     root.classList.add('scrolly');
 
+    // 터치 기기(휴대폰·태블릿): 그리기 비용이 큰 연출을 가벼운 것으로 바꾼다 (css/index.css 의 .lp-touch 규칙)
+    var touch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+    if (touch) root.classList.add('lp-touch');
+
+    // 화면 높이: 휴대폰은 주소창이 접히고 펴질 때마다 innerHeight 가 바뀌어 진행률이 튄다.
+    // 주소창이 보일 때의 높이(100svh)를 한 번 재서 고정값으로 쓴다.
+    var probe = document.createElement('div');
+    probe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none';
+    document.body.appendChild(probe);
+    var viewH = window.innerHeight;
+
     // ---------- 스크롤 진행률 ----------
     var tracks = Array.prototype.slice.call(document.querySelectorAll('[data-track]')).map(function (el) {
         return {
@@ -160,6 +171,7 @@
 
     function measure() {
         var scrollY = window.pageYOffset;
+        viewH = probe.offsetHeight || window.innerHeight;
         tracks.forEach(function (t) {
             var rect = t.el.getBoundingClientRect();
             t.top = rect.top + scrollY;
@@ -173,54 +185,103 @@
         });
     }
 
-    function update() {
-        ticking = false;
+    // 스크롤 위치에서 구간별 목표 진행률을 구한다
+    function readTargets() {
         var scrollY = window.pageYOffset;
-        var vh = window.innerHeight;
+        var vh = viewH;
         tracks.forEach(function (t) {
             var span = t.height - vh;
             var raw = span > 0 ? (scrollY - t.top) / span : (scrollY >= t.top ? 1 : 0);
             // 화면 근처에 있을 때만 합성 레이어 힌트를 준다
-            t.el.classList.toggle('is-active', scrollY + vh > t.top - vh && scrollY < t.top + t.height + vh);
-
-            // --e: 구간 윗변이 화면 아래 끝(0)에서 위 끝(1)까지 올라온 정도
-            var e = Math.round(clamp01((scrollY + vh - t.top) / vh) * 1000) / 1000;
-            if (e !== t.enter) {
-                t.enter = e;
-                t.el.style.setProperty('--e', e);
+            var active = scrollY + vh > t.top - vh && scrollY < t.top + t.height + vh;
+            if (active !== t.active) {
+                t.active = active;
+                t.el.classList.toggle('is-active', active);
             }
-
-            var p = Math.round(clamp01(raw) * 2000) / 2000;
-            if (p === t.progress) return;
-            t.progress = p;
-            t.el.style.setProperty('--p', p);
-            if (t.barbell) t.barbell.setProgress(p);
-            t.scrubs.forEach(function (s) {
-                var text = s.value(p);
-                if (text !== s.last) {
-                    s.last = text;
-                    s.el.textContent = text;
-                }
-            });
+            t.targetE = clamp01((scrollY + vh - t.top) / vh);
+            t.targetP = clamp01(raw);
         });
     }
 
-    var ticking = false;
-    function requestUpdate() {
-        if (ticking) return;
-        ticking = true;
-        requestAnimationFrame(update);
+    function apply(t, p, e) {
+        // --e: 구간 윗변이 화면 아래 끝(0)에서 위 끝(1)까지 올라온 정도
+        e = Math.round(e * 1000) / 1000;
+        if (e !== t.enter) {
+            t.enter = e;
+            t.el.style.setProperty('--e', e);
+        }
+        p = Math.round(p * 2000) / 2000;
+        if (p === t.progress) return;
+        t.progress = p;
+        t.el.style.setProperty('--p', p);
+        if (t.barbell) t.barbell.setProgress(p);
+        t.scrubs.forEach(function (sc) {
+            var text = sc.value(p);
+            if (text !== sc.last) {
+                sc.last = text;
+                sc.el.textContent = text;
+            }
+        });
+    }
+
+    // 손가락으로 튕긴 스크롤은 위치가 한 번에 크게 바뀐다. 값을 그대로 따라가면 장면이 뚝뚝 끊기므로
+    // 매 프레임 남은 거리의 일부만 따라가게 해 부드럽게 잇는다. 화면 밖 구간은 바로 맞춘다.
+    var EASE = 0.2;
+    var running = false;
+    var first = true;
+
+    function frame() {
+        var moving = false;
+        tracks.forEach(function (t) {
+            if (first || !t.active || t.curP === undefined) {
+                t.curP = t.targetP;
+                t.curE = t.targetE;
+            } else {
+                var dp = t.targetP - t.curP, de = t.targetE - t.curE;
+                t.curP = Math.abs(dp) < 0.0006 ? t.targetP : t.curP + dp * EASE;
+                t.curE = Math.abs(de) < 0.0012 ? t.targetE : t.curE + de * EASE;
+                if (t.curP !== t.targetP || t.curE !== t.targetE) moving = true;
+            }
+            apply(t, t.curP, t.curE);
+        });
+        first = false;
+        if (moving) requestAnimationFrame(frame);
+        else running = false;
+    }
+
+    function update() {
+        readTargets();
+        if (!running) {
+            running = true;
+            requestAnimationFrame(frame);
+        }
+    }
+
+    function requestUpdate() { update(); }
+
+    // 처음과 크기가 바뀐 직후에는 따라가지 않고 바로 맞춘다
+    function snap() {
+        first = true;
+        measure();
+        update();
     }
 
     window.addEventListener('scroll', requestUpdate, { passive: true });
-    window.addEventListener('resize', function () { measure(); requestUpdate(); });
-    window.addEventListener('load', function () { measure(); requestUpdate(); });
-    if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(function () { measure(); requestUpdate(); });
-    }
+    var lastWidth = window.innerWidth;
+    window.addEventListener('resize', function () {
+        // 터치 기기에서 높이만 바뀐 것은 주소창이 접히거나 펴진 것이다. 다시 재면 스크롤 도중 화면이 튄다.
+        if (touch && window.innerWidth === lastWidth) return;
+        lastWidth = window.innerWidth;
+        snap();
+    });
+    window.addEventListener('orientationchange', function () { setTimeout(snap, 300); });
+    window.addEventListener('load', snap);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(snap);
 
     measure();
-    update();
+    readTargets();
+    frame();
+
 
     // ---------- 히어로 HUD: 점과 선이 떠다니는 데이터 배경 + 계기판 숫자 ----------
     (function initHud() {
@@ -287,7 +348,7 @@
         // 히어로가 화면에 보일 때만 그린다
         new IntersectionObserver(function (entries) {
             var visible = entries[0].isIntersecting;
-            if (visible && !running && !window.FX_LITE && !reduceMotion) { running = true; requestAnimationFrame(frame); }
+            if (visible && !running && !window.FX_LITE && !reduceMotion && !touch) { running = true; requestAnimationFrame(frame); }
             else if (!visible) running = false;
         }, { threshold: 0 }).observe(hero);
         resize();
