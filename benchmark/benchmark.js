@@ -162,13 +162,26 @@
             '</svg>';
     }
 
+    // 목록의 한 종목을 주어진 값으로 맞춘다 (추이에는 남기지 않는다)
+    function setCurrent(name, value) {
+        if (value) stats[name] = value;
+        else delete stats[name];
+        saveStats();
+        document.querySelectorAll('.bm-input').forEach(function (input) {
+            if (input.getAttribute('data-name') !== name) return;
+            input.value = value;
+            var item = input.closest('.bm-item');
+            item.classList.toggle('filled', !!value);
+            var btn = item.querySelector('.bm-history-btn');
+            if (btn) btn.hidden = !(history[name] && history[name].length);
+        });
+        updateSummary();
+    }
+
     function showHistory(name) {
-        var list = history[name] || [];
         var locale = { ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', zh: 'zh-CN' }[(window.I18N && I18N.lang) || 'ko'];
-        var fmt = new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'short', day: 'numeric' });
-        var rows = list.slice().reverse().map(function (h) {
-            return '<li><span data-no-i18n>' + fmt.format(new Date(h.t)) + '</span><strong data-no-i18n>' + escAttr(h.v) + '</strong></li>';
-        }).join('');
+        // 등록한 시각은 "시"까지만 보여 준다 (분·초는 생략)
+        var fmt = new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric' });
 
         var overlay = document.createElement('div');
         overlay.className = 'pr-modal-overlay';
@@ -176,20 +189,49 @@
         overlay.setAttribute('aria-modal', 'true');
         overlay.innerHTML = '<div class="pr-modal">' +
             '<div class="pr-modal-header"><h3 data-no-i18n>' + escAttr(name) + '</h3><button class="pr-modal-close" aria-label="닫기">&times;</button></div>' +
-            '<div class="pr-modal-body">' +
-                (list.length ? chartSvg(list) + '<ul class="bm-history-list">' + rows + '</ul>' : '<p class="pr-empty-message">아직 저장된 기록 변화가 없습니다.</p>') +
-            '</div></div>';
+            '<div class="pr-modal-body"></div></div>';
+        var body = overlay.querySelector('.pr-modal-body');
+
+        function render() {
+            var list = history[name] || [];
+            var rows = list.slice().reverse().map(function (h) {
+                return '<li><span data-no-i18n>' + fmt.format(new Date(h.t)) + '</span><strong data-no-i18n>' + escAttr(h.v) + '</strong>' +
+                    '<button type="button" class="bm-history-delete" data-t="' + h.t + '" aria-label="' + t('삭제') + '">&times;</button></li>';
+            }).join('');
+            body.innerHTML = list.length
+                ? chartSvg(list) + '<ul class="bm-history-list">' + rows + '</ul>'
+                : '<p class="pr-empty-message">아직 저장된 기록 변화가 없습니다.</p>';
+        }
+
+        function remove(time) {
+            var list = history[name] || [];
+            var index = -1;
+            list.forEach(function (h, i) { if (String(h.t) === time) index = i; });
+            if (index === -1) return;
+            list.splice(index, 1);
+            if (!list.length) delete history[name];
+            localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+            render();
+            // 목록에 보이는 현재 값은 남은 이력의 마지막 값이다. 이력이 없으면 비운다.
+            setCurrent(name, list.length ? list[list.length - 1].v : '');
+        }
+
         function close() { overlay.remove(); document.removeEventListener('keydown', onKey); }
         function onKey(e) { if (e.key === 'Escape') close(); }
         overlay.addEventListener('click', function (e) {
+            var del = e.target.closest('.bm-history-delete');
+            if (del) {
+                if (confirm(t('이 기록을 삭제할까요?'))) remove(del.getAttribute('data-t'));
+                return;
+            }
             if (e.target === overlay || e.target.classList.contains('pr-modal-close')) close();
         });
         document.addEventListener('keydown', onKey);
+        render();
         document.body.appendChild(overlay);
         overlay.querySelector('.pr-modal-close').focus();
     }
 
-    // ---------- 내보내기 / 가져오기 ----------
     function getFilledCount() {
         var count = 0;
         for (var k in stats) {
@@ -364,6 +406,9 @@
         if (!confirm(t('모든 벤치마크 기록을 삭제하시겠습니까?'))) return;
         stats = {};
         saveStats();
+        history = {};
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+        document.querySelectorAll('.bm-history-btn').forEach(function (btn) { btn.hidden = true; });
         document.querySelectorAll('.bm-input').forEach(function (input) {
             input.value = '';
         });
@@ -408,9 +453,16 @@
             var input = e.target;
             if (!input.classList.contains('bm-input')) return;
             var name = input.getAttribute('data-name');
-            recordHistory(name, input.value.trim());
+            var value = input.value.trim();
+            if (value) {
+                recordHistory(name, value);
+            } else if (history[name]) {
+                // 값을 지웠다: 그 종목의 추이도 남기지 않는다
+                delete history[name];
+                localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+            }
             var btn = input.closest('.bm-item').querySelector('.bm-history-btn');
-            if (btn && history[name] && history[name].length) btn.hidden = false;
+            if (btn) btn.hidden = !(history[name] && history[name].length);
         });
         // WOD 이름: 마우스를 올리면(마우스가 있는 기기) 또는 누르면 설명을 보여 준다
         var canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;

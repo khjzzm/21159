@@ -143,109 +143,139 @@ const PRHistory = (function () {
     };
 })();
 
-// PR History 모달 UI
+// 종목 이름표. My Page 는 두 계산기의 이력을 한 번에 보여 준다.
+PRHistory.LABELS = {
+    nsca: {
+        'squat-1rm': '스쿼트 1RM',
+        'benchpress-1rm': '벤치프레스 1RM',
+        'deadlift-1rm': '데드리프트 1RM'
+    },
+    weightlifting: {
+        'clean-and-jerk': '클린 앤 저크',
+        'snatch': '스내치',
+        'clean': '클린',
+        'jerk': '저크',
+        'back-squat': '백 스쿼트',
+        'front-squat': '프론트 스쿼트',
+        'deadlift': '데드리프트',
+        'push-press': '푸시 프레스'
+    }
+};
+
+/**
+ * PR 이력 창
+ *   source: 'nsca' | 'weightlifting' | null(전체)
+ *   exerciseLabels: { 종목 키: 이름 }. 생략하면 source 에 맞는 이름표를 쓴다.
+ * 줄마다 지울 수 있고, 바뀌면 document 에 'pr-history-change' 이벤트를 보낸다.
+ */
 function showPRModal(source, exerciseLabels) {
-    // 기존 모달 제거
     var existing = document.getElementById('pr-modal-overlay');
     if (existing) existing.remove();
 
-    var summary = PRHistory.getSummary(source);
-    var exerciseKeys = Object.keys(exerciseLabels);
-
-    var rows = '';
-    exerciseKeys.forEach(function (key) {
-        var label = exerciseLabels[key];
-        var data = summary[key];
-
-        if (data) {
-            var best = data.best;
-            var history = PRHistory.getHistory(key);
-            var recentList = history.slice(0, 5).map(function (r) {
-                return '<div class="pr-history-item">' +
-                    '<span class="pr-date">' + r.date + '</span>' +
-                    '<span class="pr-weight">' + r.weight + r.unit + (r.reps ? ' <span class="pr-note">' + r.reps + '</span>' : '') + '</span>' +
-                    '</div>';
-            }).join('');
-
-            rows += '<div class="pr-exercise">' +
-                '<div class="pr-exercise-header">' +
-                '<span class="pr-exercise-name">' + label + '</span>' +
-                '<span class="pr-best">' + best.weight + best.unit + '</span>' +
-                '</div>' +
-                '<div class="pr-history-list">' + recentList + '</div>' +
-                '</div>';
-        } else {
-            rows += '<div class="pr-exercise">' +
-                '<div class="pr-exercise-header">' +
-                '<span class="pr-exercise-name">' + label + '</span>' +
-                '<span class="pr-best pr-empty">—</span>' +
-                '</div>' +
-                '</div>';
-        }
-    });
-
-    if (!rows) {
-        rows = '<p class="pr-empty-message">저장된 PR 기록이 없습니다.<br>저장 버튼을 눌러 기록을 시작하세요.</p>';
-    }
-
-    // PR 공유 텍스트 생성
-    var shareLines = [];
-    exerciseKeys.forEach(function (key) {
-        var data = summary[key];
-        if (data) {
-            var line = exerciseLabels[key] + ': ' + data.best.weight + data.best.unit;
-            if (data.best.reps) line += ' (' + data.best.reps + ')';
-            shareLines.push(line);
-        }
-    });
-
-    var html = '<div class="pr-modal-overlay" id="pr-modal-overlay" role="dialog" aria-modal="true" aria-label="PR 기록">' +
-        '<div class="pr-modal">' +
-        '<div class="pr-modal-header">' +
-        '<h3>PR 기록</h3>' +
-        '<button class="pr-modal-close" aria-label="닫기">&times;</button>' +
-        '</div>' +
-        '<div class="pr-modal-body">' + rows + '</div>' +
-        '<div class="pr-modal-footer">' +
-        '<button class="pr-clear-btn">전체 삭제</button>' +
-        (shareLines.length > 0 ? '<button class="pr-share-btn">공유</button>' : '') +
-        '</div>' +
-        '</div>' +
-        '</div>';
-
-    document.body.insertAdjacentHTML('beforeend', html);
-
-    var overlay = document.getElementById('pr-modal-overlay');
-
-    // 닫기
-    overlay.querySelector('.pr-modal-close').addEventListener('click', function () {
-        overlay.remove();
-    });
-    overlay.addEventListener('click', function (e) {
-        if (e.target === overlay) overlay.remove();
-    });
-    document.addEventListener('keydown', function handler(e) {
-        if (e.key === 'Escape' && document.getElementById('pr-modal-overlay')) {
-            overlay.remove();
-            document.removeEventListener('keydown', handler);
-        }
-    });
-
-    // 전체 삭제
-    overlay.querySelector('.pr-clear-btn').addEventListener('click', function () {
-        if (confirm(t('모든 PR 기록을 삭제하시겠습니까?'))) {
-            PRHistory.clearAll();
-            overlay.remove();
-            showToast('PR 기록이 삭제되었습니다.');
-        }
-    });
-
-    // PR 공유
-    var shareBtn = overlay.querySelector('.pr-share-btn');
-    if (shareBtn) {
-        shareBtn.addEventListener('click', function () {
-            var text = 'My PR Records\n\n' + shareLines.join('\n');
-            shareContent('My PR Records', text, false);
+    if (!exerciseLabels) {
+        exerciseLabels = {};
+        Object.keys(PRHistory.LABELS).forEach(function (src) {
+            if (source && src !== source) return;
+            Object.keys(PRHistory.LABELS[src]).forEach(function (key) { exerciseLabels[key] = PRHistory.LABELS[src][key]; });
         });
     }
+    var exerciseKeys = Object.keys(exerciseLabels);
+    var tr = window.t || function (text) { return text; };
+
+    var overlay = document.createElement('div');
+    overlay.className = 'pr-modal-overlay';
+    overlay.id = 'pr-modal-overlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', tr('PR 기록'));
+    overlay.innerHTML = '<div class="pr-modal">' +
+        '<div class="pr-modal-header"><h3>PR 기록</h3><button class="pr-modal-close" aria-label="닫기">&times;</button></div>' +
+        '<div class="pr-modal-body"></div>' +
+        '<div class="pr-modal-footer"></div></div>';
+    var body = overlay.querySelector('.pr-modal-body');
+    var footer = overlay.querySelector('.pr-modal-footer');
+    var shareLines = [];
+
+    function render() {
+        var all = PRHistory.getAll();
+        var summary = PRHistory.getSummary(source);
+        var rows = '';
+        shareLines = [];
+        exerciseKeys.forEach(function (key) {
+            var data = summary[key];
+            // 전체 보기에서는 기록이 없는 종목은 줄이지 않고 뺀다
+            if (!data) {
+                if (source) rows += '<div class="pr-exercise"><div class="pr-exercise-header"><span class="pr-exercise-name">' + exerciseLabels[key] + '</span><span class="pr-best pr-empty">—</span></div></div>';
+                return;
+            }
+            var best = data.best;
+            var line = exerciseLabels[key] + ': ' + best.weight + best.unit;
+            if (best.reps) line += ' (' + best.reps + ')';
+            shareLines.push(line);
+
+            // 저장 순서(= all 의 위치)를 함께 들고 다녀야 지울 수 있다
+            var history = [];
+            all.forEach(function (r, index) { if (r.exercise === key) history.push({ r: r, index: index }); });
+            var list = history.reverse().slice(0, 30).map(function (h) {
+                return '<div class="pr-history-item">' +
+                    '<span class="pr-date" data-no-i18n>' + h.r.date + '</span>' +
+                    '<span class="pr-weight" data-no-i18n>' + h.r.weight + h.r.unit + (h.r.reps ? ' <span class="pr-note">' + h.r.reps + '</span>' : '') + '</span>' +
+                    '<button type="button" class="pr-item-delete" data-index="' + h.index + '" aria-label="' + tr('삭제') + '">&times;</button>' +
+                    '</div>';
+            }).join('');
+            rows += '<div class="pr-exercise"><div class="pr-exercise-header">' +
+                '<span class="pr-exercise-name">' + exerciseLabels[key] + '</span>' +
+                '<span class="pr-best" data-no-i18n>' + best.weight + best.unit + '</span></div>' +
+                '<div class="pr-history-list">' + list + '</div></div>';
+        });
+        var empty = !shareLines.length;
+        body.innerHTML = empty && !source || !rows
+            ? '<p class="pr-empty-message">아직 PR 기록이 없습니다.<br>1RM Calculator나 Lift Ratio에서 계산하면 자동으로 쌓입니다.</p>'
+            : rows;
+        footer.innerHTML = empty ? '' : '<button class="pr-clear-btn">전체 삭제</button><button class="pr-share-btn">공유</button>';
+        footer.hidden = empty;
+    }
+
+    function changed() {
+        document.dispatchEvent(new CustomEvent('pr-history-change'));
+    }
+
+    function close() {
+        overlay.remove();
+        document.removeEventListener('keydown', onKey);
+    }
+    function onKey(e) { if (e.key === 'Escape') close(); }
+
+    overlay.addEventListener('click', function (e) {
+        if (e.target === overlay || e.target.closest('.pr-modal-close')) { close(); return; }
+        var del = e.target.closest('.pr-item-delete');
+        if (del) {
+            if (!confirm(tr('이 기록을 삭제할까요?'))) return;
+            PRHistory.removeRecord(Number(del.getAttribute('data-index')));
+            render();
+            changed();
+            return;
+        }
+        if (e.target.closest('.pr-clear-btn')) {
+            if (!confirm(tr('모든 PR 기록을 삭제하시겠습니까?'))) return;
+            if (source) {
+                // 이 계산기의 이력만 지운다
+                var kept = PRHistory.getAll().filter(function (r) { return r.source !== source; });
+                localStorage.setItem('pr-history', JSON.stringify(kept));
+            } else {
+                PRHistory.clearAll();
+            }
+            render();
+            changed();
+            showToast('PR 기록이 삭제되었습니다.');
+            return;
+        }
+        if (e.target.closest('.pr-share-btn')) {
+            shareContent('My PR Records', 'My PR Records\n\n' + shareLines.join('\n'), false);
+        }
+    });
+    document.addEventListener('keydown', onKey);
+    render();
+    document.body.appendChild(overlay);
+    overlay.querySelector('.pr-modal-close').focus();
 }

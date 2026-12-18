@@ -17,17 +17,18 @@
 var SiteData = (function () {
     'use strict';
 
-    // label 은 My Page 목록에 쓰는 이름, href 는 그 기록을 쓰는 페이지
+    // label 은 My Page 목록에 쓰는 이름, href 는 그 기록을 쓰는 페이지.
+    // keys 의 첫 번째가 개수를 세는 기준이고, 나머지는 함께 백업되는 딸린 데이터다
+    // (My PR 은 현재 값 'benchmark-stats' 와 값이 바뀐 이력 'benchmark-history' 로 나뉘어 저장된다).
     var ITEMS = [
-        { key: 'workout-log', label: '운동 일지', href: '/log/' },
-        { key: 'benchmark-stats', label: 'My PR 기록', href: '/benchmark/' },
-        { key: 'benchmark-history', label: 'My PR 기록 추이', href: '/benchmark/' },
-        { key: 'bm-records', label: 'Benchmark WOD 기록', href: '/the-girls/' },
-        { key: 'pr-history', label: '1RM · 역도 PR 이력', href: '/nsca/' },
-        { key: 'weightlifting-data', label: '계산기 저장값', href: '/weightlifting/' },
-        { key: 'timer-custom', label: '커스텀 타이머 설정', href: '/timer/' }
+        { keys: ['workout-log'], label: '운동 일지', href: '/log/' },
+        { keys: ['benchmark-stats', 'benchmark-history'], label: 'My PR', href: '/benchmark/' },
+        { keys: ['bm-records'], label: 'Benchmark WOD 기록', href: '/the-girls/' },
+        { keys: ['pr-history'], label: '1RM · 역도 PR 이력', href: '/nsca/' }
     ];
-    var KEYS = ITEMS.map(function (item) { return item.key; });
+    // 계산기에 마지막으로 넣은 값('weightlifting-data')과 커스텀 타이머 설정('timer-custom')은
+    // 기록이 아니라 편의용 설정이라 백업·옮기기 대상에 넣지 않는다.
+    var KEYS = ITEMS.reduce(function (all, item) { return all.concat(item.keys); }, []);
     var META_KEY = 'backup-meta';      // { at: 마지막 백업 시각, sig: 그때의 기록 지문 }
     var QR_LIMIT = 1900;               // 이보다 긴 주소는 QR 이 너무 촘촘해져 카메라가 읽지 못한다
     var REMIND_DAYS = 30;
@@ -61,7 +62,6 @@ var SiteData = (function () {
         var parsed = parse(value);
         if (Array.isArray(parsed)) return parsed.length;
         if (!parsed || typeof parsed !== 'object') return value ? 1 : 0;
-        if (key === 'timer-custom') return 1;
         return Object.keys(parsed).reduce(function (sum, k) {
             var v = parsed[k];
             if (Array.isArray(v)) return sum + v.length;
@@ -71,17 +71,14 @@ var SiteData = (function () {
     }
 
     function summary() {
-        var total = 0, bytes = 0;
+        var total = 0;
         var items = ITEMS.map(function (item) {
-            var value = read(item.key);
-            var empty = isEmpty(value);
-            var count = empty ? 0 : countOf(item.key, value);
-            var size = empty ? 0 : value.length;
+            var value = read(item.keys[0]);
+            var count = isEmpty(value) ? 0 : countOf(item.keys[0], value);
             total += count;
-            bytes += size;
-            return { key: item.key, label: item.label, href: item.href, count: count, bytes: size };
+            return { key: item.keys[0], label: item.label, href: item.href, count: count };
         });
-        return { items: items, total: total, bytes: bytes };
+        return { items: items, total: total };
     }
 
     // ---------- 백업 상태 ----------
@@ -174,7 +171,6 @@ var SiteData = (function () {
             return JSON.stringify(merged);
         }
         if (typeof local === 'object' && typeof incoming === 'object' && !Array.isArray(local) && !Array.isArray(incoming)) {
-            if (key === 'timer-custom') return incomingText;
             var out = {};
             Object.keys(local).forEach(function (k) { out[k] = local[k]; });
             Object.keys(incoming).forEach(function (k) {

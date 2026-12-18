@@ -10,16 +10,11 @@
     var locale = { ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', zh: 'zh-CN' }[lang];
     var L = (window.I18N && I18N.url) || function (path) { return path; };
 
-    function sizeText(bytes) {
-        return bytes < 1024 ? bytes + ' B' : (bytes / 1024).toFixed(bytes < 10240 ? 1 : 0) + ' KB';
-    }
-
     function renderSummary() {
         var info = SiteData.summary();
         var state = SiteData.backupState();
 
         document.getElementById('my-total').textContent = info.total;
-        document.getElementById('my-size').textContent = sizeText(info.bytes);
         var backupEl = document.getElementById('my-backup');
         backupEl.textContent = state.at ? new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric' }).format(new Date(state.at)) : '—';
         document.getElementById('my-backup-sub').textContent = !state.hasData ? '기록이 없습니다'
@@ -32,10 +27,13 @@
         banner.querySelector('span').textContent = state.at ? '마지막 백업 뒤에 기록이 바뀌었습니다. 다시 백업해 두세요.' : '기록이 이 기기에만 있습니다. 지금 한 번 백업해 두세요.';
 
         document.getElementById('my-items').innerHTML = info.items.map(function (item) {
-            return '<li class="' + (item.count ? '' : 'is-empty') + '"><a href="' + L(item.href) + '">' +
+            // 1RM·역도 이력은 두 계산기에 나뉘어 있어, 페이지로 보내지 않고 여기서 창으로 보여 준다
+            var open = item.key === 'pr-history'
+                ? '<a class="plain-link" href="' + L(item.href) + '" data-open="pr-history">'
+                : '<a class="plain-link" href="' + L(item.href) + '">';
+            return '<li class="' + (item.count ? '' : 'is-empty') + '">' + open +
                 '<span class="my-item-name">' + item.label + '</span>' +
                 '<span class="my-item-count" data-no-i18n>' + (item.count ? item.count : '—') + '</span>' +
-                '<span class="my-item-size" data-no-i18n>' + (item.count ? sizeText(item.bytes) : '') + '</span>' +
                 '<span class="my-item-go" aria-hidden="true">→</span></a></li>';
         }).join('');
 
@@ -102,6 +100,15 @@
     var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
     var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     if (ios && !standalone) document.getElementById('my-ios').hidden = false;
+
+    document.getElementById('my-items').addEventListener('click', function (e) {
+        var link = e.target.closest('[data-open="pr-history"]');
+        if (!link || typeof showPRModal !== 'function') return;
+        e.preventDefault();
+        showPRModal(null);
+    });
+    // 창에서 이력을 지우면 개수와 백업 상태를 다시 그린다
+    document.addEventListener('pr-history-change', renderSummary);
 
     renderSummary();
     renderPersist();

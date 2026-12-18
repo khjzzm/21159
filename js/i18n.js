@@ -225,7 +225,7 @@
         var bar = document.createElement('div');
         bar.className = 'lang-suggest';
         bar.setAttribute('data-no-i18n', '');
-        bar.innerHTML = '<a href="' + prefixed(want, basePath) + '">' + text + ' →</a><button type="button" aria-label="Close">×</button>';
+        bar.innerHTML = '<a class="plain-link" href="' + prefixed(want, basePath) + '">' + text + ' →</a><button type="button" aria-label="Close">×</button>';
         bar.querySelector('a').addEventListener('click', function () {
             try { localStorage.setItem('lang', want); } catch (e) { /* 무시 */ }
         });

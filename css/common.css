@@ -509,22 +509,23 @@ ins.adsbygoogle[data-ad-status="unfilled"] {
     font-weight: 600;
 }
 
-/* Link Styles */
-body:not(.landing) a:not(.nav-item):not(.sidebar-nav-item):not(.hero-btn):not(.feature-card):not(.section-cta):not(.showcase-cta):not(.hl-card-link):not(.apple-stat):not(.footer-link):not(.mega-item):not(.nav-trigger):not(.sidebar-ext-link):not(.header-title):not(.no-rep-btn) {
+/* Link Styles: 본문 속 글자 링크용. 버튼·줄 전체가 링크인 경우는 .btn / .plain-link 로 제외한다 */
+body:not(.landing) a:not(.nav-item):not(.sidebar-nav-item):not(.hero-btn):not(.feature-card):not(.section-cta):not(.showcase-cta):not(.hl-card-link):not(.apple-stat):not(.footer-link):not(.mega-item):not(.nav-trigger):not(.sidebar-ext-link):not(.header-title):not(.no-rep-btn):not(.btn):not(.plain-link) {
     color: var(--link-color);
     text-decoration: none;
     transition: all 0.3s ease;
     font-weight: 500;
 }
 
-body:not(.landing) a:not(.nav-item):not(.sidebar-nav-item):not(.hero-btn):not(.feature-card):not(.section-cta):not(.showcase-cta):not(.hl-card-link):not(.apple-stat):not(.footer-link):not(.mega-item):not(.nav-trigger):not(.sidebar-ext-link):not(.header-title):not(.no-rep-btn):hover {
+body:not(.landing) a:not(.nav-item):not(.sidebar-nav-item):not(.hero-btn):not(.feature-card):not(.section-cta):not(.showcase-cta):not(.hl-card-link):not(.apple-stat):not(.footer-link):not(.mega-item):not(.nav-trigger):not(.sidebar-ext-link):not(.header-title):not(.no-rep-btn):not(.btn):not(.plain-link):hover {
     color: var(--link-hover);
     background-color: rgba(224, 253, 83, 0.1);
-    padding: 2px 4px;
+    /* 여백을 늘리면 주변 글자가 밀린다. 같은 색 그림자로 바탕만 넓힌다. */
+    box-shadow: 0 0 0 3px rgba(224, 253, 83, 0.1);
     border-radius: 4px;
 }
 
-body:not(.landing) a:not(.nav-item):not(.sidebar-nav-item):not(.hero-btn):not(.feature-card):not(.section-cta):not(.showcase-cta):not(.hl-card-link):not(.apple-stat):not(.footer-link):not(.mega-item):not(.nav-trigger):not(.sidebar-ext-link):not(.header-title):not(.no-rep-btn):focus {
+body:not(.landing) a:not(.nav-item):not(.sidebar-nav-item):not(.hero-btn):not(.feature-card):not(.section-cta):not(.showcase-cta):not(.hl-card-link):not(.apple-stat):not(.footer-link):not(.mega-item):not(.nav-trigger):not(.sidebar-ext-link):not(.header-title):not(.no-rep-btn):not(.btn):not(.plain-link):focus {
     outline: 2px solid rgba(224, 253, 83, 0.3);
     outline-offset: 2px;
 }
@@ -1576,3 +1577,24 @@ html.fx-lite .hud-canvas { display: none; }
     line-height: 1;
     cursor: pointer;
 }
+
+/* PR 이력 창: 한 줄 지우기 */
+.pr-history-item { align-items: center; gap: 10px; }
+.pr-history-item .pr-date { flex: 1; }
+
+.pr-item-delete {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-tertiary);
+    font-size: 17px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.pr-item-delete:hover { color: var(--danger); border-color: var(--danger); }
+.pr-modal-footer[hidden] { display: none; }

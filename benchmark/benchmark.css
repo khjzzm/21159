@@ -458,25 +458,27 @@
     color: var(--text-secondary);
 }
 
-a.bm-action-btn {
-    display: inline-flex;
-    align-items: center;
-    text-decoration: none;
-}
+/* 기록 추이에서 한 줄 지우기 */
+.bm-history-list li { align-items: center; }
 
-.bm-autosave {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    font-weight: 600;
+.bm-history-delete {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    margin-left: 8px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
     color: var(--text-tertiary);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
 }
 
-.bm-autosave::before {
-    content: '';
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--good);
+.bm-history-delete:hover {
+    color: var(--danger);
+    border-color: var(--danger);
 }
+
+.bm-history-list li > span { flex: 1; }

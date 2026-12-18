@@ -534,10 +534,154 @@
     .curve-area, .curve-marker, .curve-dot, .curve-me { opacity: 1; }
 }
 
-/* 조건이 6개라 줄바꿈을 허용한다 */
-.pct-row { flex-wrap: wrap; }
-.pct-field { flex: 1 1 170px; }
+/* =========================
+   조건 선택 패널
+   윗줄(워크아웃: 연도·이벤트)과 아랫줄(비교 대상: 성별·연령·지역·구분)로 나눈다.
+========================= */
+.pct-filters {
+    display: grid;
+    gap: 20px;
+    padding: 20px 22px 22px;
+}
+
+.pct-group {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+}
+
+.pct-group + .pct-group {
+    padding-top: 20px;
+    border-top: 1px solid var(--line-soft);
+}
+
+.pct-group-title {
+    position: relative;
+    padding: 30px 0 0 12px;
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: var(--text-primary);
+}
+
+/* 묶음 이름 앞의 세로 표시선 */
+.pct-group-title::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 30px;
+    bottom: 2px;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--accent-primary);
+}
+
+.pct-filters .pct-row {
+    display: grid;
+    gap: 14px;
+    align-items: end;
+}
+
+.pct-row-workout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pct-row-scope { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pct-filters .pct-field { flex: none; min-width: 0; }
+
+.pct-filters .pct-field label {
+    margin-bottom: 8px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+}
+
+/* 한중일 글자는 고정폭 글꼴이 어울리지 않는다 */
+:root[data-lang="ko"] .pct-filters .pct-field label,
+:root[data-lang="ja"] .pct-filters .pct-field label,
+:root[data-lang="zh"] .pct-filters .pct-field label {
+    font-family: inherit;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+}
+
+.pct-filters .pct-toggle {
+    gap: 2px;
+    height: 44px;
+    padding: 3px;
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    background: var(--bg-primary);
+}
+
+.pct-filters .pct-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: 0 6px;
+    border-radius: 9px;
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    color: var(--text-tertiary);
+    transition: color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+:root[data-lang="ko"] .pct-filters .pct-btn:not([data-no-i18n]):not(.pct-year):not(.pct-event),
+:root[data-lang="ja"] .pct-filters .pct-btn:not([data-no-i18n]):not(.pct-year):not(.pct-event),
+:root[data-lang="zh"] .pct-filters .pct-btn:not([data-no-i18n]):not(.pct-year):not(.pct-event) {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+.pct-filters .pct-btn:hover { color: var(--text-primary); }
+.pct-filters .pct-btn:not(.active):hover { background: rgba(var(--fg-rgb), 0.06); }
+
+.pct-filters .pct-btn.active {
+    background: var(--accent-primary);
+    color: var(--on-accent);
+    box-shadow: 0 0 16px rgba(224, 253, 83, 0.28);
+}
+
+:root[data-theme="light"] .pct-filters .pct-btn.active { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18); }
+
+.pct-filters .pct-field select {
+    height: 44px;
+    margin: 0;
+    padding: 0 34px 0 14px;
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    background-color: var(--bg-primary);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary);
+    transition: border-color 0.2s;
+}
+
+.pct-filters .pct-field select:hover { border-color: var(--accent-line); }
+
+@media (max-width: 900px) {
+    .pct-group { grid-template-columns: 1fr; gap: 12px; }
+    .pct-group-title { padding: 0 0 0 12px; }
+    .pct-group-title::before { top: 2px; }
+    .pct-row-scope { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 @media (max-width: 768px) {
-    .pct-field { flex: none; }
+    .pct-filters { padding: 18px 16px; }
+    .pct-filters .pct-row { gap: 12px 10px; }
+    .pct-filters .pct-toggle { width: auto; }
+    .pct-filters .pct-btn { padding: 0 4px; font-size: 16px; }
+}
+
+@media (max-width: 380px) {
+    .pct-row-workout { grid-template-columns: 1fr; }
 }

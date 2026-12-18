@@ -239,7 +239,7 @@ const rows = [
     ["무게는 소수점 둘째 자리까지만 입력 가능합니다.", "Weight can have at most two decimal places.", "重量は小数第 2 位まで入力できます。", "重量最多可输入两位小数。"],
     ["반복 횟수는 1~10회 사이여야 합니다.", "Reps must be between 1 and 10.", "回数は 1〜10 回の範囲で入力してください。", "次数必须在 1–10 之间。"],
     ["PR 기록", "PR history", "PR 記録", "PR 纪录"],
-    ["저장된 PR 기록이 없습니다.<br>저장 버튼을 눌러 기록을 시작하세요.", "No PRs saved yet.<br>Press Save to start logging.", "保存された PR 記録がありません。<br>保存ボタンで記録を始めましょう。", "还没有保存的 PR 纪录。<br>点击保存按钮开始记录。"],
+    ["아직 PR 기록이 없습니다.<br>1RM Calculator나 Lift Ratio에서 계산하면 자동으로 쌓입니다.", "No PRs yet.<br>They are recorded automatically when you calculate in the 1RM Calculator or Lift Ratio.", "まだ PR 記録がありません。<br>1RM Calculator または Lift Ratio で計算すると自動的に記録されます。", "还没有 PR 记录。<br>在 1RM Calculator 或 Lift Ratio 中计算后会自动记录。"],
     ["PR 기록이 삭제되었습니다.", "PR history deleted.", "PR 記録を削除しました。", "PR 纪录已删除。"],
     ["모든 PR 기록을 삭제하시겠습니까?", "Delete all PR records?", "すべての PR 記録を削除しますか？", "要删除所有 PR 纪录吗？"],
     ["웨이트리프팅 동작 간 상관관계 계산기", "Ratio calculator between weightlifting movements", "ウエイトリフティング種目間の相関計算", "举重动作比例计算器"],
@@ -778,8 +778,6 @@ rows.push(
     ["이 기기에 저장된 내 기록 — 백업하고, 옮기고, 지키기","Your records on this device — back up, move, protect","この端末に保存された記録 — バックアップ・移行・保護","保存在此设备上的记录 — 备份、转移、保护"],
     ["저장된 기록","Saved records","保存された記録","已保存记录"],
     ["항목","items","件","项"],
-    ["사용 용량","Storage used","使用容量","已用容量"],
-    ["이 기기의 브라우저","In this device's browser","この端末のブラウザ","此设备的浏览器"],
     ["마지막 백업","Last backup","最後のバックアップ","上次备份"],
     ["로그인 없이 이 기기의 브라우저에 저장됩니다. 항목을 누르면 해당 페이지로 이동합니다.","Stored in this device's browser with no login. Tap an item to open its page.","ログインなしでこの端末のブラウザに保存されます。項目を押すと該当ページに移動します。","无需登录，保存在此设备的浏览器中。点击项目可前往对应页面。"],
     ["백업과 옮기기","Back up and move","バックアップと移行","备份与转移"],
@@ -800,12 +798,8 @@ rows.push(
     ["기록 지우기","Erase records","記録を消去","清除记录"],
     ["이 기기에 저장된 기록을 모두 지웁니다. 지우기 전에 파일로 내보내 두세요.","Erases every record stored on this device. Export to a file first.","この端末に保存された記録をすべて消去します。消す前にファイルに書き出してください。","清除保存在此设备上的全部记录。清除前请先导出为文件。"],
     ["운동 일지","Workout log","トレーニング日誌","训练日志"],
-    ["My PR 기록","My PR records","My PR の記録","My PR 记录"],
-    ["My PR 기록 추이","My PR history","My PR の推移","My PR 变化记录"],
     ["Benchmark WOD 기록","Benchmark WOD records","Benchmark WOD の記録","Benchmark WOD 记录"],
     ["1RM · 역도 PR 이력","1RM and lifting PR history","1RM・リフティング PR 履歴","1RM · 举重 PR 历史"],
-    ["계산기 저장값","Saved calculator values","計算ツールの保存値","计算器保存值"],
-    ["커스텀 타이머 설정","Custom timer settings","カスタムタイマー設定","自定义计时器设置"],
     ["기록이 없습니다","No records","記録がありません","没有记录"],
     ["아직 백업한 적이 없습니다","Never backed up","まだバックアップしていません","尚未备份过"],
     ["백업 뒤에 바뀐 기록이 있습니다","Changed since last backup","バックアップ後に変更があります","备份后有变更"],
@@ -833,9 +827,11 @@ rows.push(
 );
 
 rows.push(
-    ["🏆 새로운 PR {0}개","🏆 {0} new PR(s)","🏆 新しい PR {0} 件","🏆 {0} 项新 PR"],
-    ["자동 저장됨","Saved automatically","自動保存済み","已自动保存"],
-    ["백업 · 옮기기","Back up · Move","バックアップ・移行","备份 · 转移"]
+    ["🏆 새로운 PR {0}개","🏆 {0} new PR(s)","🏆 新しい PR {0} 件","🏆 {0} 项新 PR"]
+);
+
+rows.push(
+    ["비교 대상","Compare with","比較対象","比较对象"]
 );
 
 module.exports = rows;
