@@ -1,117 +1,927 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
     <url>
         <loc>https://21-15-9.com/</loc>
         <lastmod>2026-03-13</lastmod>
         <changefreq>monthly</changefreq>
         <priority>1.0</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/"/>
     </url>
     <url>
-        <loc>https://21-15-9.com/weightlifting/</loc>
+        <loc>https://21-15-9.com/en/</loc>
         <lastmod>2026-03-13</lastmod>
         <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/"/>
     </url>
     <url>
-        <loc>https://21-15-9.com/nsca/</loc>
+        <loc>https://21-15-9.com/ja/</loc>
         <lastmod>2026-03-13</lastmod>
         <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/"/>
     </url>
     <url>
-        <loc>https://21-15-9.com/convert/</loc>
+        <loc>https://21-15-9.com/zh/</loc>
         <lastmod>2026-03-13</lastmod>
         <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://21-15-9.com/plates/</loc>
-        <lastmod>2026-03-13</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://21-15-9.com/crossfit-wod/</loc>
-        <lastmod>2026-03-13</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://21-15-9.com/hero-wod/</loc>
-        <lastmod>2026-03-13</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://21-15-9.com/weightlifting-record/</loc>
-        <lastmod>2026-03-13</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://21-15-9.com/timer/</loc>
-        <lastmod>2026-03-13</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://21-15-9.com/search-wod/</loc>
-        <lastmod>2026-03-13</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
-    </url>
-    <url>
-        <loc>https://21-15-9.com/random-wod/</loc>
-        <lastmod>2026-03-13</lastmod>
-        <changefreq>daily</changefreq>
-        <priority>0.6</priority>
-    </url>
-    <url>
-        <loc>https://21-15-9.com/erg/</loc>
-        <lastmod>2026-03-13</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://21-15-9.com/the-girls/</loc>
-        <lastmod>2026-03-13</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://21-15-9.com/open-percentile/</loc>
-        <lastmod>2026-03-13</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/"/>
     </url>
     <url>
         <loc>https://21-15-9.com/benchmark/</loc>
         <lastmod>2026-03-16</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/benchmark/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/benchmark/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/benchmark/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/benchmark/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/benchmark/"/>
     </url>
     <url>
-        <loc>https://21-15-9.com/sinclair/</loc>
-        <lastmod>2026-12-18</lastmod>
+        <loc>https://21-15-9.com/en/benchmark/</loc>
+        <lastmod>2026-03-16</lastmod>
         <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
+        <priority>0.6</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/benchmark/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/benchmark/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/benchmark/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/benchmark/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/benchmark/"/>
     </url>
     <url>
-        <loc>https://21-15-9.com/percent/</loc>
-        <lastmod>2026-12-18</lastmod>
+        <loc>https://21-15-9.com/ja/benchmark/</loc>
+        <lastmod>2026-03-16</lastmod>
         <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
+        <priority>0.6</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/benchmark/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/benchmark/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/benchmark/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/benchmark/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/benchmark/"/>
     </url>
     <url>
-        <loc>https://21-15-9.com/pace/</loc>
-        <lastmod>2026-12-18</lastmod>
+        <loc>https://21-15-9.com/zh/benchmark/</loc>
+        <lastmod>2026-03-16</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/benchmark/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/benchmark/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/benchmark/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/benchmark/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/benchmark/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/convert/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/convert/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/convert/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/convert/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/convert/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/convert/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/en/convert/</loc>
+        <lastmod>2026-03-13</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/convert/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/convert/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/convert/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/convert/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/convert/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/ja/convert/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/convert/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/convert/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/convert/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/convert/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/convert/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/zh/convert/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/convert/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/convert/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/convert/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/convert/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/convert/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/crossfit-wod/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/crossfit-wod/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/crossfit-wod/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/crossfit-wod/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/crossfit-wod/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/crossfit-wod/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/en/crossfit-wod/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/crossfit-wod/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/crossfit-wod/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/crossfit-wod/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/crossfit-wod/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/crossfit-wod/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/ja/crossfit-wod/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/crossfit-wod/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/crossfit-wod/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/crossfit-wod/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/crossfit-wod/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/crossfit-wod/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/zh/crossfit-wod/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/crossfit-wod/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/crossfit-wod/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/crossfit-wod/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/crossfit-wod/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/crossfit-wod/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/erg/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/erg/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/erg/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/erg/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/erg/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/erg/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/en/erg/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/erg/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/erg/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/erg/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/erg/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/erg/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/ja/erg/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/erg/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/erg/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/erg/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/erg/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/erg/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/zh/erg/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/erg/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/erg/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/erg/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/erg/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/erg/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/hero-wod/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/hero-wod/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/hero-wod/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/hero-wod/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/hero-wod/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/hero-wod/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/en/hero-wod/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/hero-wod/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/hero-wod/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/hero-wod/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/hero-wod/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/hero-wod/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/ja/hero-wod/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/hero-wod/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/hero-wod/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/hero-wod/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/hero-wod/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/hero-wod/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/zh/hero-wod/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/hero-wod/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/hero-wod/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/hero-wod/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/hero-wod/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/hero-wod/"/>
     </url>
     <url>
         <loc>https://21-15-9.com/hyrox/</loc>
         <lastmod>2026-12-18</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/hyrox/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/hyrox/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/hyrox/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/hyrox/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/hyrox/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/en/hyrox/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/hyrox/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/hyrox/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/hyrox/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/hyrox/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/hyrox/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/ja/hyrox/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/hyrox/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/hyrox/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/hyrox/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/hyrox/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/hyrox/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/zh/hyrox/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/hyrox/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/hyrox/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/hyrox/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/hyrox/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/hyrox/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/log/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/log/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/log/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/log/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/log/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/log/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/en/log/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/log/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/log/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/log/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/log/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/log/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/ja/log/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/log/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/log/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/log/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/log/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/log/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/zh/log/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/log/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/log/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/log/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/log/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/log/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/nsca/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/nsca/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/nsca/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/nsca/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/nsca/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/nsca/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/en/nsca/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/nsca/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/nsca/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/nsca/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/nsca/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/nsca/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/ja/nsca/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/nsca/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/nsca/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/nsca/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/nsca/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/nsca/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/zh/nsca/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/nsca/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/nsca/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/nsca/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/nsca/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/nsca/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/open-percentile/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/open-percentile/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/open-percentile/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/open-percentile/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/open-percentile/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/open-percentile/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/en/open-percentile/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/open-percentile/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/open-percentile/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/open-percentile/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/open-percentile/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/open-percentile/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/ja/open-percentile/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/open-percentile/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/open-percentile/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/open-percentile/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/open-percentile/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/open-percentile/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/zh/open-percentile/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/open-percentile/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/open-percentile/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/open-percentile/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/open-percentile/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/open-percentile/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/pace/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/pace/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/pace/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/pace/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/pace/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/pace/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/en/pace/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/pace/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/pace/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/pace/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/pace/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/pace/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/ja/pace/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/pace/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/pace/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/pace/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/pace/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/pace/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/zh/pace/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/pace/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/pace/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/pace/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/pace/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/pace/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/percent/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/percent/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/percent/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/percent/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/percent/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/percent/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/en/percent/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/percent/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/percent/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/percent/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/percent/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/percent/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/ja/percent/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/percent/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/percent/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/percent/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/percent/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/percent/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/zh/percent/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/percent/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/percent/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/percent/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/percent/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/percent/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/plates/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/plates/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/plates/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/plates/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/plates/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/plates/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/en/plates/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/plates/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/plates/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/plates/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/plates/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/plates/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/ja/plates/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/plates/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/plates/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/plates/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/plates/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/plates/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/zh/plates/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/plates/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/plates/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/plates/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/plates/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/plates/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/random-wod/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.6</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/random-wod/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/random-wod/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/random-wod/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/random-wod/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/random-wod/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/en/random-wod/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.5</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/random-wod/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/random-wod/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/random-wod/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/random-wod/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/random-wod/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/ja/random-wod/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.5</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/random-wod/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/random-wod/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/random-wod/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/random-wod/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/random-wod/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/zh/random-wod/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.5</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/random-wod/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/random-wod/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/random-wod/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/random-wod/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/random-wod/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/search-wod/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/search-wod/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/search-wod/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/search-wod/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/search-wod/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/search-wod/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/en/search-wod/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.5</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/search-wod/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/search-wod/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/search-wod/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/search-wod/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/search-wod/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/ja/search-wod/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.5</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/search-wod/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/search-wod/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/search-wod/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/search-wod/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/search-wod/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/zh/search-wod/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.5</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/search-wod/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/search-wod/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/search-wod/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/search-wod/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/search-wod/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/sinclair/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/sinclair/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/sinclair/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/sinclair/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/sinclair/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/sinclair/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/en/sinclair/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/sinclair/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/sinclair/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/sinclair/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/sinclair/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/sinclair/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/ja/sinclair/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/sinclair/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/sinclair/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/sinclair/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/sinclair/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/sinclair/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/zh/sinclair/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/sinclair/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/sinclair/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/sinclair/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/sinclair/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/sinclair/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/the-girls/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/the-girls/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/the-girls/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/the-girls/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/the-girls/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/the-girls/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/en/the-girls/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/the-girls/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/the-girls/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/the-girls/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/the-girls/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/the-girls/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/ja/the-girls/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/the-girls/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/the-girls/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/the-girls/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/the-girls/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/the-girls/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/zh/the-girls/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/the-girls/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/the-girls/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/the-girls/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/the-girls/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/the-girls/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/timer/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/timer/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/timer/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/timer/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/timer/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/timer/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/en/timer/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/timer/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/timer/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/timer/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/timer/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/timer/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/ja/timer/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/timer/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/timer/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/timer/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/timer/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/timer/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/zh/timer/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/timer/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/timer/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/timer/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/timer/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/timer/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/warmup/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/warmup/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/warmup/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/warmup/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/warmup/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/warmup/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/en/warmup/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/warmup/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/warmup/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/warmup/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/warmup/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/warmup/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/ja/warmup/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/warmup/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/warmup/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/warmup/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/warmup/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/warmup/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/zh/warmup/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/warmup/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/warmup/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/warmup/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/warmup/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/warmup/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/weightlifting/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/weightlifting/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/weightlifting/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/weightlifting/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/weightlifting/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/weightlifting/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/en/weightlifting/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/weightlifting/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/weightlifting/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/weightlifting/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/weightlifting/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/weightlifting/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/ja/weightlifting/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/weightlifting/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/weightlifting/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/weightlifting/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/weightlifting/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/weightlifting/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/zh/weightlifting/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/weightlifting/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/weightlifting/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/weightlifting/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/weightlifting/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/weightlifting/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/weightlifting-record/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/weightlifting-record/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/weightlifting-record/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/weightlifting-record/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/weightlifting-record/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/weightlifting-record/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/en/weightlifting-record/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/weightlifting-record/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/weightlifting-record/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/weightlifting-record/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/weightlifting-record/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/weightlifting-record/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/ja/weightlifting-record/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/weightlifting-record/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/weightlifting-record/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/weightlifting-record/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/weightlifting-record/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/weightlifting-record/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/zh/weightlifting-record/</loc>
+        <lastmod>2026-03-13</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/weightlifting-record/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/weightlifting-record/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/weightlifting-record/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/weightlifting-record/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/weightlifting-record/"/>
     </url>
 </urlset>

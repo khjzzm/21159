@@ -4,7 +4,8 @@
     var STORAGE_KEY = 'benchmark-stats';
     var HISTORY_KEY = 'benchmark-history';
     // 내보내기·가져오기 대상: 이 사이트가 기기에 저장하는 기록 전부
-    var BACKUP_KEYS = ['benchmark-stats', 'benchmark-history', 'pr-history', 'bm-records', 'weightlifting-data'];
+    // 목록은 js/transfer.js 의 SiteData.KEYS 한 곳에서 관리한다
+    var BACKUP_KEYS = window.SiteData ? SiteData.KEYS : ['benchmark-stats', 'benchmark-history', 'pr-history', 'bm-records', 'weightlifting-data'];
 
     var BENCHMARKS = [
         {
@@ -520,6 +521,8 @@
 
         var exportBtn = document.getElementById('export-btn');
         if (exportBtn) exportBtn.addEventListener('click', handleExport);
+        var transferBtn = document.getElementById('transfer-btn');
+        if (transferBtn && window.SiteData) transferBtn.addEventListener('click', SiteData.openTransfer);
         var importBtn = document.getElementById('import-btn');
         var importFile = document.getElementById('import-file');
         if (importBtn && importFile) {

@@ -88,7 +88,26 @@ function calculateRM(exercise) {
     }
 
     resultDiv.classList.add('has-results');
+    lastRM = { exercise: exercise, list: list, reps: reps, weight: weight };
 }
+
+// 마지막으로 계산한 종목을 이미지 카드로 만든다
+var lastRM = null;
+document.addEventListener('click', function (e) {
+    if (!e.target.closest('.card-btn')) return;
+    if (!lastRM || !window.ShareCard) { showToast('먼저 계산하기를 눌러 주세요.'); return; }
+    var fmt = function (v) { return String(Math.round(Number(v) * 10) / 10); };
+    var heading = document.querySelector('.calculator-card--' + lastRM.exercise + ' h2');
+    ShareCard.open({
+        kicker: '1RM Calculator',
+        title: heading ? heading.textContent.trim() : lastRM.exercise,
+        big: fmt(lastRM.list[1]),
+        unit: currentUnit,
+        sub: fmt(lastRM.weight) + currentUnit + ' × ' + lastRM.reps,
+        rows: [2, 3, 5, 8, 10].map(function (n) { return [n + 'RM', fmt(lastRM.list[n]) + currentUnit]; }),
+        file: '21-15-9-1rm-' + lastRM.exercise
+    });
+});
 
 /**
  * 모든 운동의 RM 재계산

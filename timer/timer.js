@@ -23,6 +23,44 @@ document.addEventListener('DOMContentLoaded', function() {
     let prepStartTime = 0;
     const prepTime = 10;
 
+    // 커스텀 인터벌: [{ name, seconds }] 를 rounds 번 반복한다
+    const CUSTOM_KEY = 'timer-custom';
+    let custom = loadCustom();
+    let customIndex = -1;
+
+    function loadCustom() {
+        try {
+            const saved = JSON.parse(localStorage.getItem(CUSTOM_KEY));
+            if (saved && Array.isArray(saved.segments) && saved.segments.length) return saved;
+        } catch (e) { /* 저장된 값이 없거나 깨졌으면 기본값 */ }
+        return { rounds: 5, segments: [{ name: t('운동'), seconds: 60 }, { name: t('휴식'), seconds: 30 }] };
+    }
+    function saveCustom() {
+        try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(custom)); } catch (e) { /* 저장 실패는 무시 */ }
+    }
+    function customCycle() {
+        return custom.segments.reduce(function (sum, seg) { return sum + seg.seconds; }, 0);
+    }
+
+    // 마지막으로 끝낸(또는 멈춘) 기록: 이미지 카드에 쓴다
+    let lastResult = null;
+
+    // 화면 꺼짐 방지 (지원 브라우저만)
+    let wakeLock = null;
+    function keepAwake(on) {
+        if (!('wakeLock' in navigator)) return;
+        if (on) {
+            if (wakeLock) return;
+            navigator.wakeLock.request('screen').then(function (lock) {
+                wakeLock = lock;
+                lock.addEventListener('release', function () { wakeLock = null; });
+            }).catch(function () { /* 배터리 절약 모드 등에서는 거절된다 */ });
+        } else if (wakeLock) {
+            wakeLock.release().catch(function () {});
+            wakeLock = null;
+        }
+    }
+
     // DOM 요소
     var timeDisplay = document.getElementById('timeDisplay');
     var timerLabel = document.getElementById('timerLabel');
@@ -33,6 +71,38 @@ document.addEventListener('DOMContentLoaded', function() {
     var pauseBtn = document.getElementById('pauseBtn');
     var resetBtn = document.getElementById('resetBtn');
     var soundEnabled = document.getElementById('soundEnabled');
+    var voiceEnabled = document.getElementById('voiceEnabled');
+    var cardBtn = document.getElementById('timerCard');
+
+    // 음성 카운트 (Web Speech API). 지원하지 않으면 스위치를 숨긴다.
+    var VOICE_LANG = { ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', zh: 'zh-CN' }[(window.I18N && I18N.lang) || 'ko'];
+    if (voiceEnabled) {
+        if (!('speechSynthesis' in window)) voiceEnabled.closest('label').hidden = true;
+        try { voiceEnabled.checked = localStorage.getItem('timer-voice') === '1'; } catch (e) { /* 무시 */ }
+        voiceEnabled.addEventListener('change', function () {
+            try { localStorage.setItem('timer-voice', voiceEnabled.checked ? '1' : '0'); } catch (e) { /* 무시 */ }
+            if (voiceEnabled.checked) speak(t('음성 카운트를 켰습니다'));
+        });
+    }
+    function speak(text) {
+        if (!voiceEnabled || !voiceEnabled.checked || !('speechSynthesis' in window)) return;
+        try {
+            var utter = new SpeechSynthesisUtterance(String(text));
+            utter.lang = VOICE_LANG;
+            utter.rate = 1.1;
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(utter);
+        } catch (e) { /* 음성 실패는 무시 */ }
+    }
+
+    // 마지막 몇 초 카운트: 같은 초에는 한 번만 울린다
+    let lastCountSecond = null;
+    function countTick(remaining, frequency) {
+        if (remaining === lastCountSecond) return;
+        lastCountSecond = remaining;
+        playBeep(frequency || 1000, 150);
+        speak(remaining);
+    }
 
     // 사운드 생성 (Web Audio API 사용)
     let audioContext;
@@ -105,7 +175,7 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById(currentMode + 'Settings').style.display = 'block';
 
         // 라운드 정보 표시 여부
-        if (currentMode === 'emom' || currentMode === 'tabata') {
+        if (currentMode === 'emom' || currentMode === 'tabata' || currentMode === 'custom') {
             roundInfo.style.display = 'block';
         } else {
             roundInfo.style.display = 'none';
@@ -133,6 +203,9 @@ document.addEventListener('DOMContentLoaded', function() {
                 } else {
                     timerLabel.textContent = '휴식';
                 }
+                break;
+            case 'custom':
+                timerLabel.textContent = custom.segments[Math.max(0, customIndex) % custom.segments.length].name;
                 break;
         }
     }
@@ -170,6 +243,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
         isRunning = true;
         isPaused = false;
+        lastResult = null;
+        if (cardBtn) cardBtn.hidden = true;
+        keepAwake(true);
 
         startBtn.style.display = 'none';
         pauseBtn.style.display = '';
@@ -188,6 +264,11 @@ document.addEventListener('DOMContentLoaded', function() {
 
         isRunning = false;
         isPaused = true;
+        keepAwake(false);
+        // For Time 은 멈춘 시각이 곧 기록이다
+        if (!isPrepPhase && currentMode === 'countdown' && elapsedTime >= 1000) {
+            setResult(formatTime(Math.floor(elapsedTime / 1000)));
+        }
 
         pauseBtn.style.display = 'none';
         startBtn.style.display = '';
@@ -223,11 +304,16 @@ document.addEventListener('DOMContentLoaded', function() {
                 case 'tabata':
                     timerInterval = setInterval(updateTabata, 100);
                     break;
+                case 'custom':
+                    timerInterval = setInterval(updateCustom, 100);
+                    break;
             }
         }
 
         isRunning = true;
         isPaused = false;
+        keepAwake(true);
+        if (cardBtn) cardBtn.hidden = true;
 
         startBtn.style.display = 'none';
         pauseBtn.style.display = '';
@@ -248,6 +334,11 @@ document.addEventListener('DOMContentLoaded', function() {
         currentRound = 1;
         isWorkPhase = true;
         isPrepPhase = false; // 준비시간 플래그 리셋
+        customIndex = -1;
+        lastCountSecond = null;
+        lastResult = null;
+        if (cardBtn) cardBtn.hidden = true;
+        keepAwake(false);
 
         startBtn.style.display = '';
         startBtn.textContent = '시작';
@@ -290,6 +381,12 @@ document.addEventListener('DOMContentLoaded', function() {
                 workTime = isNaN(tabataWork) ? 20 : tabataWork;
                 restTime = isNaN(tabataRest) ? 10 : tabataRest;
                 timeDisplay.textContent = formatTime(workTime);
+                currentRoundEl.textContent = '1';
+                totalRoundsEl.textContent = totalRounds;
+                break;
+            case 'custom':
+                totalRounds = custom.rounds;
+                timeDisplay.textContent = formatTime(custom.segments[0].seconds);
                 currentRoundEl.textContent = '1';
                 totalRoundsEl.textContent = totalRounds;
                 break;
@@ -341,7 +438,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 timerDisplayEl.classList.remove('warning');
                 // 마지막 3초 카운트다운
                 if (remainingTime <= 3) {
-                    playBeep(1000, 100);
+                    countTick(remainingTime);
                 }
             } else {
                 timerDisplayEl.classList.remove('warning');
@@ -387,7 +484,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         // AMRAP 마지막 3초 카운트다운
         if (remainingTime <= 3 && remainingTime > 0) {
-            playBeep(1000, 100);
+            countTick(remainingTime);
         }
 
         if (remainingTime === 0) {
@@ -529,6 +626,77 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
+    // 커스텀 인터벌 모드
+    function startCustom() {
+        totalRounds = custom.rounds;
+        customIndex = -1;
+        startTime = Date.now();
+        timerInterval = setInterval(updateCustom, 100);
+        updateCustom();
+    }
+
+    function updateCustom() {
+        elapsedTime = Date.now() - startTime;
+        const totalSeconds = Math.floor(elapsedTime / 1000);
+        const cycle = customCycle();
+        if (totalSeconds >= cycle * custom.rounds) {
+            finishTimer();
+            return;
+        }
+        const round = Math.floor(totalSeconds / cycle);
+        let within = totalSeconds - round * cycle;
+        let segIndex = 0;
+        while (within >= custom.segments[segIndex].seconds) {
+            within -= custom.segments[segIndex].seconds;
+            segIndex++;
+        }
+        const index = round * custom.segments.length + segIndex;
+        const remainingTime = custom.segments[segIndex].seconds - within;
+
+        // 구간이 바뀌면 알림음과 함께 이름을 불러 준다
+        if (index !== customIndex) {
+            const first = customIndex === -1;
+            customIndex = index;
+            lastCountSecond = null;
+            currentRound = round + 1;
+            currentRoundEl.textContent = currentRound;
+            updateTimerLabel();
+            if (!first) playBeep(segIndex === 0 ? 1000 : 700, 300);
+            if (!first) speak(custom.segments[segIndex].name);
+        }
+
+        timeDisplay.textContent = formatTime(remainingTime);
+
+        var timerDisplayEl = document.querySelector('.timer-display');
+        timerDisplayEl.classList.toggle('danger', remainingTime <= 3);
+        timerDisplayEl.classList.toggle('warning', remainingTime > 3 && remainingTime <= 5 && custom.segments[segIndex].seconds >= 20);
+        if (remainingTime <= 3 && remainingTime > 0 && custom.segments[segIndex].seconds > 5) countTick(remainingTime);
+    }
+
+    // 이미지 카드에 쓸 기록
+    function setResult(time) {
+        var active = document.querySelector('.mode-btn.active');
+        lastResult = { mode: active ? active.textContent.trim() : 'Timer', time: time };
+        if (cardBtn && window.ShareCard) cardBtn.hidden = false;
+    }
+
+    function plannedSeconds() {
+        switch (currentMode) {
+            case 'amrap': return totalTime;
+            case 'emom': return totalRounds * emomWorkTime;
+            case 'tabata': return totalRounds * (workTime + restTime);
+            case 'custom': return custom.rounds * customCycle();
+            default: return Math.floor(elapsedTime / 1000);
+        }
+    }
+
+    if (cardBtn) cardBtn.addEventListener('click', function () {
+        if (!lastResult || !window.ShareCard) return;
+        var rows = [[t('날짜'), new Date().toLocaleDateString()]];
+        if (currentMode !== 'countdown' && currentMode !== 'amrap') rows.push([t('라운드'), String(totalRounds)]);
+        ShareCard.open({ kicker: 'Timer', title: lastResult.mode, big: lastResult.time, sub: t('운동 완료'), rows: rows, file: '21-15-9-timer' });
+    });
+
     // 타이머 완료
     function finishTimer() {
         if (timerInterval) {
@@ -542,6 +710,10 @@ document.addEventListener('DOMContentLoaded', function() {
         startBtn.style.display = '';
         startBtn.textContent = '시작';
         pauseBtn.style.display = 'none';
+
+        setResult(formatTime(plannedSeconds()));
+        keepAwake(false);
+        speak(t('완료'));
 
         timerLabel.textContent = '완료!';
         timeDisplay.textContent = '00:00';
@@ -621,10 +793,10 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         // 1-4키: 모드 변경 (stopwatch 제거됨)
-        if (e.code >= 'Digit1' && e.code <= 'Digit4') {
+        if (e.code >= 'Digit1' && e.code <= 'Digit5') {
             e.preventDefault();
             const modeIndex = parseInt(e.code.slice(-1)) - 1;
-            const modes = ['countdown', 'amrap', 'emom', 'tabata'];
+            const modes = ['countdown', 'amrap', 'emom', 'tabata', 'custom'];
             if (modes[modeIndex]) {
                 var modeBtn = document.querySelector('.mode-btn[data-mode="' + modes[modeIndex] + '"]');
                 if (modeBtn) modeBtn.click();
@@ -634,6 +806,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // 페이지 가시성 변경 시 처리 (백그라운드에서도 정확한 시간 유지)
     document.addEventListener('visibilitychange', function() {
+        // 화면 꺼짐 방지는 탭이 가려지면 풀리므로 돌아왔을 때 다시 건다
+        if (!document.hidden && isRunning) keepAwake(true);
         if (!document.hidden && isRunning && !isPaused) {
             // 페이지가 다시 보일 때 시간 동기화
             const now = Date.now();
@@ -663,13 +837,15 @@ document.addEventListener('DOMContentLoaded', function() {
 
         // 마지막 3초 카운트다운
         if (remainingPrepTime <= 3 && remainingPrepTime > 0) {
-            playBeep(800, 200);
+            countTick(remainingPrepTime, 800);
             document.querySelector('.timer-display').classList.add('warning');
         }
 
         // 준비시간 종료
         if (remainingPrepTime === 0) {
             playBeep(1000, 500); // 시작 신호
+            speak(t('시작'));
+            lastCountSecond = null;
             clearInterval(timerInterval);
             isPrepPhase = false;
             var timerDisplayEl = document.querySelector('.timer-display');
@@ -694,7 +870,71 @@ document.addEventListener('DOMContentLoaded', function() {
             case 'tabata':
                 startTabata();
                 break;
+            case 'custom':
+                startCustom();
+                break;
         }
+    }
+
+    // ---------- 커스텀 인터벌 설정 화면 ----------
+    var customList = document.getElementById('customSegments');
+    var customRoundsInput = document.getElementById('customRounds');
+    var customTotal = document.getElementById('customTotal');
+
+    function escapeAttr(text) {
+        return String(text).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    }
+
+    function renderCustom() {
+        if (!customList) return;
+        customList.innerHTML = custom.segments.map(function (seg, i) {
+            return '<div class="custom-row" data-index="' + i + '">' +
+                '<input type="text" class="custom-name" maxlength="20" value="' + escapeAttr(seg.name) + '" aria-label="' + t('구간 이름') + '">' +
+                '<input type="number" class="custom-seconds" min="1" max="3600" value="' + seg.seconds + '" aria-label="' + t('초') + '">' +
+                '<span class="custom-unit">' + t('초') + '</span>' +
+                '<button type="button" class="custom-remove" aria-label="' + t('구간 삭제') + '"' + (custom.segments.length < 2 ? ' disabled' : '') + '>×</button></div>';
+        }).join('');
+        customRoundsInput.value = custom.rounds;
+        updateCustomTotal();
+    }
+
+    function updateCustomTotal() {
+        if (customTotal) customTotal.textContent = formatTime(custom.rounds * customCycle());
+    }
+
+    function customChanged() {
+        saveCustom();
+        updateCustomTotal();
+        if (!isRunning && !isPaused && currentMode === 'custom') resetTimer();
+    }
+
+    if (customList) {
+        customList.addEventListener('input', function (e) {
+            var row = e.target.closest('.custom-row');
+            if (!row) return;
+            var seg = custom.segments[Number(row.getAttribute('data-index'))];
+            if (e.target.classList.contains('custom-name')) seg.name = e.target.value.trim() || t('구간');
+            else seg.seconds = Math.max(1, Math.min(3600, parseInt(e.target.value, 10) || 1));
+            customChanged();
+        });
+        customList.addEventListener('click', function (e) {
+            var remove = e.target.closest('.custom-remove');
+            if (!remove || custom.segments.length < 2 || isRunning) return;
+            custom.segments.splice(Number(remove.closest('.custom-row').getAttribute('data-index')), 1);
+            renderCustom();
+            customChanged();
+        });
+        document.getElementById('customAdd').addEventListener('click', function () {
+            if (isRunning || custom.segments.length >= 12) return;
+            custom.segments.push({ name: t('구간') + ' ' + (custom.segments.length + 1), seconds: 30 });
+            renderCustom();
+            customChanged();
+        });
+        customRoundsInput.addEventListener('input', function () {
+            custom.rounds = Math.max(1, Math.min(99, parseInt(customRoundsInput.value, 10) || 1));
+            customChanged();
+        });
+        renderCustom();
     }
 
     // 초기화

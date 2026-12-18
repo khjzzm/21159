@@ -10,6 +10,7 @@
  *   1. 모든 HTML의 ?v=<숫자> 를 현재 시각(초)으로 교체
  *   2. sw.js 의 CACHE_NAME 버전 증가
  *   3. HTML이 참조하는 로컬 CSS/JS가 sw.js 프리캐시 목록에 있는지 검사
+ *   4. 언어별 정적 페이지(/en, /ja, /zh)를 다시 생성 (tools/build-pages.js)
  */
 const fs = require('fs');
 const path = require('path');
@@ -21,6 +22,8 @@ const checkOnly = arg === '--check';
 function htmlFiles() {
     const files = ['index.html', '404.html'];
     for (const entry of fs.readdirSync(ROOT, { withFileTypes: true })) {
+        // en/ja/zh 는 build-pages.js 가 만드는 번역본이라 원본 목록에서 뺀다
+        if (['en', 'ja', 'zh'].includes(entry.name)) continue;
         if (entry.isDirectory() && fs.existsSync(path.join(ROOT, entry.name, 'index.html'))) {
             files.push(entry.name + '/index.html');
         }
@@ -77,3 +80,7 @@ else { patch++; }
 const version = major + '.' + minor + '.' + patch;
 fs.writeFileSync(swPath, sw.replace(m[0], m[1] + version + m[5]));
 console.log('CACHE_NAME → 21-15-9-v' + version);
+
+// 4. 번역본 다시 생성 (새 ?v= 값이 번역본에도 들어가게)
+require('child_process').execFileSync(process.execPath, [path.join(__dirname, 'build-i18n.js')], { stdio: 'inherit' });
+require('child_process').execFileSync(process.execPath, [path.join(__dirname, 'build-pages.js')], { stdio: 'inherit' });

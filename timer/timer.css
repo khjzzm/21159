@@ -478,3 +478,43 @@ body:has(.timer-display.danger)::before {
     .time-display { font-size: clamp(3rem, 24vw, 12rem); }
     .timer-fullscreen { display: none; }
 }
+
+/* =========================
+   커스텀 인터벌 설정
+========================= */
+.custom-segments {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.custom-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 84px auto 40px;
+    align-items: center;
+    gap: 8px;
+}
+
+.custom-row input { margin: 0; width: 100%; }
+.custom-unit { font-size: 13px; color: var(--text-tertiary); }
+
+.custom-remove {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text-tertiary);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.custom-remove:hover:not(:disabled) { color: var(--danger); border-color: var(--danger); }
+.custom-remove:disabled { opacity: 0.3; cursor: default; }
+.custom-add { margin-bottom: 14px; }
+#customTotal { font-family: var(--font-mono); color: var(--accent-text); }
+
+.sound-settings { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; }
+.sound-toggle[hidden], .timer-controls [hidden] { display: none; }

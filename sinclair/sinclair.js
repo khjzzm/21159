@@ -60,6 +60,8 @@
         var wr = cls ? cls.total[0] : null;
         var robi = total && wr ? LiftingPoints.robi(total, wr) : null;
         setText('sc-robi', robi ? robi.toFixed(1) : '—');
+        cardData = points ? { points: points, coef: coef, robi: robi, total: total, bw: bw, wc: cls ? cls.wc : '' } : null;
+        document.getElementById('sc-card').hidden = !cardData;
         document.getElementById('sc-robi-base').textContent = cls
             ? cls.wc + 'kg 세계기록 합계 ' + wr + 'kg 기준'
             : '';
@@ -83,6 +85,15 @@
     classSelect.addEventListener('change', function () {
         classSelect.dataset.touched = '1';
         calculate();
+    });
+
+    var cardData = null;
+    document.getElementById('sc-card').addEventListener('click', function () {
+        if (!cardData) return;
+        var tr = window.t || function (s) { return s; };
+        var rows = [[tr('합계'), cardData.total + 'kg'], [tr('체중'), cardData.bw + 'kg'], [tr('Sinclair 계수'), cardData.coef.toFixed(4)]];
+        if (cardData.robi) rows.push(['Robi (' + cardData.wc + 'kg)', cardData.robi.toFixed(1)]);
+        ShareCard.open({ kicker: 'Sinclair Calculator', title: tr('Sinclair 점수') + ' · ' + tr(gender === 'men' ? '남자' : '여자'), big: cardData.points.toFixed(2), rows: rows, file: '21-15-9-sinclair' });
     });
 
     fillClasses();

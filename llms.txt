@@ -76,6 +76,14 @@
 - URL: https://21-15-9.com/sinclair/
 - 역도 Sinclair 점수 (2025~2028 계수)와 체급별 세계기록 기준 Robi 점수 계산
 
+### Warm-up Calculator
+- URL: https://21-15-9.com/warmup/
+- 목표 중량까지의 워밍업 세트별 중량·반복 수와 한쪽 플레이트 조합 (kg/lb)
+
+### Workout Log
+- URL: https://21-15-9.com/log/
+- 날짜별 운동 일지, 달력, 1년 잔디 그래프, 연속 기록 (기기 저장)
+
 ### Percent Table
 - URL: https://21-15-9.com/percent/
 - 1RM 기준 50~100% 훈련 무게표, RPE 표, Prilepin 표

@@ -5,6 +5,12 @@
  * 바로 뒤에서 이 스크립트를 로드한다.
  */
 (function () {
+    // 저사양 기기나 데이터 절약 모드에서는 무거운 연출(3D, 배경 캔버스, 스포트라이트)을 끈다
+    var conn = navigator.connection || {};
+    window.FX_LITE = !!(conn.saveData || (navigator.deviceMemory && navigator.deviceMemory <= 2) ||
+        (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2));
+    if (window.FX_LITE) document.documentElement.classList.add('fx-lite');
+
     var MENU = [
         {
             title: 'Workouts', href: '/crossfit-wod/', items: [
@@ -28,7 +34,8 @@
                 { href: '/plates/', label: 'Plate Calculator' },
                 { href: '/convert/', label: 'LB / KG Converter' },
                 { href: '/erg/', label: 'Erg Calculator' },
-                { href: '/percent/', label: 'Percent Table' }
+                { href: '/percent/', label: 'Percent Table' },
+                { href: '/warmup/', label: 'Warm-up Calculator' }
             ]
         },
         {
@@ -41,7 +48,8 @@
         {
             title: 'My Record', href: '/open-percentile/', items: [
                 { href: '/open-percentile/', label: 'Open Percentile' },
-                { href: '/benchmark/', label: 'My PR' }
+                { href: '/benchmark/', label: 'My PR' },
+                { href: '/log/', label: 'Workout Log' }
             ]
         }
     ];
@@ -62,7 +70,9 @@
         return path.replace(/index\.html$/, '').replace(/\/$/, '');
     }
 
-    var currentPath = normalize(window.location.pathname);
+    // 번역본 주소(/en/timer/)에서도 메뉴 위치를 찾을 수 있게 접두사를 뗀 경로를 쓴다
+    var currentPath = normalize((window.I18N && I18N.basePath) || window.location.pathname);
+    var L = (window.I18N && I18N.url) || function (path) { return path; };
     var isHome = currentPath === '';
 
     function isCurrent(href) {
@@ -79,23 +89,23 @@
 
     function renderHeader() {
         var triggers = MENU.map(function (group) {
-            return '<a href="' + group.href + '" class="nav-item nav-trigger' +
+            return '<a href="' + L(group.href) + '" class="nav-item nav-trigger' +
                 (groupIsCurrent(group) ? ' active' : '') + '">' + group.title + '</a>';
         }).join('');
 
         var columns = MENU.map(function (group) {
             var links = group.items.map(function (item) {
                 var on = isCurrent(item.href);
-                return '<a href="' + item.href + '" class="mega-item' +
+                return '<a href="' + L(item.href) + '" class="mega-item' +
                     (item.isNew ? ' mega-highlight' : '') + (on ? ' active' : '') + '"' + current(on) + '>' +
                     item.label + (item.isNew ? '<span class="mega-highlight-badge">new</span>' : '') + '</a>';
             }).join('');
             return '<div class="mega-col"><div class="mega-col-title">' + group.title + '</div>' + links + '</div>';
         }).join('');
 
-        return '<a href="/" class="header-title">21-15-9</a>' +
+        return '<a href="' + L('/') + '" class="header-title">21-15-9</a>' +
             '<nav class="nav-tabs" aria-label="메인 메뉴">' +
-                '<a href="/" class="nav-item' + (isHome ? ' active' : '') + '"' + current(isHome) + '>21-15-9</a>' +
+                '<a href="' + L('/') + '" class="nav-item' + (isHome ? ' active' : '') + '"' + current(isHome) + '>21-15-9</a>' +
                 '<div class="nav-mega-wrapper">' + triggers +
                     '<div class="mega-menu">' + columns + '</div>' +
                 '</div>' +
@@ -114,7 +124,7 @@
             return '<button type="button" class="lang-option' + (code === i18n.lang ? ' active' : '') + '" data-lang-code="' + code + '" lang="' + code + '">' + i18n.names[code] + '</button>';
         }).join('');
         return '<div class="lang-switch" data-no-i18n>' +
-            '<button type="button" class="lang-toggle" id="langToggle" aria-haspopup="true" aria-expanded="false" aria-label="Language">' + i18n.lang.toUpperCase() + '</button>' +
+            '<button type="button" class="lang-toggle" id="langToggle" aria-haspopup="true" aria-expanded="false" aria-label="' + i18n.lang.toUpperCase() + ' · Language">' + i18n.lang.toUpperCase() + '</button>' +
             '<div class="lang-menu" id="langMenu" hidden>' + options + '</div>' +
         '</div>';
     }
@@ -146,7 +156,7 @@
         var groups = MENU.map(function (group) {
             var links = group.items.map(function (item) {
                 var on = isCurrent(item.href);
-                return '<a href="' + item.href + '" class="sidebar-nav-item' + (on ? ' active' : '') + '"' + current(on) + '>' +
+                return '<a href="' + L(item.href) + '" class="sidebar-nav-item' + (on ? ' active' : '') + '"' + current(on) + '>' +
                     item.label + (item.isNew ? ' <span class="sidebar-highlight-badge">N</span>' : '') + '</a>';
             }).join('');
             return '<div class="nav-group"><div class="nav-group-title">' + group.title + '</div>' + links + '</div>';

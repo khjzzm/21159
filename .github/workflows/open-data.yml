@@ -1,0 +1,63 @@
+# 오픈 시즌 동안 리더보드 표본을 매일 다시 받아 Open Percentile 데이터를 갱신한다.
+# 바뀐 것이 있을 때만 캐시 버전을 올리고 커밋한다. Actions 탭에서 수동 실행도 가능하다.
+name: Open leaderboard data
+
+on:
+  schedule:
+    # 2~3월 매일 03:30 UTC (한국 시각 12:30). 오픈은 2월 말~3월 중순에 열린다.
+    - cron: '30 3 * 2,3 *'
+  workflow_dispatch:
+    inputs:
+      year:
+        description: '연도 (비우면 올해)'
+        required: false
+      events:
+        description: '이벤트 번호 (예: 1,2 / 비우면 전체)'
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: open-data
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch leaderboard samples
+        env:
+          INPUT_YEAR: ${{ github.event.inputs.year }}
+          INPUT_EVENTS: ${{ github.event.inputs.events }}
+        run: |
+          YEAR="${INPUT_YEAR:-$(date -u +%Y)}"
+          ARGS="$YEAR"
+          case "$YEAR" in (*[!0-9]*|'') echo "잘못된 연도: $YEAR"; exit 1;; esac
+          if [ -n "$INPUT_EVENTS" ]; then
+            case "$INPUT_EVENTS" in (*[!0-9,]*) echo "잘못된 이벤트: $INPUT_EVENTS"; exit 1;; esac
+            ARGS="$ARGS --events=$INPUT_EVENTS"
+          fi
+          node tools/fetch-open-data.js $ARGS
+
+      - name: Commit if data changed
+        run: |
+          # index.json 의 날짜만 바뀐 경우는 변경으로 보지 않는다
+          if [ -z "$(git status --porcelain -- open-percentile/data ':!open-percentile/data/index.json')" ]; then
+            git checkout -- open-percentile/data/index.json 2>/dev/null || true
+            echo "변경 없음"
+            exit 0
+          fi
+          node tools/bump-version.js
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Open 리더보드 데이터 갱신 ($(date -u +%Y-%m-%d))"
+          git push

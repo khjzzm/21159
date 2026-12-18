@@ -50,6 +50,19 @@
       ]
     },
     {
+      "name": "Workout Log",
+      "short_name": "Log",
+      "description": "날짜별 운동 일지와 1년 그래프",
+      "url": "/log/",
+      "icons": [
+        {
+          "src": "/assets/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
       "name": "Random WOD",
       "short_name": "Random WOD",
       "description": "오늘의 랜덤 크로스핏 워크아웃",

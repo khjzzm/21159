@@ -275,3 +275,97 @@
         text-align: left;
     }
 }
+
+/* =========================
+   결과 칸 계기판 장식
+========================= */
+.tool-result {
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(rgba(var(--fg-rgb), 0.035) 1px, transparent 1px) 0 0 / 100% 22px,
+        var(--bg-primary);
+}
+
+.tool-result::before,
+.tool-result::after {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--accent-line);
+    pointer-events: none;
+}
+
+.tool-result::before { top: 6px; left: 6px; border-right: none; border-bottom: none; }
+.tool-result::after { right: 6px; bottom: 6px; border-left: none; border-top: none; }
+
+.tool-result-label {
+    padding-left: 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.tool-result-value,
+.tool-result-sub { padding-left: 12px; }
+
+:root:not([data-theme="light"]) .tool-result-value {
+    text-shadow: 0 0 22px rgba(224, 253, 83, 0.35);
+}
+
+.tool-results > .tool-result:first-child {
+    border-color: var(--accent-line);
+}
+
+/* =========================
+   워밍업 계산기 플레이트 칩
+========================= */
+.tool-card .segmented.wu-scheme { margin: 14px 0 0; }
+
+.wu-plates {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 4px;
+    white-space: normal;
+}
+
+.tool-table td.wu-plates { min-width: 150px; }
+
+.wu-plate {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 26px;
+    padding: 0 6px;
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.wu-plate.red { background: #e60012; color: #fff; }
+.wu-plate.blue { background: #0066cc; color: #fff; }
+.wu-plate.yellow { background: #ffd700; color: #222; }
+.wu-plate.green { background: #00a650; color: #fff; }
+.wu-plate.white { background: #fff; color: #222; box-shadow: inset 0 0 0 1px #bbb; }
+
+.wu-bar-only {
+    font-size: 12px;
+    color: var(--text-tertiary);
+}
+
+.tool-table-wrap[hidden], .tool-empty[hidden] { display: none; }
+
+.tool-card-btn { margin-top: 14px; }
+.tool-card-btn[hidden] { display: none; }
+
+@media (max-width: 520px) {
+    /* 좁은 화면: 비율 열을 숨겨 플레이트 칸이 잘리지 않게 한다 */
+    #wu-table th:nth-child(2), #wu-table td:nth-child(2) { display: none; }
+    #wu-table th, #wu-table td { padding: 10px 6px; }
+    .tool-table td.wu-plates { min-width: 120px; }
+}

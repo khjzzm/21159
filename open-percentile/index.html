@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <script>try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}</script>
-    <script src="/js/i18n.js?v=1797574504"></script>
+    <script src="/js/i18n.js?v=1797576816"></script>
     <script>if(location.pathname!=="/"&&!location.pathname.endsWith("/")&&location.pathname.indexOf(".")===-1)location.replace(location.pathname+"/"+location.search+location.hash);</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -50,10 +50,17 @@
     <meta name="apple-mobile-web-app-title" content="21-15-9">
 
     <link rel="canonical" href="https://21-15-9.com/open-percentile/">
+    <!-- hreflang: tools/build-pages.js 가 관리 -->
+    <link rel="alternate" hreflang="ko" href="https://21-15-9.com/open-percentile/">
+    <link rel="alternate" hreflang="en" href="https://21-15-9.com/en/open-percentile/">
+    <link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/open-percentile/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/open-percentile/">
+    <link rel="alternate" hreflang="x-default" href="https://21-15-9.com/open-percentile/">
+    <!-- /hreflang -->
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-condensed-600.woff2" crossorigin>
-    <link rel="stylesheet" href="/css/common.css?v=1797574504">
-    <link rel="stylesheet" href="/css/nav.css?v=1797574504">
-    <link rel="stylesheet" href="percentile.css?v=1797574504">
+    <link rel="stylesheet" href="/css/common.css?v=1797576816">
+    <link rel="stylesheet" href="/css/nav.css?v=1797576816">
+    <link rel="stylesheet" href="percentile.css?v=1797576816">
 
     <script type="application/ld+json">
     {
@@ -70,20 +77,20 @@
     <header class="header-container" role="banner">
         <div class="header-content"></div>
     </header>
-    <script src="/js/nav.js?v=1797574504"></script>
+    <script src="/js/nav.js?v=1797576816"></script>
 
     <main class="wrapper" id="main-content">
         <div class="container">
             <div class="page-header">
                 <h1>Open Percentile</h1>
-                <p>크로스핏 오픈 점수 입력 → 한국 참가자 중 상위 몇%?</p>
+                <p>크로스핏 오픈 점수 입력 → 한국·전 세계 참가자 중 상위 몇%?</p>
             </div>
 
             <!-- 선택 요약 -->
             <div class="pct-hero" id="pct-summary">
                 <span class="pct-hero-division" id="summary-division">남자</span>
                 <span class="pct-hero-event" id="summary-event">26.1</span>
-                <span class="pct-hero-sub"><span id="summary-year">2026</span> CrossFit Open · KR · RX</span>
+                <span class="pct-hero-sub"><span id="summary-year">2026</span> CrossFit Open · <span id="summary-scope" data-no-i18n>KR · RX</span></span>
             </div>
 
             <!-- 조건 선택 -->
@@ -94,6 +101,36 @@
                         <div class="pct-toggle">
                             <button class="pct-btn pct-div active" data-division="1">남자</button>
                             <button class="pct-btn pct-div" data-division="2">여자</button>
+                        </div>
+                    </div>
+                    <div class="pct-field">
+                        <label for="age-select">연령</label>
+                        <select id="age-select" class="pct-select">
+                            <option value="">전체 (개인)</option>
+                            <option value="14-15" data-no-i18n>14-15</option>
+                            <option value="16-17" data-no-i18n>16-17</option>
+                            <option value="35-39" data-no-i18n>35-39</option>
+                            <option value="40-44" data-no-i18n>40-44</option>
+                            <option value="45-49" data-no-i18n>45-49</option>
+                            <option value="50-54" data-no-i18n>50-54</option>
+                            <option value="55-59" data-no-i18n>55-59</option>
+                            <option value="60-64" data-no-i18n>60-64</option>
+                            <option value="65-69" data-no-i18n>65-69</option>
+                            <option value="70+" data-no-i18n>70+</option>
+                        </select>
+                    </div>
+                    <div class="pct-field">
+                        <label>지역</label>
+                        <div class="pct-toggle">
+                            <button class="pct-btn pct-region active" data-region="kr">한국</button>
+                            <button class="pct-btn pct-region" data-region="world">전 세계</button>
+                        </div>
+                    </div>
+                    <div class="pct-field">
+                        <label>구분</label>
+                        <div class="pct-toggle">
+                            <button class="pct-btn pct-level active" data-level="rx" data-no-i18n>RX</button>
+                            <button class="pct-btn pct-level" data-level="scaled" data-no-i18n>Scaled</button>
                         </div>
                     </div>
                     <div class="pct-field">
@@ -156,7 +193,7 @@
             <!-- 결과 -->
             <div class="pct-section pct-result-section" id="result-section" style="display:none">
                 <div class="pct-percentile-display">
-                    <span class="pct-label-top">한국 참가자</span>
+                    <span class="pct-label-top" id="result-scope">한국 참가자</span>
                     <div class="pct-big-number" id="result-pct">—</div>
                     <span class="pct-label-sub" id="result-rank">— / —</span>
                 </div>
@@ -176,14 +213,13 @@
                 <div class="pct-curve" id="result-curve" hidden></div>
                 <div class="pct-meta" id="result-meta"></div>
                 <div class="pct-actions" id="result-actions" hidden>
-                    <button type="button" class="btn btn-secondary" id="result-save">이미지 저장</button>
-                    <button type="button" class="btn btn-primary" id="result-share">공유하기</button>
+                    <button type="button" class="btn btn-primary" id="result-card">이미지 카드</button>
                 </div>
             </div>
 
             <div class="pct-note">
-                <p>CrossFit Games 리더보드 API 기반 실시간 조회 (한국, RX 기준)</p>
-                <p>표본 샘플링 기반 근사치이며, 실제 순위와 약간의 차이가 있을 수 있습니다.</p>
+                <p>CrossFit Games 리더보드 기준 (한국·전 세계, RX·Scaled, 연령 디비전)</p>
+                <p>리더보드에서 고르게 뽑은 표본으로 계산한 근사치이며, 실제 순위와 약간의 차이가 있을 수 있습니다. Scaled 기록은 같은 디비전의 RX 기록 뒤에 놓입니다.</p>
             </div>
         </div>
         <!-- 컨텐츠 하단 광고 -->
@@ -201,10 +237,11 @@
     </main>
 
     <div id="toast-container"></div>
-    <script src="percentile-fx.js?v=1797574504"></script>
-    <script src="percentile.js?v=1797574504"></script>
-    <script src="/js/script.js?v=1797574504"></script>
-    <script src="/js/fx.js?v=1797574504"></script>
-    <script src="/js/pwa.js?v=1797574504"></script>
+    <script src="/js/share-card.js?v=1797576816"></script>
+    <script src="percentile-fx.js?v=1797576816"></script>
+    <script src="percentile.js?v=1797576816"></script>
+    <script src="/js/script.js?v=1797576816"></script>
+    <script src="/js/fx.js?v=1797576816"></script>
+    <script src="/js/pwa.js?v=1797576816"></script>
 </body>
 </html>

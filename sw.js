@@ -1,4 +1,4 @@
-const CACHE_NAME = '21-15-9-v1.13.0';
+const CACHE_NAME = '21-15-9-v1.14.0';
 const urlsToCache = [
   '/',
   '/index.html',
@@ -77,6 +77,15 @@ const urlsToCache = [
   '/open-percentile/percentile.js',
   '/open-percentile/percentile-fx.js',
   '/open-percentile/percentile.css',
+  '/log/',
+  '/log/index.html',
+  '/log/log.js',
+  '/log/log.css',
+  '/warmup/',
+  '/warmup/index.html',
+  '/warmup/warmup.js',
+  '/js/share-card.js',
+  '/js/transfer.js',
   '/sinclair/',
   '/sinclair/index.html',
   '/sinclair/sinclair.js',

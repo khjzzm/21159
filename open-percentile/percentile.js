@@ -52,8 +52,26 @@
     var eventInfoEl = document.getElementById('event-info');
 
     var currentYear = 2026;
-    var currentDivision = 1;
+    var currentDivision = 1;      // 1 = 남자, 2 = 여자
     var currentEvent = 1;
+    var currentRegion = 'kr';     // 'kr' | 'world'
+    var currentScaled = false;
+    var currentAge = '';          // '' = 개인(전체 연령)
+
+    // 연령 디비전 → 리더보드 division 번호 [남, 여]
+    var AGE_DIVISIONS = {
+        '': [1, 2], '14-15': [14, 15], '16-17': [16, 17], '35-39': [18, 19], '40-44': [12, 13], '45-49': [3, 4],
+        '50-54': [5, 6], '55-59': [7, 8], '60-64': [36, 37], '65-69': [40, 41], '70+': [42, 43]
+    };
+    var tr = window.t || function (text) { return text; };
+
+    function divisionId() {
+        return AGE_DIVISIONS[currentAge][currentDivision - 1];
+    }
+    function scopeLabel() {
+        return tr(currentDivision === 1 ? '남자' : '여자') + (currentAge ? ' ' + currentAge : '') +
+            ' · ' + (currentScaled ? 'Scaled' : 'RX') + ' · ' + tr(currentRegion === 'kr' ? '한국' : '전 세계');
+    }
 
     // =====================
     // 이벤트 설명 업데이트
@@ -100,28 +118,30 @@
 
     function buildURL(year, division, sort, page) {
         return API_BASE + year + '/leaderboards?division=' + division +
-            '&scaled=0&sort=' + sort + '&occupation=0&country=KR&page=' + page;
+            '&scaled=0&sort=' + sort + '&occupation=0' + (currentRegion === 'kr' ? '&country=KR' : '') + '&page=' + page;
     }
 
     // 정적 JSON 로드 → 실패 시 API 폴백
+    // 형식: { total, p: [[순위, 종류, 값], ...] }  종류: 0 RX 시간, 1 RX 렙수, 2 Scaled 시간, 3 Scaled 렙수
     function loadStaticData(year, division, event) {
-        var jsonPath = 'data/' + year + '_' + division + '_' + event + '.json';
+        var jsonPath = '/open-percentile/data/' + year + '/' + event + '/' + currentRegion + '_' + division + '.json';
         return fetch(jsonPath)
             .then(function(res) {
                 if (!res.ok) throw new Error('no static data');
                 return res.json();
             })
             .then(function(data) {
-                if (!data.pairs || data.pairs.length === 0) throw new Error('empty');
-                // 순차 랭크 재할당 (1, 2, 3, ...)
-                var pairs = data.pairs.map(function(p, i) {
-                    return { rank: i + 1, score: p.score };
-                });
-                return { total: data.total, pairs: pairs };
+                if (!data.p || data.p.length === 0) throw new Error('empty');
+                return { total: data.total, p: data.p };
             })
             .catch(function() {
-                return loadFromAPI(year, division, event).catch(function() {
-                    throw new Error('in_progress');
+                return loadFromAPI(year, division, event).then(function (live) {
+                    return {
+                        total: live.total,
+                        p: live.pairs.map(function (pair) { return [pair.rank, pair.score.type === 'reps' ? 1 : 0, pair.score.value]; })
+                    };
+                }).catch(function() {
+                    throw new Error(IN_PROGRESS[year + '_' + event] ? 'in_progress' : 'no_data');
                 });
             });
     }
@@ -211,19 +231,18 @@
         resultSection.style.display = 'none';
 
         // 정적 JSON 우선 → 실패 시 API 폴백
-        loadStaticData(year, currentDivision, currentEvent)
+        loadStaticData(year, divisionId(), currentEvent)
             .then(function(result) {
-                var pairs = result.pairs;
                 var total = result.total;
-
-                // 5단계: 사용자 순위 찾기
-                var userRank = findRank(pairs, userScore, total);
+                var userRank = findPosition(result.p, total, (currentScaled ? 2 : 0) + (userScore.type === 'reps' ? 1 : 0), userScore.value);
                 var pct = userRank / total * 100;
                 showResult(pct, userRank, total, year);
             })
             .catch(function(e) {
                 if (e && e.message === 'in_progress') {
                     showInProgress();
+                } else if (e && e.message === 'no_data') {
+                    showError('이 조건의 리더보드 데이터가 없습니다.');
                 } else {
                     showError('API 요청 실패 — 잠시 후 다시 시도해주세요');
                 }
@@ -274,6 +293,27 @@
             }
         }
         return pairs;
+    }
+
+    // 종류가 작을수록 앞선다(RX 시간 < RX 렙수 < Scaled 시간 < Scaled 렙수). 같은 종류면 시간은 짧을수록, 렙수는 많을수록.
+    function cmpEntry(kindA, valueA, kindB, valueB) {
+        if (kindA !== kindB) return kindA - kindB;
+        return kindA % 2 === 0 ? valueA - valueB : valueB - valueA;
+    }
+
+    // 표본 목록에서 내 점수가 들어갈 순위를 찾는다 (앞뒤 표본 사이는 선형 보간)
+    function findPosition(points, total, kind, value) {
+        var i = 0;
+        while (i < points.length && cmpEntry(kind, value, points[i][1], points[i][2]) > 0) i++;
+        if (i === 0) return Math.max(1, points[0][0]);
+        if (i === points.length) return Math.min(total, points[points.length - 1][0] + 1);
+        var better = points[i - 1], worse = points[i];
+        if (cmpEntry(kind, value, worse[1], worse[2]) === 0) return worse[0];
+        var fraction = 0.5;
+        if (better[1] === kind && worse[1] === kind && better[2] !== worse[2]) {
+            fraction = Math.max(0, Math.min(1, (value - better[2]) / (worse[2] - better[2])));
+        }
+        return Math.max(1, Math.round(better[0] + (worse[0] - better[0]) * fraction));
     }
 
     function findRank(pairs, userScore, total) {
@@ -363,11 +403,10 @@
         resultBar.style.width = '100%';
         resultMarker.style.left = Math.min(98, barWidth) + '%';
 
-        var tr = window.t || function (s) { return s; };
-        var divLabel = tr(currentDivision === 1 ? '남자' : '여자');
         resultMeta.setAttribute('data-no-i18n', '');
-        resultMeta.textContent = year + ' Open ' + year.toString().slice(2) + '.' + currentEvent +
-            ' · ' + divLabel + ' RX · ' + tr('한국');
+        resultMeta.textContent = year + ' Open ' + year.toString().slice(2) + '.' + currentEvent + ' · ' + scopeLabel();
+        var topLabel = document.getElementById('result-scope');
+        if (topLabel) topLabel.textContent = currentRegion === 'kr' ? '한국 참가자' : '전 세계 참가자';
 
         if (window.PercentileFx) PercentileFx.show({ pct: pct, rank: rank, total: total });
         resultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -424,9 +463,51 @@
         summaryYear.textContent = currentYear;
         summaryDiv.textContent = currentDivision === 1 ? '남자' : '여자';
         summaryEvent.textContent = currentYear.toString().slice(2) + '.' + currentEvent;
+        var scopeEl = document.getElementById('summary-scope');
+        if (scopeEl) scopeEl.textContent = (currentRegion === 'kr' ? 'KR' : 'WORLD') + ' · ' + (currentScaled ? 'SCALED' : 'RX') + (currentAge ? ' · ' + currentAge : '');
         updateEventInfo();
         checkInProgress();
     }
+
+    // 지역 · 구분 · 연령
+    function bindToggle(selector, apply) {
+        var buttons = document.querySelectorAll(selector);
+        buttons.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                buttons.forEach(function (b) { b.classList.remove('active'); });
+                btn.classList.add('active');
+                apply(btn);
+                updateSummary();
+            });
+        });
+    }
+    bindToggle('.pct-region', function (btn) { currentRegion = btn.dataset.region; });
+    bindToggle('.pct-level', function (btn) { currentScaled = btn.dataset.level === 'scaled'; });
+    var ageSelect = document.getElementById('age-select');
+    if (ageSelect) ageSelect.addEventListener('change', function () {
+        currentAge = AGE_DIVISIONS[ageSelect.value] ? ageSelect.value : '';
+        updateSummary();
+    });
+
+    // 새 시즌 데이터가 올라오면 연도 버튼을 자동으로 늘린다 (tools/fetch-open-data.js 가 index.json 을 만든다)
+    fetch('/open-percentile/data/index.json').then(function (res) { return res.ok ? res.json() : null; }).then(function (index) {
+        if (!index || !index.years) return;
+        var group = document.querySelector('.pct-year').parentElement;
+        Object.keys(index.years).sort().forEach(function (year) {
+            if (group.querySelector('[data-year="' + year + '"]')) return;
+            var btn = document.createElement('button');
+            btn.className = 'pct-btn pct-year';
+            btn.dataset.year = year;
+            btn.textContent = year;
+            group.insertBefore(btn, group.firstChild);
+            btn.addEventListener('click', function () {
+                group.querySelectorAll('.pct-year').forEach(function (b) { b.classList.remove('active'); });
+                btn.classList.add('active');
+                currentYear = parseInt(year, 10);
+                updateSummary();
+            });
+        });
+    }).catch(function () { /* 목록이 없어도 기본 연도로 동작한다 */ });
 
     // 연도 토글
     yearBtns.forEach(function(btn) {

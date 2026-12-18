@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <script>try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}</script>
+    <script src="/js/i18n.js?v=1797576816"></script>
+    <script>if(location.pathname!=="/"&&!location.pathname.endsWith("/")&&location.pathname.indexOf(".")===-1)location.replace(location.pathname+"/"+location.search+location.hash);</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Preconnect -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+    <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-M7V24WCSR0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-M7V24WCSR0');
+    </script>
+
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4264698057039767" crossorigin="anonymous"></script>
+    <meta name="google-adsense-account" content="ca-pub-4264698057039767">
+
+    <meta name="google-site-verification" content="hIQZKOIVsdm5-LaQ_C8z2D_3Cd7BJeeAjin0nF3FmWc">
+    <!-- Basic SEO Meta Tags -->
+    <meta name="description" content="Random WOD - 今日のランダム CrossFit ワークアウト | 21-15-9">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Random WOD — ランダムワークアウト | 21-15-9">
+    <meta property="og:description" content="今日のランダム CrossFit ワークアウト">
+    <meta property="og:url" content="https://21-15-9.com/ja/random-wod/">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://21-15-9.com/assets/og-image.png">
+    <meta property="og:site_name" content="21-15-9">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:updated_time" content="2026-03-10T00:00:00+09:00">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Random WOD — ランダムワークアウト | 21-15-9">
+    <meta name="twitter:description" content="今日のランダム CrossFit ワークアウト">
+    <meta name="twitter:image" content="https://21-15-9.com/assets/og-image.png">
+
+    <title>Random WOD — ランダムワークアウト | 21-15-9</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#e0fd53">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="21-15-9">
+
+    <link rel="canonical" href="https://21-15-9.com/ja/random-wod/">
+    <!-- hreflang: tools/build-pages.js 가 관리 -->
+    <link rel="alternate" hreflang="ko" href="https://21-15-9.com/random-wod/">
+    <link rel="alternate" hreflang="en" href="https://21-15-9.com/en/random-wod/">
+    <link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/random-wod/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/random-wod/">
+    <link rel="alternate" hreflang="x-default" href="https://21-15-9.com/random-wod/">
+    <!-- /hreflang -->
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-condensed-600.woff2" crossorigin>
+    <link rel="stylesheet" href="/css/common.css?v=1797576816">
+    <link rel="stylesheet" href="/css/nav.css?v=1797576816">
+    <link rel="stylesheet" href="/random-wod/random-wod.css?v=1797576816">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "21-15-9",
+                "item": "https://21-15-9.com/"
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Random WOD",
+                "item": "https://21-15-9.com/random-wod/"
+            }
+        ]
+    }
+    </script>
+</head>
+<body>
+    <header class="header-container" role="banner">
+        <div class="header-content"></div>
+    </header>
+    <script src="/js/nav.js?v=1797576816"></script>
+
+    <main class="wrapper" id="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Random WOD</h1>
+                <p>今日のランダムワークアウト</p>
+            </div>
+
+            <div class="random-wod-area">
+                <div id="random-wod-card"></div>
+
+                <div id="loading-spinner">
+                    <div class="countdown-loader">
+                        <span class="countdown-num" id="countdown-display"></span>
+                    </div>
+                </div>
+
+                <div id="random-wod-error" style="display:none;"></div>
+
+                <div class="random-wod-divider"></div>
+
+                <div class="random-wod-actions">
+                    <button class="btn-reroll" id="btn-reroll">
+                        <svg class="reroll-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                        <span class="reroll-text">引き直す</span>
+                        <span class="reroll-count" id="reroll-remaining">5/5</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 컨텐츠 하단 광고 -->
+        <div class="ad-container">
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-4264698057039767"
+                 data-ad-slot="7143674563"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>
+            <script>
+                 (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+        </div>
+    </main>
+
+    <div id="toast-container"></div>
+    <script src="/js/script.js?v=1797576816"></script>
+    <script src="/js/fx.js?v=1797576816"></script>
+    <script src="/js/pwa.js?v=1797576816"></script>
+    <script src="/random-wod/random-wod.js?v=1797576816"></script>
+</body>
+</html>

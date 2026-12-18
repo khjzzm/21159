@@ -109,7 +109,7 @@
     // ---------- 3D 바벨 (WebGL 을 쓸 수 있을 때만, 아니면 CSS 2D 바벨 그대로) ----------
     tracks.forEach(function (t) {
         var canvas = t.el.querySelector('.barbell3d');
-        if (!canvas || !window.Barbell3D) return;
+        if (!canvas || !window.Barbell3D || window.FX_LITE) return;
         var bar = Barbell3D.create(canvas);
         if (!bar) return;
         t.barbell = bar;
@@ -287,7 +287,7 @@
         // 히어로가 화면에 보일 때만 그린다
         new IntersectionObserver(function (entries) {
             var visible = entries[0].isIntersecting;
-            if (visible && !running) { running = true; requestAnimationFrame(frame); }
+            if (visible && !running && !window.FX_LITE && !reduceMotion) { running = true; requestAnimationFrame(frame); }
             else if (!visible) running = false;
         }, { threshold: 0 }).observe(hero);
         resize();

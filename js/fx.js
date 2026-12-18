@@ -100,7 +100,7 @@
     var SPOT_SELECTOR = '.tool-card, .stat-tile, .index-item, .card, .wod-card, .workout-card, .season-card, .bm-item, .repeat-card';
 
     function initSpotlight() {
-        if (!canHover || reduceMotion) return;
+        if (!canHover || reduceMotion || window.FX_LITE) return;
         document.documentElement.classList.add('fx-spot-on');
         document.addEventListener('pointermove', function (e) {
             var card = e.target.closest && e.target.closest(SPOT_SELECTOR);
@@ -134,7 +134,7 @@
     }
 
     function initScramble() {
-        if (reduceMotion) return;
+        if (reduceMotion || window.FX_LITE) return;
         document.querySelectorAll('.page-header h1').forEach(scramble);
     }
 
@@ -159,7 +159,9 @@
         '/weightlifting-record/': '역도 기록 한국기록 세계기록 record',
         '/sinclair/': '싱클레어 sinclair robi',
         '/open-percentile/': '퍼센타일 순위 percentile',
-        '/benchmark/': 'pr 개인 기록 my'
+        '/benchmark/': 'pr 개인 기록 my',
+        '/log/': '운동 일지 달력 기록 log',
+        '/warmup/': '워밍업 웜업 세트 warm'
     };
 
     var palette = null;
@@ -217,7 +219,7 @@
 
         function go(index) {
             var it = shown[index];
-            if (it) location.href = it.href;
+            if (it) location.href = window.I18N && I18N.url ? I18N.url(it.href) : it.href;
         }
 
         function onKey(e) {

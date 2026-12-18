@@ -959,15 +959,15 @@ input[type="number"]::-webkit-outer-spin-button {
 
 .pwa-install-close {
     position: absolute;
-    top: -6px;
-    right: -6px;
+    top: -10px;
+    right: -10px;
     background: var(--surface-4);
     color: var(--text-tertiary);
     border: none;
     border-radius: 50%;
-    width: 20px;
-    height: 20px;
-    font-size: 10px;
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
     line-height: 1;
     cursor: pointer;
     display: flex;
@@ -1340,4 +1340,197 @@ html[lang='zh-Hans'] body { font-family: 'Pretendard', 'PingFang SC', 'Microsoft
 
 .cmdk-foot kbd {
     margin-right: 4px;
+}
+
+/* =========================
+   이미지 카드 / 기록 옮기기 창 (js/share-card.js, js/transfer.js)
+========================= */
+.sc-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.7);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+.sc-panel {
+    width: min(100%, 420px);
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    padding: 16px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-medium);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+}
+
+.sc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.sc-head strong {
+    font-family: var(--font-display);
+    font-size: 20px;
+    text-transform: uppercase;
+    color: var(--text-primary);
+}
+
+.sc-close {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.sc-preview {
+    display: flex;
+    justify-content: center;
+    min-height: 200px;
+    margin-bottom: 12px;
+}
+
+.sc-preview canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+}
+
+.sc-preview.is-story canvas {
+    width: auto;
+    max-width: 100%;
+    height: min(52dvh, 480px);
+}
+
+.sc-panel .segmented { margin: 0 0 12px; }
+
+.sc-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.sc-actions .btn { flex: 1; }
+.sc-actions [hidden] { display: none; }
+
+.tf-desc {
+    margin: 0 0 14px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+}
+
+.tf-qr {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    margin-bottom: 14px;
+    padding: 10px;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.tf-qr svg { display: block; width: 100%; max-width: 320px; height: auto; }
+.tf-wait, .tf-toolong { margin: 0; padding: 12px; font-size: 13px; line-height: 1.7; color: #333; text-align: center; }
+
+/* =========================
+   페이지 머리 장식: 격자와 모서리 표시로 랜딩의 계기판 느낌을 잇는다
+========================= */
+.page-header {
+    position: relative;
+    isolation: isolate;
+}
+
+.page-header::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 1px;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(var(--fg-rgb), 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(var(--fg-rgb), 0.045) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: center top;
+    -webkit-mask-image: radial-gradient(ellipse 55% 100% at 50% 0%, #000 10%, transparent 100%);
+    mask-image: radial-gradient(ellipse 55% 100% at 50% 0%, #000 10%, transparent 100%);
+}
+
+.page-header::after {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--line) 15%, var(--accent-line) 50%, var(--line) 85%, transparent);
+}
+
+.page-header p {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+}
+
+:root[data-lang="ko"] .page-header p,
+:root[data-lang="ja"] .page-header p,
+:root[data-lang="zh"] .page-header p {
+    font-family: inherit;
+    font-size: 13px;
+    letter-spacing: 0;
+}
+
+/* 저사양 기기·데이터 절약 모드: 무거운 연출을 끈다 (nav.js 가 html.fx-lite 를 붙인다) */
+html.fx-lite .sc-overlay,
+html.fx-lite .cmdk-overlay {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+html.fx-lite .hud-scan,
+html.fx-lite .hud-canvas { display: none; }
+
+/* 다른 언어권 브라우저에 번역본을 권하는 띠 (js/i18n.js) */
+.lang-suggest {
+    position: fixed;
+    left: 50%;
+    bottom: 16px;
+    z-index: 2500;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    max-width: calc(100vw - 24px);
+    padding: 6px 6px 6px 16px;
+    transform: translateX(-50%);
+    border: 1px solid var(--accent-line);
+    border-radius: var(--radius-pill);
+    background: var(--surface-deep, #111);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.lang-suggest a { color: var(--accent-text); text-decoration: none; }
+
+.lang-suggest button {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-tertiary);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
 }

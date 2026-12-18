@@ -9,6 +9,13 @@
  *   - 스크립트가 나중에 넣는 문구(토스트, 목록)는 MutationObserver 가 같은 방식으로 바꾼다
  *   - 화면 밖 문자열(공유 문구, confirm 등)은 window.t('한글') 로 감싼다
  *
+ * 주소와 언어
+ *   - /timer/ 는 한국어, /en/timer/ · /ja/timer/ · /zh/timer/ 는 tools/build-pages.js 가 미리 번역해 둔 정적 페이지다.
+ *     (검색 엔진이 언어별 페이지를 따로 색인할 수 있게 하기 위함)
+ *   - 언어는 주소의 접두사로 정한다. 언어를 고른 적이 있는 사람이 한국어 주소로 들어오면 고른 언어 주소로 옮긴다.
+ *   - 정적 페이지에서도 사전은 그대로 불러와, 스크립트가 나중에 그리는 문구를 번역한다.
+ *   - <html data-i18n="runtime"> 인 페이지(404)는 번역본이 없으므로 예전처럼 그 자리에서 번역한다.
+ *
  * 이 파일은 <head> 에서 동기로 로드한다. 사전도 여기서 동기로 불러와
  * 본문 스크립트가 실행되기 전에 t() 를 쓸 수 있게 한다.
  */
@@ -30,7 +37,27 @@
         return 'en';
     }
 
-    var lang = detect();
+    // 주소 접두사(/en/ 등)와 접두사를 뗀 경로
+    var prefixMatch = location.pathname.match(/^\/(en|ja|zh)(?=\/|$)/);
+    var pathLang = prefixMatch ? prefixMatch[1] : null;
+    var basePath = pathLang ? (location.pathname.slice(3) || '/') : location.pathname;
+    var runtimeOnly = root.getAttribute('data-i18n') === 'runtime';
+    var saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) { /* 저장소 사용 불가 */ }
+
+    function prefixed(code, path) {
+        return (code === 'ko' ? '' : '/' + code) + path;
+    }
+
+    var lang;
+    if (runtimeOnly) lang = detect();
+    else if (pathLang) lang = pathLang;
+    else if (SUPPORTED.indexOf(saved) > 0) {
+        // 다른 언어를 골라 둔 사람이 한국어 주소로 들어왔다: 고른 언어의 페이지로 옮긴다
+        lang = 'ko';
+        location.replace(prefixed(saved, basePath) + location.search + location.hash);
+    } else lang = 'ko';
+
     root.lang = HTML_LANG[lang];
     root.setAttribute('data-lang', lang);
 
@@ -152,6 +179,7 @@
     function start() {
         apply();
         reveal();
+        suggest();
         if (lang === 'ko' || !dict || !window.MutationObserver) return;
         // 번역된 글에는 한글이 없으므로, 우리가 바꾼 내용이 다시 걸려도 아무 일도 일어나지 않는다
         new MutationObserver(function (records) {
@@ -167,8 +195,45 @@
     function setLang(next) {
         if (SUPPORTED.indexOf(next) === -1 || next === lang) return;
         try { localStorage.setItem('lang', next); } catch (e) { /* 저장 실패는 무시 */ }
-        // 스크립트가 그린 화면까지 한 번에 바꾸려면 다시 여는 편이 가장 확실하다
-        location.reload();
+        if (runtimeOnly) { location.reload(); return; }
+        location.href = prefixed(next, basePath) + location.search + location.hash;
+    }
+
+    /** 사이트 안쪽 경로에 지금 언어의 접두사를 붙인다: url('/timer/') → '/en/timer/' */
+    function url(path) {
+        if (lang === 'ko' || runtimeOnly || typeof path !== 'string' || path.charAt(0) !== '/' || path.charAt(1) === '/') return path;
+        if (/^\/(en|ja|zh)(\/|$)/.test(path)) return path;
+        // 파일(확장자 있음)은 언어별로 따로 두지 않는다
+        if (/\.[a-z0-9]+([?#]|$)/i.test(path)) return path;
+        return '/' + lang + path;
+    }
+
+    // 스크립트가 만든 링크도 지금 언어의 페이지로 가게 한다
+    if (pathLang) {
+        document.addEventListener('click', function (e) {
+            var link = e.target.closest && e.target.closest('a[href^="/"]');
+            if (link) link.setAttribute('href', url(link.getAttribute('href')));
+        }, true);
+    }
+
+    // 한국어 주소에 다른 언어권 브라우저로 처음 온 사람에게 번역본을 권한다 (자동 이동은 하지 않는다)
+    function suggest() {
+        if (pathLang || runtimeOnly || saved || lang !== 'ko') return;
+        var want = detect();
+        if (want === 'ko') return;
+        var text = { en: 'View this page in English', ja: 'このページを日本語で見る', zh: '用中文查看此页面' }[want];
+        var bar = document.createElement('div');
+        bar.className = 'lang-suggest';
+        bar.setAttribute('data-no-i18n', '');
+        bar.innerHTML = '<a href="' + prefixed(want, basePath) + '">' + text + ' →</a><button type="button" aria-label="Close">×</button>';
+        bar.querySelector('a').addEventListener('click', function () {
+            try { localStorage.setItem('lang', want); } catch (e) { /* 무시 */ }
+        });
+        bar.querySelector('button').addEventListener('click', function () {
+            try { localStorage.setItem('lang', 'ko'); } catch (e) { /* 무시 */ }
+            bar.remove();
+        });
+        document.body.appendChild(bar);
     }
 
     window.I18N = {
@@ -178,15 +243,21 @@
         t: t,
         apply: apply,
         setLang: setLang,
+        url: url,
+        /** 언어 접두사를 뗀 경로 (메뉴의 현재 위치 표시용) */
+        basePath: basePath,
         /** 개발용: 사전에 없어 번역하지 못한 문구 목록 */
         misses: function () { return Object.keys(misses); }
     };
     window.t = t;
 
     if (lang !== 'ko') {
-        // 번역이 끝날 때까지 본문을 숨겨 한글이 번쩍이지 않게 한다 (최대 2초)
-        root.classList.add('i18n-pending');
-        setTimeout(reveal, 2000);
+        // 번역이 끝날 때까지 본문을 숨겨 한글이 번쩍이지 않게 한다 (최대 2초).
+        // 미리 번역된 정적 페이지는 숨길 필요가 없다.
+        if (!pathLang) {
+            root.classList.add('i18n-pending');
+            setTimeout(reveal, 2000);
+        }
         // 사전을 동기로 불러와 본문 스크립트보다 먼저 준비한다
         document.write('<script src="/i18n/' + lang + '.js?v=' + (document.currentScript ? (document.currentScript.src.split('?v=')[1] || '') : '') + '"><\/script>');
         document.write('<script>window.I18N.ready()<\/script>');

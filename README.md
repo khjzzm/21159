@@ -53,10 +53,11 @@
 - 데이터: `weightlifting-record/records-data.js` (연맹 자료실 기록표 PDF 기준, 갱신 시 이 파일 수정)
 
 ### ⏱️ Timer
-- For Time, AMRAP, EMOM, TABATA 4가지 타이머 모드 지원
+- For Time, AMRAP, EMOM, TABATA와 구간을 직접 짜는 CUSTOM 인터벌 모드 지원
+- 음성 카운트(3-2-1, 구간 이름 읽기), 실행 중 화면 꺼짐 방지, 완료 기록 이미지 카드
 - 시작 전 10초 준비시간(Countdown) 기능
 - 경고 색상 변화 및 비프음으로 시간 알림
-- 키보드 단축키: 스페이스바(시작/일시정지), R키(리셋), 1~4키(모드 변경)
+- 키보드 단축키: 스페이스바(시작/일시정지), R키(리셋), 1~5키(모드 변경)
 - 모바일 가로 모드에서 전체 화면 타이머 경험
 - 백그라운드 탭 전환 시에도 정확한 시간 동기화
 
@@ -68,9 +69,11 @@
 - 현재 레벨 자동 판별 및 시각화
 
 ### 📊 Open Percentile
-- 크로스핏 오픈 점수 입력 → 한국 참가자 중 상위 몇% 실시간 계산
-- CrossFit Games 리더보드 API 기반 (Korea, RX 기준)
-- 2024~2026 오픈 지원, 남녀 구분
+- 크로스핏 오픈 점수 입력 → 참가자 중 상위 몇%인지 계산
+- 범위: 한국 / 전 세계, RX / Scaled, 개인(남·여)과 연령 디비전(14-15 ~ 70+)
+- 데이터: `tools/fetch-open-data.js`가 리더보드에서 고르게 뽑은 표본 (`open-percentile/data/<연도>/<이벤트>/<지역>_<디비전>.json`)
+- 시즌 중에는 GitHub Actions(`.github/workflows/open-data.yml`)가 매일 자동 갱신, 새 연도는 화면에 자동으로 추가
+- 2024~2026 오픈 지원
 - 완료(시간) / 타임캡(렙수) 입력 모드
 - 샘플링 기반 순위 추정 및 퍼센타일 바 시각화
 
@@ -108,6 +111,18 @@
 ### 📈 My PR 기록 추이와 백업
 - 값을 고칠 때마다 날짜와 함께 쌓아 그래프와 목록으로 표시
 - 내보내기/가져오기로 기기에 저장된 기록 전체를 JSON 파일로 옮김
+- "다른 기기로 옮기기": 기록을 압축해 링크(#t=...)와 QR 코드에 담음. 서버를 거치지 않음 (`js/transfer.js`, QR 생성은 `js/vendor/qrcode.js` MIT)
+
+### 🗓️ Workout Log
+- 날짜별 운동 일지(이름, 결과, RX/Scaled, 메모), 월 달력, 1년 잔디 그래프, 연속 기록
+- 기기 저장(`workout-log`), 백업·옮기기 대상에 포함
+
+### 🔥 Warm-up Calculator
+- 목표 중량까지의 워밍업 세트별 중량·반복 수와 한쪽 플레이트 조합 (kg/lb, 짧게·표준·길게)
+
+### 🖼️ 이미지 카드
+- 1RM, Sinclair, Open Percentile, 타이머, 운동 일지 결과를 PNG 카드로 저장·공유 (`js/share-card.js`)
+- 정사각형(1080×1080)과 스토리(1080×1920) 두 가지 크기
 
 ### 🎲 Random WOD
 - 랜덤 크로스핏 워크아웃 생성기
@@ -128,8 +143,11 @@
 - 글꼴 파일은 `assets/fonts/`에 자체 호스팅 (SIL Open Font License)
 
 ### 🌐 다국어 (한국어 · English · 日本語 · 中文)
-- 헤더의 언어 버튼으로 전환, 선택은 기기에 저장 (처음에는 브라우저 언어를 따르고, 지원하지 않는 언어면 영어)
-- 같은 주소에서 문구만 바꾸는 방식: `js/i18n.js`가 화면의 한글 원문을 사전에서 찾아 바꿈 (마크업에 표시를 달지 않음)
+- 주소로 언어를 나눔: `/timer/`(한국어), `/en/timer/`, `/ja/timer/`, `/zh/timer/`. 검색 엔진이 언어별로 색인하도록 `hreflang`과 사이트맵을 함께 생성
+- `/en`, `/ja`, `/zh` 폴더는 `node tools/build-pages.js`가 만드는 결과물이라 직접 고치지 않음 (`bump-version.js`가 끝에 자동 실행)
+- 헤더의 언어 버튼으로 전환, 선택은 기기에 저장. 언어를 고른 사람이 한국어 주소로 오면 고른 언어 주소로 이동
+- 다른 언어권 브라우저로 한국어 주소에 처음 오면 번역본을 권하는 띠만 보여 줌 (자동 이동 없음)
+- 번역 방식: 한글 원문을 사전의 키로 사용 (마크업에 표시를 달지 않음). 빌드 때 정적으로 번역하고, 스크립트가 나중에 그리는 문구는 `js/i18n.js`가 브라우저에서 번역
 - 번역 원본은 `i18n/strings.js` 한 파일 (한국어 원문, 영어, 일본어, 중국어 간체 4칸)
 - 문구를 추가·수정했다면: `i18n/strings.js`에 줄을 추가하고 `node tools/build-i18n.js` 실행
 - 빠진 번역 찾기: 다른 언어로 바꾼 뒤 브라우저 콘솔에서 `I18N.misses()`
@@ -194,7 +212,9 @@ node tools/bump-version.js --check  # sw.js 프리캐시 누락만 검사
 - 메뉴 항목 추가/변경: `js/nav.js`의 `MENU` 한 곳만 수정 (헤더 메가메뉴와 모바일 사이드바에 함께 반영)
 - 새 페이지 추가 시: `sw.js` 프리캐시 목록, `sitemap.xml`, `llms.txt`, `manifest.json`도 함께 갱신
 - OG 이미지/아이콘 PNG는 `assets/`의 SVG 원본을 래스터화한 것 (SVG 수정 시 PNG도 다시 생성)
-- 오픈 퍼센타일 데이터 갱신: `node tools/fetch-open-data.js`
+- 오픈 퍼센타일 데이터 갱신: `node tools/fetch-open-data.js [연도] [--events=1,2] [--resume]` (API 속도 제한 때문에 천천히 받음, 연도당 20분 안팎)
+- 번역본만 다시 만들기: `node tools/build-pages.js` (`--misses`로 사전에 없는 문구 확인)
+- 저사양 기기·데이터 절약 모드에서는 3D 바벨·배경 캔버스·스포트라이트를 자동으로 끔 (`html.fx-lite`)
 
 ## 브라우저 지원
 
@@ -223,6 +243,9 @@ node tools/bump-version.js --check  # sw.js 프리캐시 누락만 검사
 │   ├── landing.js          # 랜딩 페이지 스크롤 연출
 │   ├── barbell3d.js        # 랜딩 3D 바벨 (WebGL)
 │   ├── fx.js               # 공통 화면 연출, 명령 팔레트, 진동
+│   ├── share-card.js       # 결과 이미지 카드 (정사각형·스토리)
+│   ├── transfer.js         # 기록을 링크·QR 로 다른 기기에 옮기기
+│   ├── vendor/qrcode.js    # QR 코드 생성 (qrcode-generator, MIT)
 │   ├── input-validation.js # 입력 필드 유효성 검사
 │   ├── pr-history.js       # PR 기록 저장/조회 (nsca, weightlifting)
 │   └── pwa.js              # SW 등록, 설치 프롬프트, 업데이트 알림
@@ -231,7 +254,12 @@ node tools/bump-version.js --check  # sw.js 프리캐시 누락만 검사
 ├── tools/                  # 개발용 Node 스크립트 (사이트에서 사용하지 않음)
 │   ├── bump-version.js     # 캐시 버전 갱신 + 프리캐시 검사
 │   ├── build-i18n.js       # 번역 사전 생성 (i18n/strings.js → en/ja/zh.js)
-│   └── fetch-open-data.js  # 오픈 리더보드 데이터 수집
+│   ├── build-pages.js      # 언어별 정적 페이지(/en, /ja, /zh)와 sitemap.xml 생성
+│   └── fetch-open-data.js  # 오픈 리더보드 표본 수집
+├── en/ ja/ zh/             # 번역본 (build-pages.js 결과물, 직접 수정 금지)
+├── .github/workflows/      # 오픈 시즌 데이터 자동 갱신
+├── log/                    # Workout Log (운동 일지)
+├── warmup/                 # Warm-up Calculator
 ├── weightlifting/          # 웨이트리프팅 동작 상관관계
 ├── nsca/                   # NSCA 기반 1RM 최대중량
 ├── convert/                # LB / KG Converter

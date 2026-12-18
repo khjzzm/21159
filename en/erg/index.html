@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script>try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}</script>
+    <script src="/js/i18n.js?v=1797576816"></script>
+    <script>if(location.pathname!=="/"&&!location.pathname.endsWith("/")&&location.pathname.indexOf(".")===-1)location.replace(location.pathname+"/"+location.search+location.hash);</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Preconnect -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>    <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+    <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-M7V24WCSR0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-M7V24WCSR0');
+    </script>
+
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4264698057039767" crossorigin="anonymous"></script>
+    <meta name="google-adsense-account" content="ca-pub-4264698057039767">
+
+    <meta name="google-site-verification" content="hIQZKOIVsdm5-LaQ_C8z2D_3Cd7BJeeAjin0nF3FmWc">
+    <!-- Basic SEO Meta Tags -->
+    <meta name="description" content="Calorie calculator for the rower, Assault bike and SkiErg - convert pace, watts and calories. An ergometer tool for CrossFit workouts.">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Erg Calculator — Row, Ski &amp; Bike Calories | 21-15-9">
+    <meta property="og:description" content="Pace, watt and calorie converter for the rower, Assault bike and SkiErg">
+    <meta property="og:url" content="https://21-15-9.com/en/erg/">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://21-15-9.com/assets/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:site_name" content="21-15-9">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Erg Calculator — Row, Ski &amp; Bike Calories | 21-15-9">
+    <meta name="twitter:description" content="Pace, watt and calorie converter for the rower, Assault bike and SkiErg">
+    <meta name="twitter:image" content="https://21-15-9.com/assets/og-image.png">
+
+    <title>Erg Calculator — Row, Ski &amp; Bike Calories | 21-15-9</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#e0fd53">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="21-15-9">
+
+    <link rel="canonical" href="https://21-15-9.com/en/erg/">
+    <!-- hreflang: tools/build-pages.js 가 관리 -->
+    <link rel="alternate" hreflang="ko" href="https://21-15-9.com/erg/">
+    <link rel="alternate" hreflang="en" href="https://21-15-9.com/en/erg/">
+    <link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/erg/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/erg/">
+    <link rel="alternate" hreflang="x-default" href="https://21-15-9.com/erg/">
+    <!-- /hreflang -->
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-condensed-600.woff2" crossorigin>
+    <link rel="stylesheet" href="/css/common.css?v=1797576816">
+    <link rel="stylesheet" href="/css/nav.css?v=1797576816">
+    <link rel="stylesheet" href="/erg/erg.css?v=1797576816">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "21-15-9",
+                "item": "https://21-15-9.com/"
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Erg Calculator",
+                "item": "https://21-15-9.com/erg/"
+            }
+        ]
+    }
+    </script>
+</head>
+<body>
+    <header class="header-container" role="banner">
+        <div class="header-content"></div>
+    </header>
+    <script src="/js/nav.js?v=1797576816"></script>
+
+    <main class="wrapper" id="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Erg Calculator</h1>
+                <p>Pace and calorie calculator for the rower, Assault Bike and SkiErg</p>
+            </div>
+
+            <!-- 용어 설명 -->
+            <div class="erg-glossary">
+                <div class="glossary-item">
+                    <span class="glossary-term">Pace</span>
+                    <span class="glossary-desc">The time it takes to cover 500m. Shown in the middle of the monitor.</span>
+                </div>
+                <div class="glossary-item">
+                    <span class="glossary-term">Calories (Cal)</span>
+                    <span class="glossary-desc">Energy burned. Workouts use it as a target, such as "30 Cal Row".</span>
+                </div>
+                <div class="glossary-item">
+                    <span class="glossary-term">Watts</span>
+                    <span class="glossary-desc">The power you are producing right now. It rises the harder you pull, and drives both pace and calories.</span>
+                </div>
+                <div class="glossary-item">
+                    <span class="glossary-term">Damper</span>
+                    <span class="glossary-desc">Air resistance set from 1 to 10 with the side lever. It only changes the feel — at the same pace, calories are identical.</span>
+                </div>
+            </div>
+
+            <!-- 체중 입력 -->
+            <div class="erg-weight-bar">
+                <label for="user-weight">Bodyweight</label>
+                <input type="number" id="user-weight" min="30" max="200" value="79.5" step="0.5" inputmode="decimal">
+                <span class="weight-unit">kg</span>
+                <span class="weight-note">Actual calories burned are adjusted for bodyweight (default 79.5kg)</span>
+            </div>
+
+            <!-- 장비 선택 탭 -->
+            <div class="erg-tabs">
+                <button class="erg-tab active" data-erg="rower">Rowing</button>
+                <button class="erg-tab" data-erg="bike">Assault Bike</button>
+                <button class="erg-tab" data-erg="ski">SkiErg</button>
+            </div>
+
+            <!-- Rower / SkiErg 공통 -->
+            <div class="erg-panel active" id="panel-rower">
+                <div class="erg-section">
+                    <h2 class="erg-section-title">Pace ↔ Watts ↔ Calories</h2>
+                    <div class="erg-grid">
+                        <div class="erg-input-group">
+                            <label>Pace (/500m)</label>
+                            <div class="pace-inputs">
+                                <input type="number" id="rower-pace-min" min="0" max="9" placeholder="min" inputmode="numeric">
+                                <span class="pace-sep">:</span>
+                                <input type="number" id="rower-pace-sec" min="0" max="59" placeholder="sec" inputmode="numeric">
+                            </div>
+                        </div>
+                        <div class="erg-input-group">
+                            <label>Watts</label>
+                            <input type="number" id="rower-watts" min="1" max="2000" placeholder="Watts" inputmode="numeric">
+                        </div>
+                        <div class="erg-input-group">
+                            <label>Cal/hr <span class="label-sub">(monitor)</span></label>
+                            <input type="number" id="rower-calhr" min="1" max="5000" placeholder="Cal/hr" inputmode="numeric">
+                        </div>
+                    </div>
+                    <div class="erg-adjusted">
+                        <span class="adjusted-label">Bodyweight-adjusted Cal/hr</span>
+                        <span class="adjusted-value" id="rower-adj-calhr">—</span>
+                    </div>
+                </div>
+
+                <div class="erg-section">
+                    <h2 class="erg-section-title">Time to reach target calories</h2>
+                    <div class="erg-grid erg-grid-2">
+                        <div class="erg-input-group">
+                            <label>Target calories (Cal)</label>
+                            <input type="number" id="rower-target-cal" min="1" max="9999" placeholder="e.g. 30" inputmode="numeric">
+                        </div>
+                        <div class="erg-result-group">
+                            <label>Estimated time</label>
+                            <div class="erg-result" id="rower-time-result">—</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="erg-section">
+                    <h2 class="erg-section-title">Reference pace chart</h2>
+                    <div class="erg-ref-table">
+                        <table>
+                            <thead>
+                                <tr><th>Pace</th><th>Watts</th><th>Cal/hr</th><th>Time for 30 Cal</th></tr>
+                            </thead>
+                            <tbody id="rower-ref-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Assault Bike -->
+            <div class="erg-panel" id="panel-bike">
+                <div class="erg-section">
+                    <h2 class="erg-section-title">RPM ↔ Watts ↔ Calories</h2>
+                    <div class="erg-grid">
+                        <div class="erg-input-group">
+                            <label>RPM</label>
+                            <input type="number" id="bike-rpm" min="1" max="150" placeholder="RPM" inputmode="numeric">
+                        </div>
+                        <div class="erg-input-group">
+                            <label>Watts</label>
+                            <input type="number" id="bike-watts" min="1" max="2000" placeholder="Watts" inputmode="numeric">
+                        </div>
+                        <div class="erg-input-group">
+                            <label>Cal/min</label>
+                            <input type="number" id="bike-calmin" min="0.1" max="100" step="0.1" placeholder="Cal/min" inputmode="decimal">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="erg-section">
+                    <h2 class="erg-section-title">Time to reach target calories</h2>
+                    <div class="erg-grid erg-grid-2">
+                        <div class="erg-input-group">
+                            <label>Target calories (Cal)</label>
+                            <input type="number" id="bike-target-cal" min="1" max="9999" placeholder="e.g. 20" inputmode="numeric">
+                        </div>
+                        <div class="erg-result-group">
+                            <label>Estimated time</label>
+                            <div class="erg-result" id="bike-time-result">—</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="erg-section">
+                    <h2 class="erg-section-title">Reference RPM chart</h2>
+                    <div class="erg-ref-table">
+                        <table>
+                            <thead>
+                                <tr><th>RPM</th><th>Watts</th><th>Cal/min</th><th>Time for 20 Cal</th></tr>
+                            </thead>
+                            <tbody id="bike-ref-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SkiErg -->
+            <div class="erg-panel" id="panel-ski">
+                <div class="erg-section">
+                    <h2 class="erg-section-title">Pace ↔ Watts ↔ Calories</h2>
+                    <div class="erg-grid">
+                        <div class="erg-input-group">
+                            <label>Pace (/500m)</label>
+                            <div class="pace-inputs">
+                                <input type="number" id="ski-pace-min" min="0" max="9" placeholder="min" inputmode="numeric">
+                                <span class="pace-sep">:</span>
+                                <input type="number" id="ski-pace-sec" min="0" max="59" placeholder="sec" inputmode="numeric">
+                            </div>
+                        </div>
+                        <div class="erg-input-group">
+                            <label>Watts</label>
+                            <input type="number" id="ski-watts" min="1" max="2000" placeholder="Watts" inputmode="numeric">
+                        </div>
+                        <div class="erg-input-group">
+                            <label>Cal/hr <span class="label-sub">(monitor)</span></label>
+                            <input type="number" id="ski-calhr" min="1" max="5000" placeholder="Cal/hr" inputmode="numeric">
+                        </div>
+                    </div>
+                    <div class="erg-adjusted">
+                        <span class="adjusted-label">Bodyweight-adjusted Cal/hr</span>
+                        <span class="adjusted-value" id="ski-adj-calhr">—</span>
+                    </div>
+                </div>
+
+                <div class="erg-section">
+                    <h2 class="erg-section-title">Time to reach target calories</h2>
+                    <div class="erg-grid erg-grid-2">
+                        <div class="erg-input-group">
+                            <label>Target calories (Cal)</label>
+                            <input type="number" id="ski-target-cal" min="1" max="9999" placeholder="e.g. 30" inputmode="numeric">
+                        </div>
+                        <div class="erg-result-group">
+                            <label>Estimated time</label>
+                            <div class="erg-result" id="ski-time-result">—</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="erg-section">
+                    <h2 class="erg-section-title">Reference pace chart</h2>
+                    <div class="erg-ref-table">
+                        <table>
+                            <thead>
+                                <tr><th>Pace</th><th>Watts</th><th>Cal/hr</th><th>Time for 30 Cal</th></tr>
+                            </thead>
+                            <tbody id="ski-ref-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="erg-note">
+                <p>Rower/SkiErg: Concept2 formula (bodyweight 79.5kg, mechanical efficiency 25%)</p>
+                <p>Assault Bike: approximation from community-derived data</p>
+            </div>
+        </div>
+        <!-- 컨텐츠 하단 광고 -->
+        <div class="ad-container">
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-4264698057039767"
+                 data-ad-slot="7143674563"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>
+            <script>
+                 (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+        </div>
+    </main>
+
+    <div id="toast-container"></div>
+    <script src="/erg/erg.js?v=1797576816"></script>
+    <script src="/js/script.js?v=1797576816"></script>
+    <script src="/js/fx.js?v=1797576816"></script>
+    <script src="/js/pwa.js?v=1797576816"></script>
+</body>
+</html>

@@ -533,3 +533,11 @@
     .curve-line { stroke-dashoffset: 0; }
     .curve-area, .curve-marker, .curve-dot, .curve-me { opacity: 1; }
 }
+
+/* 조건이 6개라 줄바꿈을 허용한다 */
+.pct-row { flex-wrap: wrap; }
+.pct-field { flex: 1 1 170px; }
+
+@media (max-width: 768px) {
+    .pct-field { flex: none; }
+}
