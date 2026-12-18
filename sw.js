@@ -1,6 +1,6 @@
-const CACHE_NAME = '21-15-9-v1.14.25';
+const CACHE_NAME = '21-15-9-v1.14.26';
 // HTML 이 CSS/JS 에 붙이는 ?v= 값과 같은 배포 표시. tools/bump-version.js 가 함께 바꾼다.
-const BUILD = '1797598928';
+const BUILD = '1797599615';
 const urlsToCache = [
   '/',
   '/index.html',

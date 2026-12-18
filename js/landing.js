@@ -98,9 +98,9 @@
     if (touch) root.classList.add('lp-touch');
 
     // 화면 높이: 휴대폰은 주소창이 접히고 펴질 때마다 innerHeight 가 바뀌어 진행률이 튄다.
-    // 주소창이 보일 때의 높이(100svh)를 한 번 재서 고정값으로 쓴다.
+    // 고정 장면(.pin)과 같은 높이(주소창이 접혔을 때의 100lvh)를 한 번 재서 고정값으로 쓴다.
     var probe = document.createElement('div');
-    probe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none';
+    probe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none';
     document.body.appendChild(probe);
     var viewH = window.innerHeight;
 

@@ -1330,3 +1330,34 @@ html.lp-touch .hud-scan { display: none; }
 
 /* 손가락 스크롤은 값이 이미 부드럽게 따라오므로 글자 전환 지연은 뺀다 */
 html.lp-touch .manifesto-text .w { transition: none; }
+
+/* =========================
+   휴대폰 주소창과 화면 높이
+   휴대폰 브라우저는 스크롤하면 주소창이 접혀 화면이 길어진다. 고정 장면을 "주소창이 보일 때 높이(svh)"로
+   잡으면 주소창이 접힌 뒤 장면 아래에 그만큼 빈 띠가 생긴다.
+   → 장면은 "주소창이 접혔을 때 높이(lvh)"로 잡아 항상 화면을 채우고,
+     내용은 맨 아래에 주소창 높이만큼의 빈 칸(::after)을 둬서 주소창이 보일 때도 가려지지 않게 한다.
+   PC 는 두 높이가 같아 달라지는 것이 없다.
+========================= */
+@supports (height: 100lvh) {
+    @media (min-height: 561px) {
+        html.scrolly { --lp-bar: calc(100lvh - 100svh); }
+
+        .scrolly .pin { height: 100lvh; }
+
+        .scrolly .pin::after {
+            content: '';
+            flex: none;
+            width: 100%;
+            height: var(--lp-bar, 0px);
+            pointer-events: none;
+        }
+
+        /* 화면 아래에 붙여 둔 요소도 주소창 높이만큼 올린다 */
+        .scrolly .scroll-hint { bottom: calc(28px + var(--lp-bar, 0px)); }
+        .scrolly .hud-corner.bl,
+        .scrolly .hud-corner.br { bottom: calc(20px + var(--lp-bar, 0px)); }
+        .scrolly .hud-bl,
+        .scrolly .hud-br { bottom: calc(26px + var(--lp-bar, 0px)); }
+    }
+}
