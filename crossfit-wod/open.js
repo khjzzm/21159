@@ -140,29 +140,57 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
-    // 동작 통계 데이터
-    var movementData = [
-        { name: 'Double-unders', count: 15, cat: 'cardio' },
-        { name: 'Thrusters', count: 13, cat: 'barbell' },
-        { name: 'Chest-to-bar pull-ups', count: 11, cat: 'gymnastics' },
-        { name: 'Deadlifts', count: 10, cat: 'barbell' },
-        { name: 'Toes-to-bars', count: 10, cat: 'gymnastics' },
-        { name: 'Wall-ball shots', count: 10, cat: 'other' },
-        { name: 'Snatches', count: 10, cat: 'barbell' },
-        { name: 'Row (calories)', count: 9, cat: 'cardio' },
-        { name: 'Cleans', count: 10, cat: 'barbell' },
-        { name: 'Burpees', count: 10, cat: 'body' },
-        { name: 'Muscle-ups', count: 7, cat: 'gymnastics' },
-        { name: 'Bar muscle-ups', count: 6, cat: 'gymnastics' },
-        { name: 'Handstand push-ups', count: 6, cat: 'gymnastics' },
-        { name: 'Box jumps', count: 6, cat: 'body' },
-        { name: 'Walking lunge', count: 5, cat: 'body' },
-        { name: 'DB snatches', count: 5, cat: 'dumbbell' },
-        { name: 'Overhead squats', count: 4, cat: 'barbell' },
-        { name: 'Wall walks', count: 4, cat: 'gymnastics' },
-        { name: 'Pull-ups', count: 3, cat: 'gymnastics' },
-        { name: 'Clean and jerks', count: 3, cat: 'barbell' }
+    // ========== 통계: 워크아웃 카드 본문에서 직접 계산 ==========
+    // 워크아웃을 추가하면 통계도 따라 바뀐다. 동작 판별은 본문 영어 표기의 정규식 기준.
+    function strip(text, pattern) { return text.replace(pattern, ''); }
+    var MOVES = [
+        { name: 'Double-unders', cat: 'cardio', test: function (t) { return /double-under/.test(t); } },
+        { name: 'Thrusters', cat: 'barbell', test: function (t) { return /thruster/.test(t); } },
+        { name: 'Chest-to-bar pull-ups', cat: 'gymnastics', test: function (t) { return /chest-to-bar/.test(t); } },
+        { name: 'Pull-ups', cat: 'gymnastics', test: function (t) { return /pull-up/.test(strip(t, /chest-to-bar pull-ups?/g)); } },
+        { name: 'Toes-to-bars', cat: 'gymnastics', test: function (t) { return /toes-to-bar/.test(t); } },
+        { name: 'Wall-ball shots', cat: 'other', test: function (t) { return /wall-ball|wall ball/.test(t); } },
+        { name: 'Deadlifts', cat: 'barbell', test: function (t) { return /deadlift/.test(t); } },
+        { name: 'Snatches', cat: 'barbell', test: function (t) { return /snatch/.test(strip(t, /dumbbell[a-z -]*snatch(es)?/g)); } },
+        { name: 'Dumbbell snatches', cat: 'dumbbell', test: function (t) { return /dumbbell[a-z -]*snatch/.test(t); } },
+        { name: 'Cleans', cat: 'barbell', test: function (t) { return /clean/.test(strip(t, /clean[- ]and[- ]jerks?|clean & jerks?|dumbbell[a-z -]*clean[a-z -]*|hang clean-to-overheads?/g)); } },
+        { name: 'Clean and jerks', cat: 'barbell', test: function (t) { return /clean[- ]and[- ]jerk|clean & jerk|ground-to-overhead/.test(t); } },
+        { name: 'Burpees', cat: 'body', test: function (t) { return /burpee/.test(t); } },
+        { name: 'Row', cat: 'cardio', test: function (t) { return /\brow\b|rowing/.test(t); } },
+        { name: 'Muscle-ups', cat: 'gymnastics', test: function (t) { return /muscle-up/.test(strip(t, /bar muscle-ups?/g)); } },
+        { name: 'Bar muscle-ups', cat: 'gymnastics', test: function (t) { return /bar muscle-up/.test(t); } },
+        { name: 'Handstand push-ups', cat: 'gymnastics', test: function (t) { return /handstand push-up/.test(t); } },
+        { name: 'Handstand walk', cat: 'gymnastics', test: function (t) { return /handstand walk/.test(t); } },
+        { name: 'Wall walks', cat: 'gymnastics', test: function (t) { return /wall walk/.test(t); } },
+        { name: 'Box jumps', cat: 'body', test: function (t) { return /box jump/.test(t); } },
+        { name: 'Lunges', cat: 'body', test: function (t) { return /lunge/.test(t); } },
+        { name: 'Overhead squats', cat: 'barbell', test: function (t) { return /overhead squat/.test(t); } },
+        { name: 'Dumbbell work', cat: 'dumbbell', test: function (t) { return /dumbbell/.test(t); } }
     ];
+
+    var openWorkouts = [];
+    document.querySelectorAll('#tab-workouts .workout-year').forEach(function (yearEl) {
+        var year = Number(yearEl.getAttribute('data-year'));
+        yearEl.querySelectorAll('.workout-card').forEach(function (card) {
+            var content = card.querySelector('.workout-content');
+            var text = (content ? content.textContent : '').replace(/\s+/g, ' ').toLowerCase();
+            var type = (card.querySelector('.workout-type') || {}).textContent || '';
+            var amrap = type.match(/AMRAP (\d+)/);
+            var cap = text.match(/time cap:? ?(\d+) minutes?/) || text.match(/(\d+)-minute time cap/);
+            openWorkouts.push({
+                year: year,
+                number: (card.querySelector('.workout-number') || {}).textContent || '',
+                format: /AMRAP/.test(type) ? 'AMRAP' : /Load/.test(type) ? 'For Load' : 'For Time',
+                minutes: amrap ? Number(amrap[1]) : cap ? Number(cap[1]) : null,
+                moves: MOVES.filter(function (m) { return m.test(text); }).map(function (m) { return m.name; })
+            });
+        });
+    });
+
+    var movementData = MOVES.map(function (m) {
+        var hits = openWorkouts.filter(function (w) { return w.moves.indexOf(m.name) !== -1; });
+        return { name: m.name, cat: m.cat, count: hits.length, last: hits.length ? hits[0] : null };
+    }).filter(function (m) { return m.count > 0; }).sort(function (x, y) { return y.count - x.count; });
 
     // Autocomplete setup
     var acKeywords = [];
@@ -354,6 +382,100 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
+    // ========== 추가 통계 ==========
+    (function renderOpenStats() {
+        var total = openWorkouts.length;
+        if (!total || !document.getElementById('stat-tiles')) return;
+
+        function count(list, fn) { return list.filter(fn).length; }
+        function sbar(label, value, max, tone, note) {
+            return '<div class="sbar-row"><span class="sbar-label">' + label + '</span>' +
+                '<div class="sbar-track"><div class="sbar-fill ' + (tone || '') + '" style="width:' + (value / max * 100).toFixed(1) + '%"></div></div>' +
+                '<span class="sbar-value">' + value + (note ? ' <small>' + note + '</small>' : '') + '</span></div>';
+        }
+
+        var years = [];
+        openWorkouts.forEach(function (w) { if (years.indexOf(w.year) === -1) years.push(w.year); });
+        var latestYear = Math.max.apply(null, years);
+        var formats = ['For Time', 'AMRAP', 'For Load'];
+        var tones = { 'For Time': 'tone-a', 'AMRAP': 'tone-b', 'For Load': 'tone-c' };
+        var timed = openWorkouts.filter(function (w) { return w.minutes !== null; });
+        var avgMinutes = timed.reduce(function (sum, w) { return sum + w.minutes; }, 0) / timed.length;
+        var forTimeShare = Math.round(count(openWorkouts, function (w) { return w.format === 'For Time'; }) / total * 100);
+
+        // 요약 타일
+        var tiles = [
+            ['총 워크아웃', String(total)],
+            ['시즌', String(years.length)],
+            ['For Time 비율', forTimeShare + '%'],
+            ['평균 길이', avgMinutes.toFixed(1) + '분'],
+            ['최다 등장 동작', movementData[0].name, 'text']
+        ];
+        document.getElementById('stat-tiles').innerHTML = tiles.map(function (t) {
+            return '<div class="stat-tile"><span class="stat-tile-label">' + t[0] + '</span>' +
+                '<span class="stat-tile-value' + (t[2] ? ' is-text' : '') + '"' + (t[2] ? ' data-no-i18n' : '') + '>' + t[1] + '</span></div>';
+        }).join('');
+
+        // 형식별 개수
+        var formatCounts = formats.map(function (f) { return count(openWorkouts, function (w) { return w.format === f; }); });
+        document.getElementById('format-chart').innerHTML = formats.map(function (f, i) {
+            return sbar('<span data-no-i18n>' + f + '</span>', formatCounts[i], Math.max.apply(null, formatCounts), tones[f], Math.round(formatCounts[i] / total * 100) + '%');
+        }).join('');
+
+        // 연도별 구성: 한 줄에 형식별 칸을 이어 붙인다
+        var maxPerYear = Math.max.apply(null, years.map(function (y) { return count(openWorkouts, function (w) { return w.year === y; }); }));
+        var legend = '<div class="year-legend">' + formats.map(function (f) {
+            return '<span><i class="' + tones[f] + '"></i><span data-no-i18n>' + f + '</span></span>';
+        }).join('') + '</div>';
+        document.getElementById('year-chart').innerHTML = legend + years.slice().sort(function (a, b) { return b - a; }).map(function (y) {
+            var segs = formats.map(function (f) {
+                var n = count(openWorkouts, function (w) { return w.year === y && w.format === f; });
+                return n ? '<div class="year-seg ' + tones[f] + '" style="width:' + (n / maxPerYear * 100).toFixed(1) + '%">' + n + '</div>' : '';
+            }).join('');
+            return '<div class="year-row"><span class="year-label" data-no-i18n>' + y + '</span><div class="year-track">' + segs + '</div></div>';
+        }).join('');
+
+        // 길이 분포
+        var buckets = [
+            ['7분 이하', function (m) { return m !== null && m <= 7; }],
+            ['8~10분', function (m) { return m >= 8 && m <= 10; }],
+            ['11~15분', function (m) { return m >= 11 && m <= 15; }],
+            ['16~20분', function (m) { return m >= 16 && m <= 20; }],
+            ['21분 이상', function (m) { return m > 20; }],
+            ['시간 제한 없음', function (m) { return m === null; }]
+        ];
+        var bucketCounts = buckets.map(function (b) { return count(openWorkouts, function (w) { return b[1](w.minutes); }); });
+        document.getElementById('duration-chart').innerHTML = buckets.map(function (b, i) {
+            return sbar(b[0], bucketCounts[i], Math.max.apply(null, bucketCounts), i === buckets.length - 1 ? 'tone-c' : 'tone-a');
+        }).join('');
+
+        // 오래 안 나온 동작
+        var drought = movementData.filter(function (m) { return m.count >= 3 && m.last && m.name !== 'Dumbbell work'; })
+            .sort(function (a, b) { return a.last.year - b.last.year || b.count - a.count; }).slice(0, 8);
+        document.getElementById('drought-list').innerHTML = drought.map(function (m) {
+            var gap = latestYear - m.last.year;
+            return '<li><span class="stat-list-name" data-no-i18n>' + m.name + '</span>' +
+                '<span class="stat-list-meta">마지막 ' + m.last.number + ' · ' + (gap > 0 ? gap + '년 전' : '올해') + ' · 총 ' + m.count + '회</span></li>';
+        }).join('');
+
+        // 자주 같이 나온 조합
+        var pairCounts = {};
+        openWorkouts.forEach(function (w) {
+            var moves = w.moves.filter(function (n) { return n !== 'Dumbbell work'; });
+            for (var a = 0; a < moves.length; a++) {
+                for (var b = a + 1; b < moves.length; b++) {
+                    var key = moves[a] + ' + ' + moves[b];
+                    pairCounts[key] = (pairCounts[key] || 0) + 1;
+                }
+            }
+        });
+        var pairs = Object.keys(pairCounts).map(function (k) { return [k, pairCounts[k]]; })
+            .sort(function (a, b) { return b[1] - a[1]; }).slice(0, 8);
+        document.getElementById('pair-list').innerHTML = pairs.map(function (p) {
+            return '<li><span class="stat-list-name" data-no-i18n>' + p[0] + '</span><span class="stat-list-meta">' + p[1] + '회</span></li>';
+        }).join('');
+    })();
+
     // 스크롤 시 애니메이션
     function animateBars() {
         if (chartAnimated || !chart) return;
@@ -371,6 +493,12 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     window.addEventListener('scroll', animateBars);
     animateBars();
+
+    // 주소의 #stats 로 통계 탭을 바로 열 수 있다
+    if (location.hash === '#stats') {
+        var statsBtn = document.querySelector('.open-toggle .toggle-btn[data-tab="stats"]');
+        if (statsBtn) statsBtn.click();
+    }
 });
 
 // ========== 2027 시즌 일정 ==========

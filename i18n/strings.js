@@ -564,10 +564,35 @@ const rows = [
     ["기록 추이", "History", "記録の推移", "成绩变化"],
     ["기록 추이 그래프", "History chart", "記録の推移グラフ", "成绩变化图表"],
     ["기록은 이 기기의 브라우저에만 저장됩니다. 기기를 바꾸거나 브라우저 데이터를 지우기 전에 내보내기로 파일을 받아 두세요.", "Records are stored only in this device's browser. Export a file before switching devices or clearing browser data.", "記録はこの端末のブラウザにのみ保存されます。端末を替えたりブラウザのデータを消す前に、書き出しでファイルを保存しておいてください。", "纪录仅保存在此设备的浏览器中。更换设备或清除浏览器数据前，请先导出文件。"],
+    ["밑줄이 있는 WOD 이름에 마우스를 올리거나 누르면 워크아웃 내용이 나옵니다.", "Hover over or tap an underlined WOD name to see the workout.", "下線のある WOD 名にマウスを乗せるかタップすると、ワークアウトの内容が表示されます。", "将鼠标移到带下划线的 WOD 名称上或点按，即可查看训练内容。"],
     ["아직 저장된 기록 변화가 없습니다.", "No history saved yet.", "まだ記録の推移がありません。", "还没有成绩变化记录。"],
     ["기록 파일을 내려받았습니다.", "Records file downloaded.", "記録ファイルをダウンロードしました。", "已下载纪录文件。"],
     ["21-15-9 기록 파일이 아닙니다.", "This is not a 21-15-9 records file.", "21-15-9 の記録ファイルではありません。", "这不是 21-15-9 的纪录文件。"],
-    ["이 기기의 기록을 파일 내용으로 바꿉니다. 계속할까요?", "This replaces the records on this device with the file's contents. Continue?", "この端末の記録をファイルの内容に置き換えます。続けますか？", "将用文件内容替换此设备上的纪录。是否继续？"]
+    ["이 기기의 기록을 파일 내용으로 바꿉니다. 계속할까요?", "This replaces the records on this device with the file's contents. Continue?", "この端末の記録をファイルの内容に置き換えます。続けますか？", "将用文件内容替换此设备上的纪录。是否继续？"],
+
+    // ---------- Open Workouts 통계 ----------
+    ["역대 오픈 워크아웃의 형식별 개수", "Number of Open workouts by format", "歴代オープンワークアウトの形式別の数", "历届公开赛训练按形式统计"],
+    ["연도별 구성", "By year", "年別の構成", "按年份构成"],
+    ["해마다 어떤 형식이 몇 개 나왔는지", "How many of each format appeared each year", "毎年どの形式がいくつ出たか", "每年各形式出现的数量"],
+    ["워크아웃 길이", "Workout length", "ワークアウトの長さ", "训练时长"],
+    ["AMRAP 시간 또는 타임캡 기준", "Based on AMRAP length or time cap", "AMRAP の時間またはタイムキャップ基準", "以 AMRAP 时长或时间上限为准"],
+    ["각 동작이 등장한 워크아웃 수", "Number of workouts each movement appeared in", "各種目が登場したワークアウトの数", "各动作出现的训练数量"],
+    ["오래 안 나온 동작", "Longest absences", "しばらく出ていない種目", "久未出现的动作"],
+    ["{0}번 이상 나왔던 동작 중 마지막 등장이 오래된 순서", "Movements with {0}+ appearances, ordered by how long since they last showed up", "{0} 回以上登場した種目のうち、最後の登場が古い順", "出现过 {0} 次以上的动作，按最后一次出现的时间从早到晚排列"],
+    ["자주 같이 나온 동작", "Common pairings", "よく一緒に出る種目", "常见组合"],
+    ["한 워크아웃에 함께 들어간 횟수가 많은 조합", "Pairs that most often appear in the same workout", "同じワークアウトに一緒に入った回数が多い組み合わせ", "在同一训练中同时出现次数最多的组合"],
+    ["총 워크아웃", "Total workouts", "総ワークアウト数", "训练总数"],
+    ["시즌", "Seasons", "シーズン", "赛季"],
+    ["For Time 비율", "For Time share", "For Time の割合", "For Time 占比"],
+    ["평균 길이", "Average length", "平均の長さ", "平均时长"],
+    ["{0}분", "{0} min", "{0} 分", "{0} 分钟"],
+    ["최다 등장 동작", "Most frequent movement", "最多登場の種目", "出现最多的动作"],
+    ["{0}분 이하", "{0} min or less", "{0} 分以下", "{0} 分钟以内"],
+    ["{0}~{1}분", "{0}–{1} min", "{0}〜{1} 分", "{0}–{1} 分钟"],
+    ["{0}분 이상", "{0} min or more", "{0} 分以上", "{0} 分钟以上"],
+    ["시간 제한 없음", "No time limit", "時間制限なし", "无时间限制"],
+    ["마지막 {0} · {1}년 전 · 총 {2}회", "Last in {0} · {1} years ago · {2} times total", "最後は {0} · {1} 年前 · 計 {2} 回", "最后一次 {0} · {1} 年前 · 共 {2} 次"],
+    ["마지막 {0} · 올해 · 총 {1}회", "Last in {0} · this year · {1} times total", "最後は {0} · 今年 · 計 {1} 回", "最后一次 {0} · 今年 · 共 {1} 次"]
 ];
 
 // 대표 WOD 이름 뒤의 (남)/(여)

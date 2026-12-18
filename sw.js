@@ -1,4 +1,4 @@
-const CACHE_NAME = '21-15-9-v1.12.14';
+const CACHE_NAME = '21-15-9-v1.12.18';
 const urlsToCache = [
   '/',
   '/index.html',
@@ -90,6 +90,7 @@ const urlsToCache = [
   '/benchmark/',
   '/benchmark/index.html',
   '/benchmark/benchmark.js',
+  '/benchmark/wod-extra.js',
   '/benchmark/benchmark.css',
   '/assets/fonts/barlow-condensed-500.woff2',
   '/assets/fonts/barlow-condensed-600.woff2',

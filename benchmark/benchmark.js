@@ -244,6 +244,56 @@
         if (el) el.textContent = getFilledCount() + ' / ' + totalCount;
     }
 
+    // ---------- WOD 설명 팝오버 ----------
+    // Hero WOD 데이터와 wod-extra.js 에서 이름으로 찾는다 (대소문자·공백·기호 무시)
+    function normName(name) { return name.toLowerCase().replace(/[^a-z0-9]/g, ''); }
+    var wodInfo = {};
+    // hero_data.js 는 const 로 선언하므로 window 속성이 아니다
+    if (typeof HERO_WODS !== 'undefined') {
+        HERO_WODS.forEach(function (h) { wodInfo[normName(h.n)] = { w: h.w, rx: h.rx }; });
+    }
+    if (window.WOD_EXTRA) {
+        Object.keys(WOD_EXTRA).forEach(function (n) { wodInfo[normName(n)] = WOD_EXTRA[n]; });
+    }
+    function infoFor(name) { return wodInfo[normName(name)] || null; }
+
+    var popover = null;
+    var popoverFor = null;
+
+    function hidePopover() {
+        if (popover) popover.remove();
+        if (popoverFor) popoverFor.setAttribute('aria-expanded', 'false');
+        popover = null;
+        popoverFor = null;
+    }
+
+    function showPopover(nameEl) {
+        var name = nameEl.getAttribute('data-wod');
+        var info = infoFor(name);
+        if (!info) return;
+        hidePopover();
+        popover = document.createElement('div');
+        popover.className = 'bm-popover';
+        popover.setAttribute('role', 'tooltip');
+        popover.setAttribute('data-no-i18n', '');
+        popover.innerHTML = '<strong class="bm-popover-title">' + escAttr(name) + '</strong>' +
+            '<p class="bm-popover-workout">' + escAttr(info.w) + '</p>' +
+            (info.rx ? '<p class="bm-popover-rx">' + escAttr(info.rx.replace(/\n+/g, '\n')) + '</p>' : '');
+        document.body.appendChild(popover);
+        popoverFor = nameEl;
+        nameEl.setAttribute('aria-expanded', 'true');
+
+        // 이름 아래에 두되, 화면 밖으로 나가면 안쪽으로 당기고 아래 공간이 없으면 위로 올린다
+        var rect = nameEl.getBoundingClientRect();
+        var pw = popover.offsetWidth;
+        var ph = popover.offsetHeight;
+        var left = Math.max(8, Math.min(rect.left, window.innerWidth - pw - 8));
+        var below = rect.bottom + 6;
+        var top = below + ph > window.innerHeight - 8 && rect.top - ph - 6 > 8 ? rect.top - ph - 6 : below;
+        popover.style.left = (left + window.scrollX) + 'px';
+        popover.style.top = (top + window.scrollY) + 'px';
+    }
+
     function escAttr(str) {
         return str.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
@@ -260,7 +310,9 @@
                 var value = stats[name] || '';
                 var filled = value.trim() ? ' filled' : '';
                 html += '<div class="bm-item' + filled + '" data-name="' + escAttr(name) + '" data-category="' + cat.id + '">';
-                html += '<span class="bm-name">' + escAttr(name) + '</span>';
+                html += infoFor(name)
+                    ? '<span class="bm-name has-info" data-wod="' + escAttr(name) + '" role="button" tabindex="0" aria-expanded="false" aria-label="' + escAttr(name) + ' workout">' + escAttr(name) + '</span>'
+                    : '<span class="bm-name">' + escAttr(name) + '</span>';
                 html += '<button type="button" class="bm-history-btn" data-history="' + escAttr(name) + '" aria-label="기록 추이"' + (history[name] && history[name].length ? '' : ' hidden') + '><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></button>';
                 html += '<input class="bm-input" type="text" value="' + escAttr(value) + '" placeholder="--" data-name="' + escAttr(name) + '">';
                 html += '</div>';
@@ -426,6 +478,41 @@
             var btn = input.closest('.bm-item').querySelector('.bm-history-btn');
             if (btn && history[name] && history[name].length) btn.hidden = false;
         });
+        // WOD 이름: 마우스를 올리면(마우스가 있는 기기) 또는 누르면 설명을 보여 준다
+        var canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+        if (canHover) {
+            container.addEventListener('mouseover', function (e) {
+                var nameEl = e.target.closest('.bm-name.has-info');
+                if (nameEl && nameEl !== popoverFor) showPopover(nameEl);
+            });
+            container.addEventListener('mouseout', function (e) {
+                var nameEl = e.target.closest('.bm-name.has-info');
+                if (nameEl && nameEl === popoverFor && !popoverFor.dataset.pinned) hidePopover();
+            });
+        }
+        container.addEventListener('click', function (e) {
+            var nameEl = e.target.closest('.bm-name.has-info');
+            if (!nameEl) return;
+            // 누르면 고정, 다시 누르면 닫힘
+            if (popoverFor === nameEl && nameEl.dataset.pinned) { delete nameEl.dataset.pinned; hidePopover(); return; }
+            showPopover(nameEl);
+            nameEl.dataset.pinned = '1';
+        });
+        container.addEventListener('keydown', function (e) {
+            var nameEl = e.target.closest && e.target.closest('.bm-name.has-info');
+            if (nameEl && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); nameEl.click(); }
+        });
+        document.addEventListener('click', function (e) {
+            if (popoverFor && !e.target.closest('.bm-name.has-info') && !e.target.closest('.bm-popover')) {
+                delete popoverFor.dataset.pinned;
+                hidePopover();
+            }
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && popoverFor) { delete popoverFor.dataset.pinned; hidePopover(); }
+        });
+        window.addEventListener('resize', function () { if (popoverFor) { delete popoverFor.dataset.pinned; hidePopover(); } });
+
         container.addEventListener('click', function (e) {
             var btn = e.target.closest('.bm-history-btn');
             if (btn) showHistory(btn.getAttribute('data-history'));
