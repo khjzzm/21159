@@ -1,7 +1,10 @@
 const fs = require('fs');
 const path = require('path');
 
-const YEARS = [2024, 2025, 2026];
+// 사용법: node tools/fetch-open-data.js [연도...]  (생략하면 전체 연도)
+const ALL_YEARS = [2024, 2025, 2026];
+const argYears = process.argv.slice(2).map(Number).filter(y => ALL_YEARS.includes(y));
+const YEARS = argYears.length ? argYears : ALL_YEARS;
 const DIVISIONS = [1, 2]; // 1=Male, 2=Female
 const EVENTS = [1, 2, 3];
 const PER_PAGE = 50;

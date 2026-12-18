@@ -73,71 +73,66 @@ function initAmateurFilters() {
 }
 
 // ========== Table Generation ==========
-var maleWeightClasses = ['60', '65', '70', '75', '85', '95', '110', '+110'];
-var femaleWeightClasses = ['49', '53', '57', '61', '69', '77', '86', '+86'];
+// ========== Table Rendering ==========
+// 데이터: records-data.js 의 WEIGHTLIFTING_RECORDS
 var ageCategories = ['general', 'junior', 'student', 'middle'];
 
 function generateKoreanTables() {
-    var menContainer = document.getElementById('kr-men-records');
-    var womenContainer = document.getElementById('kr-women-records');
-
-    ageCategories.forEach(function(age, i) {
-        var menDiv = document.createElement('div');
-        menDiv.className = 'table-container';
-        menDiv.dataset.age = age;
-        if (i > 0) menDiv.style.display = 'none';
-        menDiv.innerHTML = generateRecordTable(maleWeightClasses);
-        menContainer.appendChild(menDiv);
-
-        var womenDiv = document.createElement('div');
-        womenDiv.className = 'table-container';
-        womenDiv.dataset.age = age;
-        if (i > 0) womenDiv.style.display = 'none';
-        womenDiv.innerHTML = generateRecordTable(femaleWeightClasses);
-        womenContainer.appendChild(womenDiv);
+    ['men', 'women'].forEach(function(gender) {
+        var container = document.getElementById('kr-' + gender + '-records');
+        ageCategories.forEach(function(age, i) {
+            var div = document.createElement('div');
+            div.className = 'table-container';
+            div.dataset.age = age;
+            if (i > 0) div.style.display = 'none';
+            div.innerHTML = generateRecordTable(WEIGHTLIFTING_RECORDS.korean[gender][age]);
+            container.appendChild(div);
+        });
     });
 }
 
 function generateAmateurTables() {
-    var menContainer = document.getElementById('am-men-records');
-    var womenContainer = document.getElementById('am-women-records');
-
-    var menDiv = document.createElement('div');
-    menDiv.className = 'table-container';
-    menDiv.innerHTML = generateRecordTable(maleWeightClasses);
-    menContainer.appendChild(menDiv);
-
-    var womenDiv = document.createElement('div');
-    womenDiv.className = 'table-container';
-    womenDiv.innerHTML = generateRecordTable(femaleWeightClasses);
-    womenContainer.appendChild(womenDiv);
+    ['men', 'women'].forEach(function(gender) {
+        var div = document.createElement('div');
+        div.className = 'table-container';
+        div.innerHTML = generateRecordTable(WEIGHTLIFTING_RECORDS.amateur[gender]);
+        document.getElementById('am-' + gender + '-records').appendChild(div);
+    });
 }
 
-function generateRecordTable(weightClasses) {
+function generateRecordTable(table) {
     var lifts = [
-        { name: '인상', cls: 'lift-snatch', recordCls: 'snatch' },
-        { name: '용상', cls: 'lift-cj', recordCls: 'clean-jerk' },
-        { name: '합계', cls: 'lift-total', recordCls: 'total' }
+        { key: 'snatch', name: '인상', cls: 'lift-snatch', recordCls: 'snatch' },
+        { key: 'cj', name: '용상', cls: 'lift-cj', recordCls: 'clean-jerk' },
+        { key: 'total', name: '합계', cls: 'lift-total', recordCls: 'total' }
     ];
 
-    var html = '<table class="records-table"><thead><tr>';
+    var html = '<p class="records-asof">' + escapeHtml(table.asOf) + ' 기준</p>';
+    html += '<table class="records-table"><thead><tr>';
     html += '<th>체급</th><th>종목</th><th>기록</th><th>성명</th>';
     html += '<th>소속</th><th>생년</th><th>수립대회</th><th>수립일</th>';
     html += '</tr></thead><tbody>';
 
-    weightClasses.forEach(function(wc) {
+    table.classes.forEach(function(weightClass) {
         lifts.forEach(function(lift, i) {
-            html += '<tr>';
+            // [기록, 성명, 소속, 생년, 수립대회, 수립일] / 수립자가 없으면 [기준기록]
+            var rec = weightClass[lift.key];
+            var isStandard = rec.length === 1;
+            var cell = function(index) {
+                return isStandard ? '-' : escapeHtml(String(rec[index]));
+            };
+
+            html += '<tr' + (isStandard ? ' class="standard-record"' : '') + '>';
             if (i === 0) {
-                html += '<td class="weight-class" rowspan="3">' + wc + 'kg</td>';
+                html += '<td class="weight-class" rowspan="3">' + escapeHtml(weightClass.wc) + 'kg</td>';
             }
             html += '<td class="lift-type ' + lift.cls + '">' + lift.name + '</td>';
-            html += '<td class="' + lift.recordCls + '">-</td>';
-            html += '<td class="athlete">-</td>';
-            html += '<td class="affiliation">-</td>';
-            html += '<td class="birth-year">-</td>';
-            html += '<td class="competition">-</td>';
-            html += '<td class="date">-</td>';
+            html += '<td class="' + lift.recordCls + '">' + rec[0] + '</td>';
+            html += '<td class="athlete">' + (isStandard ? '기준기록' : cell(1)) + '</td>';
+            html += '<td class="affiliation">' + cell(2) + '</td>';
+            html += '<td class="birth-year">' + cell(3) + '</td>';
+            html += '<td class="competition">' + cell(4) + '</td>';
+            html += '<td class="date">' + cell(5) + '</td>';
             html += '</tr>';
         });
     });

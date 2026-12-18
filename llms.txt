@@ -19,7 +19,7 @@
 
 ### Hero & Tribute Workouts
 - URL: https://21-15-9.com/hero-wod/
-- 243개 크로스핏 히어로 & 트리뷰트 워크아웃 전체 아카이브
+- 254개 크로스핏 히어로 & 트리뷰트 워크아웃 전체 아카이브
 - 워크아웃 이름 또는 동작으로 실시간 검색
 - 각 워크아웃의 헌정 대상 및 배경 스토리
 
@@ -61,8 +61,8 @@
 
 ### Weightlifting Record
 - URL: https://21-15-9.com/weightlifting-record/
-- IWF 남녀 역도 세계 기록 현황
-- 체급별 인상(Snatch), 용상(Clean & Jerk), 합계(Total)
+- 대한역도연맹 한국기록(일반/주니어/학생/중학생) 및 동호인기록
+- 남녀 체급별 인상(Snatch), 용상(Clean & Jerk), 합계(Total)
 
 ### Search WOD
 - URL: https://21-15-9.com/search-wod/

@@ -7,7 +7,7 @@
     ];
     var PER_PAGE = 50;
     // 정적 데이터가 없는 (진행 중) 이벤트 목록
-    var IN_PROGRESS = { '2026_3': true };
+    var IN_PROGRESS = {};
 
     // 워크아웃 요약 데이터
     var EVENTS = {

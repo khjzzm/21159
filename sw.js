@@ -1,4 +1,4 @@
-const CACHE_NAME = '21-15-9-v1.12.0';
+const CACHE_NAME = '21-15-9-v1.12.1';
 const urlsToCache = [
   '/',
   '/index.html',
@@ -42,6 +42,7 @@ const urlsToCache = [
   '/crossfit-wod/open.css',
   '/timer/timer.js',
   '/timer/timer.css',
+  '/weightlifting-record/records-data.js',
   '/weightlifting-record/records.js',
   '/weightlifting-record/records.css',
   '/plates/plates.js',
