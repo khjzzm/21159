@@ -49,7 +49,8 @@
             title: 'My Record', href: '/open-percentile/', items: [
                 { href: '/open-percentile/', label: 'Open Percentile' },
                 { href: '/benchmark/', label: 'My PR' },
-                { href: '/log/', label: 'Workout Log' }
+                { href: '/log/', label: 'Workout Log' },
+                { href: '/my/', label: 'My Page' }
             ]
         }
     ];

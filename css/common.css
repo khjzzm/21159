@@ -1534,3 +1534,45 @@ html.fx-lite .hud-canvas { display: none; }
     line-height: 1;
     cursor: pointer;
 }
+
+/* 가져오기 선택 창과 백업 알림 (js/transfer.js) */
+.tf-choices { display: grid; gap: 8px; }
+.tf-choices .btn { width: 100%; }
+.tf-choices p { margin: 0 0 8px; font-size: 13px; line-height: 1.6; color: var(--text-tertiary); }
+
+.backup-remind {
+    position: fixed;
+    left: 50%;
+    bottom: 16px;
+    z-index: 2400;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    padding: 8px 8px 8px 16px;
+    transform: translateX(-50%);
+    border: 1px solid var(--accent-line);
+    border-radius: var(--radius-lg);
+    background: var(--surface-deep);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--text-primary);
+}
+
+.backup-remind .btn { color: var(--on-accent); flex: none; min-height: 34px; padding: 0 14px; font-size: 13px; text-decoration: none; }
+
+.backup-remind > button {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--text-tertiary);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}

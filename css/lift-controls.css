@@ -1,13 +1,12 @@
 /* =========================
    Lift Calculator Controls
-   nsca/, weightlifting/ 공통: 저장/열기/공유 버튼, 단위 선택, 섹션 헤더
+   nsca/, weightlifting/ 공통: 공유/PR/카드 버튼, 단위 선택, 섹션 헤더
 ========================= */
 
 /* Buttons */
-.save-btn,
-.load-btn,
 .share-btn,
-.pr-btn {
+.pr-btn,
+.card-btn {
     background: var(--btn-secondary);
     color: var(--text-secondary);
     border: 1px solid var(--border-light);
@@ -19,10 +18,9 @@
     transition: all 0.2s ease;
 }
 
-.save-btn:hover,
-.load-btn:hover,
 .share-btn:hover,
-.pr-btn:hover {
+.pr-btn:hover,
+.card-btn:hover {
     background: var(--btn-secondary-hover);
     color: var(--text-primary);
     border-color: var(--accent-line);

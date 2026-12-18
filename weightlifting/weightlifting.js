@@ -205,6 +205,33 @@ function validateInput(weight) {
     return true;
 }
 
+/**
+ * 입력값을 기기에 저장하고 새 PR 을 기록한다. 값이 바뀔 때마다 자동으로 불린다.
+ */
+var EXERCISE_IDS = ['clean-and-jerk', 'snatch', 'clean', 'jerk', 'back-squat', 'front-squat', 'deadlift', 'push-press'];
+
+function saveState() {
+    var allData = {};
+    try { allData = JSON.parse(localStorage.getItem('weightlifting-data')) || {}; } catch (e) { allData = {}; }
+
+    var exercises = {};
+    EXERCISE_IDS.forEach(function (id) {
+        var el = document.getElementById(id);
+        exercises[id] = el ? el.value || '' : '';
+    });
+    allData.exercises = Object.assign({ unit: currentUnit }, exercises);
+    try { localStorage.setItem('weightlifting-data', JSON.stringify(allData)); } catch (e) { return; }
+
+    var newPRCount = 0;
+    Object.keys(exercises).forEach(function (key) {
+        var value = parseFloat(exercises[key]);
+        if (value > 0 && typeof PRHistory !== 'undefined') {
+            if (PRHistory.addRecord(key, value, currentUnit, 'weightlifting')) newPRCount++;
+        }
+    });
+    if (newPRCount > 0) showToast(`🏆 새로운 PR ${newPRCount}개`);
+}
+
 // 이벤트 핸들러
 document.addEventListener('DOMContentLoaded', function() {
     loadData();
@@ -231,76 +258,13 @@ document.addEventListener('DOMContentLoaded', function() {
             });
 
             updateResults();
+            if (document.querySelector('.weight-input') && [].some.call(document.querySelectorAll('.weight-input'), function (i) { return i.value; })) saveState();
         });
     });
 
-    // 저장 버튼
-    document.querySelectorAll('.save-btn').forEach(function(btn) {
-        btn.addEventListener('click', function() {
-            var existingData = JSON.parse(localStorage.getItem('weightlifting-data') || '{}');
-
-            var exercises = {
-                'clean-and-jerk': document.getElementById('clean-and-jerk').value || '',
-                'snatch': document.getElementById('snatch').value || '',
-                'clean': document.getElementById('clean').value || '',
-                'jerk': document.getElementById('jerk').value || '',
-                'back-squat': document.getElementById('back-squat').value || '',
-                'front-squat': document.getElementById('front-squat').value || '',
-                'deadlift': document.getElementById('deadlift').value || '',
-                'push-press': document.getElementById('push-press').value || ''
-            };
-
-            var weightData = {
-                exercises: Object.assign({ unit: currentUnit }, exercises),
-                rmCalculator: existingData.rmCalculator || {
-                    unit: 'kg',
-                    exercises: {
-                        squat: { reps: '', weight: '' },
-                        benchpress: { reps: '', weight: '' },
-                        deadlift: { reps: '', weight: '' }
-                    }
-                }
-            };
-
-            localStorage.setItem('weightlifting-data', JSON.stringify(weightData));
-
-            // PR 기록 저장
-            var newPRCount = 0;
-            Object.entries(exercises).forEach(function([key, val]) {
-                if (val && typeof PRHistory !== 'undefined') {
-                    var result = PRHistory.addRecord(key, val, currentUnit, 'weightlifting');
-                    if (result) newPRCount++;
-                }
-            });
-
-            if (newPRCount > 0) {
-                showToast(`저장 완료! 🏆 새로운 PR ${newPRCount}개`);
-            } else {
-                showToast('저장되었습니다.');
-            }
-        });
-    });
-
-    // 열기 버튼
-    document.querySelectorAll('.load-btn').forEach(function(btn) {
-        btn.addEventListener('click', function() {
-            var savedData = localStorage.getItem('weightlifting-data');
-            if (!savedData) {
-                showToast('저장된 데이터가 없습니다.');
-                return;
-            }
-
-            var data = JSON.parse(savedData);
-            Object.entries(data.exercises).forEach(function([key, value]) {
-                if (key !== 'unit' && value) {
-                    var inputEl = document.getElementById(key);
-                    if (inputEl) inputEl.value = value;
-                }
-            });
-
-            updateResults();
-            showToast('데이터를 불러왔습니다.');
-        });
+    // 입력을 마칠 때마다(칸을 벗어나거나 Enter) 자동으로 저장한다
+    document.querySelectorAll('.weight-input').forEach(function(input) {
+        input.addEventListener('change', saveState);
     });
 
     // 공유 버튼

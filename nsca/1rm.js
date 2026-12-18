@@ -162,6 +162,39 @@ function loadData() {
     }
 }
 
+/**
+ * 입력값을 기기에 저장하고 새 PR 을 기록한다. 계산할 때마다 자동으로 불린다.
+ */
+function saveState() {
+    const exercisesData = {};
+    ['squat', 'benchpress', 'deadlift'].forEach(exercise => {
+        exercisesData[exercise] = {
+            reps: document.querySelector(`select[name="${exercise}-reps"]`).value,
+            weight: document.querySelector(`input[name="${exercise}-weight"]`).value
+        };
+    });
+
+    let allData = {};
+    try { allData = JSON.parse(localStorage.getItem('weightlifting-data')) || {}; } catch (e) { allData = {}; }
+    allData.rmCalculator = { unit: currentUnit, exercises: exercisesData };
+    try { localStorage.setItem('weightlifting-data', JSON.stringify(allData)); } catch (e) { return; }
+
+    // PR 기록 (NSCA 계수 기반 1RM). 직전 기록과 같으면 PRHistory 가 걸러 낸다.
+    let newPRCount = 0;
+    Object.entries(exercisesData).forEach(([exercise, data]) => {
+        if (data.weight && data.reps && typeof PRHistory !== 'undefined') {
+            const w = parseFloat(data.weight);
+            const r = parseInt(data.reps);
+            if (w > 0 && r > 0 && coefficient[exercise]) {
+                const estimated1RM = parseFloat((w * coefficient[exercise][r]).toFixed(2));
+                const result = PRHistory.addRecord(exercise + '-1rm', estimated1RM, currentUnit, 'nsca', w + currentUnit + ' × ' + r + '회');
+                if (result) newPRCount++;
+            }
+        }
+    });
+    if (newPRCount > 0) showToast(`🏆 새로운 PR ${newPRCount}개`);
+}
+
 // 이벤트 핸들러
 document.addEventListener('DOMContentLoaded', function() {
     loadData();
@@ -186,6 +219,7 @@ document.addEventListener('DOMContentLoaded', function() {
             });
 
             calculateAll();
+            if (document.querySelector('.calculator-results.has-results')) saveState();
         });
     });
 
@@ -194,88 +228,8 @@ document.addEventListener('DOMContentLoaded', function() {
         btn.addEventListener('click', function() {
             const exercise = this.dataset.exercise;
             calculateRM(exercise);
-        });
-    });
-
-    // 저장 버튼
-    document.querySelectorAll('.save-btn').forEach(function(btn) {
-        btn.addEventListener('click', function() {
-            const exercisesData = {
-                squat: {
-                    reps: document.querySelector('select[name="squat-reps"]').value,
-                    weight: document.querySelector('input[name="squat-weight"]').value
-                },
-                benchpress: {
-                    reps: document.querySelector('select[name="benchpress-reps"]').value,
-                    weight: document.querySelector('input[name="benchpress-weight"]').value
-                },
-                deadlift: {
-                    reps: document.querySelector('select[name="deadlift-reps"]').value,
-                    weight: document.querySelector('input[name="deadlift-weight"]').value
-                }
-            };
-
-            const rmData = { unit: currentUnit, exercises: exercisesData };
-
-            let savedData = localStorage.getItem('weightlifting-data');
-            let allData = savedData ? JSON.parse(savedData) : {};
-            allData.rmCalculator = rmData;
-            localStorage.setItem('weightlifting-data', JSON.stringify(allData));
-
-            // PR 기록 저장 (NSCA 계수 기반 1RM)
-            let newPRCount = 0;
-            Object.entries(exercisesData).forEach(([exercise, data]) => {
-                if (data.weight && data.reps && typeof PRHistory !== 'undefined') {
-                    const w = parseFloat(data.weight);
-                    const r = parseInt(data.reps);
-                    if (w > 0 && r > 0 && coefficient[exercise]) {
-                        const estimated1RM = parseFloat((w * coefficient[exercise][r]).toFixed(2));
-                        const result = PRHistory.addRecord(exercise + '-1rm', estimated1RM, currentUnit, 'nsca', w + currentUnit + ' × ' + r + '회');
-                        if (result) newPRCount++;
-                    }
-                }
-            });
-
-            if (newPRCount > 0) {
-                showToast(`저장 완료! 🏆 새로운 PR ${newPRCount}개`);
-            } else {
-                showToast('저장되었습니다.');
-            }
-        });
-    });
-
-    // 열기 버튼
-    document.querySelectorAll('.load-btn').forEach(function(btn) {
-        btn.addEventListener('click', function() {
-            const savedData = localStorage.getItem('weightlifting-data');
-            if (!savedData) {
-                showToast('저장된 데이터가 없습니다.');
-                return;
-            }
-
-            const allData = JSON.parse(savedData);
-            const rmData = allData.rmCalculator;
-
-            if (!rmData) {
-                showToast('1RM 계산기 저장 데이터가 없습니다.');
-                return;
-            }
-
-            if (rmData.unit !== currentUnit) {
-                const unitBtn = document.querySelector(`.unit-btn[data-unit="${rmData.unit}"]`);
-                if (unitBtn) unitBtn.click();
-            }
-
-            Object.keys(rmData.exercises).forEach(exercise => {
-                const exerciseData = rmData.exercises[exercise];
-                document.querySelector(`select[name="${exercise}-reps"]`).value = exerciseData.reps;
-                document.querySelector(`input[name="${exercise}-weight"]`).value = exerciseData.weight;
-                if (exerciseData.reps && exerciseData.weight) {
-                    calculateRM(exercise);
-                }
-            });
-
-            showToast('1RM 계산기 데이터를 불러왔습니다.');
+            // 계산에 성공했을 때만 저장한다 (입력 오류면 결과 칸이 비어 있다)
+            if (document.getElementById(exercise + '-results').classList.contains('has-results')) saveState();
         });
     });
 

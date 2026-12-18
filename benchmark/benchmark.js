@@ -3,9 +3,6 @@
 
     var STORAGE_KEY = 'benchmark-stats';
     var HISTORY_KEY = 'benchmark-history';
-    // 내보내기·가져오기 대상: 이 사이트가 기기에 저장하는 기록 전부
-    // 목록은 js/transfer.js 의 SiteData.KEYS 한 곳에서 관리한다
-    var BACKUP_KEYS = window.SiteData ? SiteData.KEYS : ['benchmark-stats', 'benchmark-history', 'pr-history', 'bm-records', 'weightlifting-data'];
 
     var BENCHMARKS = [
         {
@@ -193,45 +190,6 @@
     }
 
     // ---------- 내보내기 / 가져오기 ----------
-    function handleExport() {
-        var data = {};
-        BACKUP_KEYS.forEach(function (key) {
-            var value = localStorage.getItem(key);
-            if (value !== null) data[key] = value;
-        });
-        var payload = JSON.stringify({ app: '21-15-9', version: 1, exportedAt: new Date().toISOString(), data: data }, null, 2);
-        var link = document.createElement('a');
-        link.href = URL.createObjectURL(new Blob([payload], { type: 'application/json' }));
-        link.download = '21-15-9-records-' + new Date().toISOString().slice(0, 10) + '.json';
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        setTimeout(function () { URL.revokeObjectURL(link.href); }, 1000);
-        showToast('기록 파일을 내려받았습니다.');
-    }
-
-    function handleImport(file) {
-        var reader = new FileReader();
-        reader.onload = function () {
-            var parsed;
-            try {
-                parsed = JSON.parse(reader.result);
-            } catch (e) {
-                parsed = null;
-            }
-            if (!parsed || parsed.app !== '21-15-9' || !parsed.data) {
-                showToast('21-15-9 기록 파일이 아닙니다.');
-                return;
-            }
-            if (!confirm(t('이 기기의 기록을 파일 내용으로 바꿉니다. 계속할까요?'))) return;
-            BACKUP_KEYS.forEach(function (key) {
-                if (typeof parsed.data[key] === 'string') localStorage.setItem(key, parsed.data[key]);
-            });
-            location.reload();
-        };
-        reader.readAsText(file);
-    }
-
     function getFilledCount() {
         var count = 0;
         for (var k in stats) {
@@ -402,31 +360,6 @@
         }
     }
 
-    function handleShare() {
-        var lines = [];
-        BENCHMARKS.forEach(function (category) {
-            var catLines = [];
-            category.items.forEach(function (name) {
-                if (stats[name] && stats[name].trim()) {
-                    catLines.push(name + ': ' + stats[name]);
-                }
-            });
-            if (catLines.length > 0) {
-                lines.push('\u25A0 ' + category.title);
-                lines = lines.concat(catLines);
-                lines.push('');
-            }
-        });
-
-        if (lines.length === 0) {
-            showToast('기록된 벤치마크가 없습니다.');
-            return;
-        }
-
-        var text = 'My PR\n\n' + lines.join('\n');
-        shareContent('My PR', text, false);
-    }
-
     function handleClear() {
         if (!confirm(t('모든 벤치마크 기록을 삭제하시겠습니까?'))) return;
         stats = {};
@@ -518,40 +451,6 @@
             var btn = e.target.closest('.bm-history-btn');
             if (btn) showHistory(btn.getAttribute('data-history'));
         });
-
-        var exportBtn = document.getElementById('export-btn');
-        if (exportBtn) exportBtn.addEventListener('click', handleExport);
-        var transferBtn = document.getElementById('transfer-btn');
-        if (transferBtn && window.SiteData) transferBtn.addEventListener('click', SiteData.openTransfer);
-        var importBtn = document.getElementById('import-btn');
-        var importFile = document.getElementById('import-file');
-        if (importBtn && importFile) {
-            importBtn.addEventListener('click', function () { importFile.click(); });
-            importFile.addEventListener('change', function () {
-                if (importFile.files[0]) handleImport(importFile.files[0]);
-                importFile.value = '';
-            });
-        }
-
-        document.querySelectorAll('.bm-tab').forEach(function (tab) {
-            tab.addEventListener('click', function () {
-                document.querySelectorAll('.bm-tab').forEach(function (t) { t.classList.remove('active'); });
-                this.classList.add('active');
-                currentCategory = this.getAttribute('data-category');
-                applyFilters();
-            });
-        });
-
-        var searchInput = document.getElementById('benchmark-search');
-        if (searchInput) {
-            searchInput.addEventListener('input', function () {
-                searchQuery = this.value.trim();
-                applyFilters();
-            });
-        }
-
-        var shareBtn = document.getElementById('share-btn');
-        if (shareBtn) shareBtn.addEventListener('click', handleShare);
 
         var clearBtn = document.getElementById('clear-btn');
         if (clearBtn) clearBtn.addEventListener('click', handleClear);

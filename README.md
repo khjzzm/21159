@@ -113,6 +113,14 @@
 - 내보내기/가져오기로 기기에 저장된 기록 전체를 JSON 파일로 옮김
 - "다른 기기로 옮기기": 기록을 압축해 링크(#t=...)와 QR 코드에 담음. 서버를 거치지 않음 (`js/transfer.js`, QR 생성은 `js/vendor/qrcode.js` MIT)
 
+### 👤 My Page (기록 관리)
+- `/my/`: 기기에 저장된 기록을 항목별 개수·용량으로 보여 주고, 마지막 백업 시각과 그 뒤 변경 여부를 표시
+- 파일 내보내기·공유, 파일 가져오기(합치기/바꾸기 선택), QR·링크로 기기 간 옮기기, 전체 삭제
+- 저장 보호(`navigator.storage.persist`) 요청, iOS Safari 홈 화면 추가 안내
+- 기록이 바뀐 뒤 오래 백업하지 않으면 기록 페이지 아래에 알림 띠 표시
+- 데이터 처리는 `js/transfer.js`(SiteData) 한 곳. 백업 대상 키를 늘릴 때는 그 파일의 `ITEMS`만 수정
+- 로그인 동기화를 붙일 때도 이 페이지와 SiteData 를 기준으로 확장
+
 ### 🗓️ Workout Log
 - 날짜별 운동 일지(이름, 결과, RX/Scaled, 메모), 월 달력, 1년 잔디 그래프, 연속 기록
 - 기기 저장(`workout-log`), 백업·옮기기 대상에 포함
@@ -244,7 +252,7 @@ node tools/bump-version.js --check  # sw.js 프리캐시 누락만 검사
 │   ├── barbell3d.js        # 랜딩 3D 바벨 (WebGL)
 │   ├── fx.js               # 공통 화면 연출, 명령 팔레트, 진동
 │   ├── share-card.js       # 결과 이미지 카드 (정사각형·스토리)
-│   ├── transfer.js         # 기록을 링크·QR 로 다른 기기에 옮기기
+│   ├── transfer.js         # 기록 백업·가져오기·옮기기 (SiteData)
 │   ├── vendor/qrcode.js    # QR 코드 생성 (qrcode-generator, MIT)
 │   ├── input-validation.js # 입력 필드 유효성 검사
 │   ├── pr-history.js       # PR 기록 저장/조회 (nsca, weightlifting)
@@ -258,6 +266,7 @@ node tools/bump-version.js --check  # sw.js 프리캐시 누락만 검사
 │   └── fetch-open-data.js  # 오픈 리더보드 표본 수집
 ├── en/ ja/ zh/             # 번역본 (build-pages.js 결과물, 직접 수정 금지)
 ├── .github/workflows/      # 오픈 시즌 데이터 자동 갱신
+├── my/                     # My Page (기록 백업·옮기기·보호)
 ├── log/                    # Workout Log (운동 일지)
 ├── warmup/                 # Warm-up Calculator
 ├── weightlifting/          # 웨이트리프팅 동작 상관관계

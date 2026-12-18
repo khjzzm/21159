@@ -369,3 +369,5 @@
     #wu-table th, #wu-table td { padding: 10px 6px; }
     .tool-table td.wu-plates { min-width: 120px; }
 }
+
+.tool-note a { color: var(--accent-text); font-weight: 700; text-decoration: none; white-space: nowrap; }

@@ -84,6 +84,10 @@
 - URL: https://21-15-9.com/log/
 - 날짜별 운동 일지, 달력, 1년 잔디 그래프, 연속 기록 (기기 저장)
 
+### My Page
+- URL: https://21-15-9.com/my/
+- 기기에 저장된 기록 요약, 파일 내보내기·가져오기(합치기/바꾸기), QR·링크로 기기 간 옮기기, 저장 보호
+
 ### Percent Table
 - URL: https://21-15-9.com/percent/
 - 1RM 기준 50~100% 훈련 무게표, RPE 표, Prilepin 표
