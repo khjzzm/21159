@@ -504,6 +504,25 @@
             if (btn) showHistory(btn.getAttribute('data-history'));
         });
 
+        // 분류 탭 (All / Strength / Cardio / WOD ...)
+        document.querySelectorAll('.bm-tab').forEach(function (tab) {
+            tab.addEventListener('click', function () {
+                document.querySelectorAll('.bm-tab').forEach(function (t) { t.classList.remove('active'); });
+                this.classList.add('active');
+                currentCategory = this.getAttribute('data-category');
+                applyFilters();
+            });
+        });
+
+        // 이름 검색
+        var searchInput = document.getElementById('benchmark-search');
+        if (searchInput) {
+            searchInput.addEventListener('input', function () {
+                searchQuery = this.value.trim();
+                applyFilters();
+            });
+        }
+
         var clearBtn = document.getElementById('clear-btn');
         if (clearBtn) clearBtn.addEventListener('click', handleClear);
 
