@@ -1,0 +1,29 @@
+# 푸시할 때마다 페이지를 실제 브라우저로 열어 핵심 동작을 점검한다 (tools/smoke-test.mjs).
+# 실패하면 Actions 탭과 메일로 알림이 온다. 배포 자체를 막지는 않는다.
+name: Smoke test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Precache check
+        run: node tools/bump-version.js --check
+
+      - name: Run smoke test
+        run: node tools/smoke-test.mjs

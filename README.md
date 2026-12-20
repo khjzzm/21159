@@ -223,6 +223,7 @@ node tools/bump-version.js minor    # minor 버전 증가
 node tools/bump-version.js --check  # sw.js 프리캐시 누락만 검사
 ```
 
+- 푸시 전 자동 점검: `node tools/smoke-test.mjs` (페이지를 헤드리스 브라우저로 열어 탭·계산·저장·메뉴 등 핵심 동작 확인, 인자로 이름 일부를 주면 그 항목만). 기능을 추가하면 이 파일의 `CHECKS` 에 한 줄 추가. 푸시하면 GitHub Actions(`smoke.yml`)도 같은 점검을 돌림
 - 메뉴 항목 추가/변경: `js/nav.js`의 `MENU` 한 곳만 수정 (헤더 메가메뉴와 모바일 사이드바에 함께 반영)
 - 새 페이지 추가 시: `sw.js` 프리캐시 목록, `sitemap.xml`, `llms.txt`, `manifest.json`도 함께 갱신
 - OG 이미지/아이콘 PNG는 `assets/`의 SVG 원본을 래스터화한 것 (SVG 수정 시 PNG도 다시 생성)
@@ -268,6 +269,7 @@ node tools/bump-version.js --check  # sw.js 프리캐시 누락만 검사
 ├── tools/                  # 개발용 Node 스크립트 (사이트에서 사용하지 않음)
 │   ├── bump-version.js     # 캐시 버전 갱신 + 프리캐시 검사
 │   ├── build-i18n.js       # 번역 사전 생성 (i18n/strings.js → en/ja/zh.js)
+│   ├── smoke-test.mjs      # 핵심 동작 자동 점검 (헤드리스 브라우저)
 │   ├── build-pages.js      # 언어별 정적 페이지(/en, /ja, /zh)와 sitemap.xml 생성
 │   └── fetch-open-data.js  # 오픈 리더보드 표본 수집
 ├── en/ ja/ zh/             # 번역본 (build-pages.js 결과물, 직접 수정 금지)

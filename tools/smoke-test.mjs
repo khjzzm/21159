@@ -1,0 +1,251 @@
+#!/usr/bin/env node
+/**
+ * 자동 점검: 페이지를 실제 브라우저(헤드리스)로 열어 핵심 동작이 살아 있는지 확인한다.
+ *
+ *   node tools/smoke-test.mjs            # 전체
+ *   node tools/smoke-test.mjs benchmark  # 이름에 'benchmark' 가 든 항목만
+ *
+ * 푸시 전에 한 번 돌린다. 하나라도 실패하면 종료 코드 1.
+ * 필요한 것: Node 22 이상, Chrome 또는 Edge (경로를 못 찾으면 CHROME_PATH 환경 변수로 지정).
+ *
+ * 점검 항목은 아래 CHECKS 에 있다. 각 항목의 run 은 페이지 안에서 실행되는 코드이고,
+ * true 를 돌려주면 통과, 그 밖의 값(주로 설명 문자열)을 돌려주면 실패다.
+ * 페이지 안에서 쓸 수 있는 도우미: $(선택자), $$(선택자), set(요소, 값), wait(ms), visible(요소).
+ */
+import { spawn } from 'node:child_process';
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const filter = process.argv[2] || '';
+
+// ---------- 점검 항목 ----------
+const CHECKS = [
+    { name: 'benchmark: 분류 탭이 목록을 걸러 낸다', path: '/benchmark/', run: `
+        const count = () => $$('.bm-item').filter(visible).length;
+        const all = count();
+        const tab = $$('.bm-tab').find(t => t.dataset.category === 'strength');
+        if (!tab) return '탭 없음';
+        tab.click();
+        const strength = count();
+        return all > 100 && strength > 0 && strength < all || 'all=' + all + ' strength=' + strength;` },
+    { name: 'benchmark: 검색이 동작한다', path: '/benchmark/', run: `
+        set($('#benchmark-search'), 'fran');
+        const n = $$('.bm-item').filter(visible).length;
+        return n > 0 && n < 10 || 'visible=' + n;` },
+    { name: 'benchmark: 입력하면 저장되고 추이가 남는다', path: '/benchmark/', run: `
+        const input = $('.bm-input');
+        set(input, '123');
+        const stats = JSON.parse(localStorage.getItem('benchmark-stats') || '{}');
+        const history = JSON.parse(localStorage.getItem('benchmark-history') || '{}');
+        const name = input.dataset.name;
+        return stats[name] === '123' && history[name] && history[name].length === 1 || JSON.stringify([stats, history]);` },
+    { name: '1rm: 계산하면 결과 10줄이 나오고 자동 저장된다', path: '/nsca/', run: `
+        $('select[name="squat-reps"]').value = '5';
+        $('input[name="squat-weight"]').value = '100';
+        $('[data-exercise="squat"]').click();
+        const rows = $$('#squat-results .result-element').length;
+        const saved = JSON.parse(localStorage.getItem('weightlifting-data') || '{}');
+        return rows === 10 && saved.rmCalculator && saved.rmCalculator.exercises.squat.weight === '100' || 'rows=' + rows;` },
+    { name: 'lift ratio: 입력하면 결과가 나오고 자동 저장된다', path: '/weightlifting/', run: `
+        set($('#snatch'), '80');
+        const saved = JSON.parse(localStorage.getItem('weightlifting-data') || '{}');
+        return saved.exercises && saved.exercises.snatch === '80' && $$('.movement-result-row').length > 0 || JSON.stringify(saved);` },
+    { name: 'timer: 모드 전환과 시작·리셋', path: '/timer/', run: `
+        $('[data-mode="amrap"]').click();
+        if ($('#amrapSettings').style.display === 'none') return 'AMRAP 설정이 안 보임';
+        $('[data-mode="custom"]').click();
+        if (!$$('.custom-row').length) return '커스텀 구간 없음';
+        $('#startBtn').click();
+        await wait(400);
+        if ($('#pauseBtn').style.display === 'none') return '시작 후 일시정지 버튼이 안 보임';
+        $('#resetBtn').click();
+        return $('#startBtn').style.display !== 'none' || '리셋 후 시작 버튼이 안 보임';` },
+    { name: 'open percentile: 순위가 계산된다 (한국·전 세계)', path: '/open-percentile/', run: `
+        $('[data-year="2025"]').click();
+        $('[data-event="2"]').click();
+        $('#time-min').value = 9; $('#time-sec').value = 30;
+        $('#calc-btn').click();
+        for (let i = 0; i < 40 && !/%/.test($('#result-pct').textContent); i++) await wait(150);
+        const kr = $('#result-pct').textContent;
+        $('[data-region="world"]').click();
+        $('#calc-btn').click();
+        await wait(1500);
+        const world = $('#result-rank').textContent;
+        return /%/.test(kr) && /\\d/.test(world) && !!$('#result-curve svg') || kr + ' / ' + world;` },
+    { name: 'open workouts: 통계 탭과 히트맵', path: '/crossfit-wod/', run: `
+        const cards = $$('.workout-card').length;
+        $('.open-toggle .toggle-btn[data-tab="stats"]').click();
+        const tiles = $$('#stat-tiles .stat-tile').length;
+        const cells = $$('#move-heatmap button.hm-cell').length;
+        return cards > 60 && tiles === 5 && cells > 50 || [cards, tiles, cells].join('/');` },
+    { name: 'workout log: 기록 추가·삭제', path: '/log/', run: `
+        window.confirm = () => true;
+        $('#log-title').value = 'Smoke Test WOD';
+        $('#log-result').value = '1:23';
+        $('#log-submit').click();
+        const added = $$('#day-list .log-entry').length;
+        const stored = JSON.parse(localStorage.getItem('workout-log') || '[]').length;
+        $('#day-list [data-delete]').click();
+        const left = JSON.parse(localStorage.getItem('workout-log') || '[]').length;
+        return added === 1 && stored === 1 && left === 0 || [added, stored, left].join('/');` },
+    { name: 'warm-up: 세트 표가 나온다', path: '/warmup/', run: `
+        set($('#wu-target'), '100');
+        return $$('#wu-body tr').length >= 4 && $('#wu-top').textContent === '100kg' || $('#wu-top').textContent;` },
+    { name: 'sinclair: 점수가 계산된다', path: '/sinclair/', run: `
+        $('#sc-bodyweight').value = '81';
+        set($('#sc-total'), '280');
+        return /^\\d+\\.\\d+$/.test($('#sc-points').textContent) && !$('#sc-card').hidden || $('#sc-points').textContent;` },
+    { name: 'percent table: 표가 채워진다', path: '/percent/', run: `
+        set($('#pt-max'), '100');
+        return $$('.tool-table tbody tr').length > 5 || '행 수 ' + $$('.tool-table tbody tr').length;` },
+    { name: 'converter: lb → kg', path: '/convert/', run: `
+        set($('#lb-input'), '100');
+        return Math.abs(parseFloat($('#kg-input').value) - 45.36) < 0.05 || $('#kg-input').value;` },
+    { name: 'my page: 요약과 가져오기(합치기)', path: '/my/', run: `
+        localStorage.setItem('workout-log', JSON.stringify([{ id: 1, d: '2026-01-02', t: 'A', r: '', l: '', m: '' }]));
+        SiteData.importData({ 'workout-log': JSON.stringify([{ id: 2, d: '2026-01-03', t: 'B', r: '', l: '', m: '' }]) }, 'merge');
+        const merged = JSON.parse(localStorage.getItem('workout-log')).length;
+        const items = $$('#my-items li').length;
+        return merged === 2 && items >= 4 && typeof ShareCard === 'object' || merged + '/' + items;` },
+    { name: '메뉴: 터치로 누르면 하위 메뉴만 열린다', path: '/percent/', run: `
+        const trigger = $('.nav-trigger');
+        trigger.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerType: 'touch' }));
+        const click = new MouseEvent('click', { bubbles: true, cancelable: true });
+        trigger.dispatchEvent(click);
+        return click.defaultPrevented && $('.nav-mega-wrapper').classList.contains('is-open') || '열리지 않음';` },
+    { name: '명령 팔레트: 한글 검색', path: '/percent/', run: `
+        window.openPalette();
+        const input = $('.cmdk-overlay input');
+        if (!input) return '팔레트가 열리지 않음';
+        set(input, '타이머');
+        const first = $('.cmdk-item');
+        return first && /timer/i.test(first.textContent) || '결과 없음';` },
+    { name: '영어 번역본: 제목과 메뉴 주소', path: '/en/timer/', run: `
+        const href = $('.mega-item').getAttribute('href');
+        return document.documentElement.lang === 'en' && !/[가-힣]/.test(document.title) && href.indexOf('/en/') === 0 || document.title + ' ' + href;` },
+    { name: '랜딩: 장면과 도구 목록', path: '/', run: `
+        return $$('[data-track]').length >= 6 && $$('a.tool').length >= 15 && document.documentElement.classList.contains('scrolly') || $$('[data-track]').length + '/' + $$('a.tool').length;` }
+];
+
+// ---------- 모든 페이지가 오류 없이 열리는지 ----------
+function allPages() {
+    const pages = ['/'];
+    for (const entry of fs.readdirSync(ROOT, { withFileTypes: true })) {
+        if (!entry.isDirectory() || entry.name.startsWith('.') || ['en', 'ja', 'zh'].includes(entry.name)) continue;
+        if (fs.existsSync(path.join(ROOT, entry.name, 'index.html'))) pages.push('/' + entry.name + '/');
+    }
+    return pages;
+}
+const LOAD = `return !!$('.nav-mega-wrapper') && !!document.title && !!$('main') || '헤더·본문이 그려지지 않음';`;
+for (const page of allPages()) CHECKS.push({ name: '열림: ' + page, path: page, run: LOAD });
+
+// ---------- 정적 서버 ----------
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2' };
+const server = http.createServer((req, res) => {
+    let p = decodeURIComponent(req.url.split('?')[0]);
+    if (p.endsWith('/')) p += 'index.html';
+    const file = path.join(ROOT, p);
+    if (!file.startsWith(ROOT)) { res.writeHead(403); res.end(); return; }
+    fs.readFile(file, (err, data) => {
+        if (err) { res.writeHead(404); res.end('not found'); return; }
+        res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream' });
+        res.end(data);
+    });
+});
+
+function findBrowser() {
+    const candidates = [
+        process.env.CHROME_PATH,
+        'C:/Program Files/Google/Chrome/Application/chrome.exe',
+        'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+        'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
+        '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium-browser', '/usr/bin/chromium',
+        '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+    ].filter(Boolean);
+    return candidates.find(p => fs.existsSync(p));
+}
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+async function main() {
+    const browserPath = findBrowser();
+    if (!browserPath) { console.error('Chrome/Edge 를 찾지 못했습니다. CHROME_PATH 로 경로를 지정하세요.'); process.exit(2); }
+    await new Promise(r => server.listen(0, '127.0.0.1', r));
+    const base = 'http://127.0.0.1:' + server.address().port;
+    const debugPort = 9300 + Math.floor(Math.random() * 500);
+    const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'smoke-'));
+    const browser = spawn(browserPath, ['--headless=new', '--no-sandbox', '--disable-gpu', '--remote-debugging-port=' + debugPort, '--user-data-dir=' + profile, 'about:blank'], { stdio: 'ignore' });
+
+    let ws, id = 0, failed = 0, ran = 0;
+    const pending = new Map();
+    let errors = [];
+    const send = (method, params = {}) => new Promise((resolve, reject) => {
+        const i = ++id;
+        const timer = setTimeout(() => { pending.delete(i); reject(new Error(method + ' 응답 없음')); }, 20000);
+        pending.set(i, value => { clearTimeout(timer); resolve(value); });
+        ws.send(JSON.stringify({ id: i, method, params }));
+    });
+
+    try {
+        let target;
+        for (let i = 0; i < 60 && !target; i++) {
+            await sleep(250);
+            try { target = (await (await fetch('http://127.0.0.1:' + debugPort + '/json')).json()).find(t => t.type === 'page'); } catch (e) { /* 아직 안 뜸 */ }
+        }
+        if (!target) throw new Error('브라우저에 연결하지 못했습니다.');
+        ws = new WebSocket(target.webSocketDebuggerUrl);
+        await new Promise(r => ws.addEventListener('open', r));
+        ws.addEventListener('message', ev => {
+            const m = JSON.parse(ev.data);
+            if (m.id && pending.has(m.id)) { pending.get(m.id)(m.result); pending.delete(m.id); }
+            if (m.method === 'Runtime.exceptionThrown') errors.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text);
+        });
+        await send('Page.enable');
+        await send('Runtime.enable');
+        // 서비스 워커가 끼어들면 이전 실행의 저장본이 섞인다
+        await send('Network.enable');
+        await send('Network.setBypassServiceWorker', { bypass: true });
+        await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
+
+        const helpers = `const $ = s => document.querySelector(s); const $$ = s => [...document.querySelectorAll(s)];
+            const wait = ms => new Promise(r => setTimeout(r, ms));
+            const visible = el => el.offsetParent !== null;
+            const set = (el, value) => { el.value = value; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); };`;
+
+        for (const check of CHECKS) {
+            if (filter && !check.name.includes(filter) && !check.path.includes(filter)) continue;
+            ran++;
+            errors = [];
+            let result;
+            try {
+                // 항목끼리 저장소가 섞이지 않게 매번 비우고 한국어·다크로 맞춘다
+                await send('Page.navigate', { url: base + '/404.html' });
+                await sleep(300);
+                await send('Runtime.evaluate', { expression: `localStorage.clear(); localStorage.setItem('lang', 'ko'); localStorage.setItem('theme', 'dark'); localStorage.setItem('pwa-install-dismissed', String(Date.now()));` });
+                await send('Page.navigate', { url: base + check.path });
+                await sleep(1500);
+                const out = await send('Runtime.evaluate', { expression: `(async () => { ${helpers} ${check.run} })()`, awaitPromise: true, returnByValue: true });
+                if (out.exceptionDetails) result = '예외: ' + (out.exceptionDetails.exception?.description || out.exceptionDetails.text).split('\n')[0];
+                else result = out.result.value;
+            } catch (err) {
+                result = '실행 실패: ' + err.message;
+            }
+            if (result === true && errors.length) result = 'JS 오류: ' + errors[0].split('\n')[0];
+            if (result === true) console.log('  통과  ' + check.name);
+            else { failed++; console.log('  실패  ' + check.name + '\n        → ' + result); }
+        }
+    } finally {
+        try { ws && ws.close(); } catch (e) { /* 무시 */ }
+        browser.kill();
+        server.close();
+        setTimeout(() => { try { fs.rmSync(profile, { recursive: true, force: true }); } catch (e) { /* 브라우저가 아직 쥐고 있으면 둔다 */ } }, 500);
+    }
+    console.log(`\n${ran}개 중 ${ran - failed}개 통과` + (failed ? `, ${failed}개 실패` : ''));
+    process.exitCode = failed ? 1 : 0;
+}
+
+main().catch(err => { console.error(err); process.exit(2); });
