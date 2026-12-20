@@ -110,12 +110,46 @@
     // 창에서 이력을 지우면 개수와 백업 상태를 다시 그린다
     document.addEventListener('pr-history-change', renderSummary);
 
-    // ---------- 내 기록 카드 ----------
     function readJson(key, fallback) {
         try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch (e) { return fallback; }
     }
     function pad(n) { return n < 10 ? '0' + n : String(n); }
     function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+
+    // ---------- 오늘 요약과 바로가기 (설치한 앱은 이 화면에서 시작한다) ----------
+    function renderHome() {
+        var now = new Date();
+        document.getElementById('my-date').textContent = new Intl.DateTimeFormat(locale, { month: 'long', day: 'numeric', weekday: 'long' }).format(now);
+
+        var log = readJson('workout-log', []);
+        var days = {};
+        (Array.isArray(log) ? log : []).forEach(function (e) { if (e && e.d) days[e.d] = (days[e.d] || 0) + 1; });
+        var today = iso(now);
+        // 오늘(없으면 어제)부터 거슬러 이어진 날 수
+        var cursor = new Date(now);
+        if (!days[iso(cursor)]) cursor.setDate(cursor.getDate() - 1);
+        var streak = 0;
+        while (days[iso(cursor)]) { streak++; cursor.setDate(cursor.getDate() - 1); }
+        document.getElementById('my-streak').textContent = streak;
+        document.getElementById('my-today-count').textContent = days[today] || 0;
+        document.getElementById('my-year-days').textContent = Object.keys(days).filter(function (d) { return d.slice(0, 4) === String(now.getFullYear()); }).length;
+
+        // 최근 쓴 도구(없으면 많이 쓰는 도구)
+        var recent = readJson('recent-tools', []);
+        var fallback = [
+            { href: '/timer/', label: 'Timer' }, { href: '/nsca/', label: '1RM Calculator' }, { href: '/plates/', label: 'Plate Calculator' },
+            { href: '/random-wod/', label: 'Random WOD' }, { href: '/crossfit-wod/', label: 'Open Workouts' }, { href: '/benchmark/', label: 'My PR' }
+        ];
+        var tools = (Array.isArray(recent) ? recent : []).slice(0, 6);
+        fallback.forEach(function (item) {
+            if (tools.length < 6 && !tools.some(function (x) { return x.href === item.href; })) tools.push(item);
+        });
+        document.getElementById('my-quick').innerHTML = tools.map(function (item) {
+            return '<a class="plain-link" href="' + L(item.href) + '">' + String(item.label).replace(/</g, '&lt;') + '</a>';
+        }).join('');
+    }
+
+    // ---------- 내 기록 카드 ----------
 
     // 이름 목록에서 우선순위 순서로 앞쪽 몇 개를 고른다
     function pick(map, priority, limit) {
@@ -257,6 +291,7 @@
         ShareCard.open({ pages: pages });
     });
 
+    renderHome();
     renderSummary();
     renderPersist();
 })();

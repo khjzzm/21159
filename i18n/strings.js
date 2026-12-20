@@ -876,4 +876,11 @@ rows.push(
     ["My PR 에 반영했습니다.","My PR updated.","My PR に反映しました。","已更新 My PR。"]
 );
 
+// My Page 오늘 요약
+rows.push(
+    ["오늘 기록","Today","今日の記録","今日记录"],
+    ["오늘 운동 기록하기","Log today's workout","今日のワークアウトを記録","记录今天的训练"],
+    ["바로가기","Shortcuts","ショートカット","快捷入口"]
+);
+
 module.exports = rows;

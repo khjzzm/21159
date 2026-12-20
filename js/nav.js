@@ -67,6 +67,27 @@
     // 명령 팔레트(js/fx.js)가 같은 메뉴를 쓴다
     window.SITE_MENU = MENU;
 
+    // 최근 쓴 도구를 기억해 둔다 (My Page 와 메인의 "바로가기"가 쓴다).
+    //   localStorage 'recent-tools' = [{ href, label, n: 방문 횟수, t: 마지막 방문 시각 }]
+    (function rememberTool() {
+        var path = ((window.I18N && I18N.basePath) || location.pathname).replace(/index\.html$/, '');
+        if (path === '/' || path === '/my/') return;
+        var found = null;
+        MENU.forEach(function (group) {
+            group.items.forEach(function (item) { if (item.href === path) found = item; });
+        });
+        if (!found) return;
+        try {
+            var list = JSON.parse(localStorage.getItem('recent-tools')) || [];
+            var entry = list.filter(function (x) { return x.href === found.href; })[0] || { href: found.href, n: 0 };
+            entry.label = found.label;
+            entry.n += 1;
+            entry.t = Date.now();
+            list = [entry].concat(list.filter(function (x) { return x.href !== found.href; })).slice(0, 12);
+            localStorage.setItem('recent-tools', JSON.stringify(list));
+        } catch (e) { /* 저장소를 못 쓰면 기억하지 않는다 */ }
+    })();
+
     // '/nsca', '/nsca/', '/nsca/index.html' → '/nsca'
     function normalize(path) {
         return path.replace(/index\.html$/, '').replace(/\/$/, '');

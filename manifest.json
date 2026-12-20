@@ -2,7 +2,7 @@
   "name": "21-15-9",
   "short_name": "21-15-9",
   "description": "CrossFit과 웨이트리프팅을 위한 종합 도구. Lift Correlation, NSCA 1RM, 단위 변환, 플레이트 계산, Erg 칼로리, 오픈 워크아웃, 히어로 WOD, The Girls, 역도 기록, 타이머까지 한곳에서.",
-  "start_url": "/",
+  "start_url": "/my/",
   "display": "standalone",
   "background_color": "#1a1a1a",
   "theme_color": "#e0fd53",
@@ -36,6 +36,19 @@
     "utilities"
   ],
   "shortcuts": [
+    {
+      "name": "My Page",
+      "short_name": "My Page",
+      "description": "오늘 기록, 바로가기, 기록 백업",
+      "url": "/my/",
+      "icons": [
+        {
+          "src": "/assets/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
     {
       "name": "Timer",
       "short_name": "Timer",

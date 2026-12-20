@@ -18,6 +18,20 @@
         return v < 0 ? 0 : v > 1 ? 1 : v;
     }
 
+    // ---------- 다시 온 사람: 최근 쓴 도구 바로가기 ----------
+    (function showRecent() {
+        var host = document.getElementById('hero-recent');
+        if (!host) return;
+        var list = [];
+        try { list = JSON.parse(localStorage.getItem('recent-tools')) || []; } catch (e) { list = []; }
+        if (!Array.isArray(list) || !list.length) return;
+        var L = (window.I18N && I18N.url) || function (p) { return p; };
+        host.innerHTML = list.slice(0, 3).concat([{ href: '/my/', label: 'My Page' }]).map(function (item) {
+            return '<a href="' + L(item.href) + '">' + String(item.label).replace(/</g, '&lt;') + '</a>';
+        }).join('');
+        host.hidden = false;
+    })();
+
     // ---------- 선언문: 단어 단위로 쪼개기 ----------
     var noSpaces = window.I18N && (I18N.lang === 'ja' || I18N.lang === 'zh');
     document.querySelectorAll('[data-words]').forEach(function (el) {

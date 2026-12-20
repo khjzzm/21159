@@ -157,6 +157,14 @@ const CHECKS = [
         set($('#snatch'), '80');
         const stats = JSON.parse(localStorage.getItem('benchmark-stats'));
         return stats['1RM Back Squat'] === '150kg' && stats['1RM Squat Snatch'] === '80kg' || JSON.stringify(stats);` },
+    { name: '홈: 방문한 도구가 My Page 바로가기에 나온다', path: '/timer/', run: `
+        const recent = JSON.parse(localStorage.getItem('recent-tools') || '[]');
+        if (!recent.length || recent[0].href !== '/timer/') return 'recent-tools=' + JSON.stringify(recent);
+        const html = await (await fetch('/my/')).text();
+        return /id="my-quick"/.test(html) && /id="my-streak"/.test(html) || 'My Page 에 바로가기 칸이 없음';` },
+    { name: '홈: My Page 오늘 요약', path: '/my/', run: `
+        const links = $$('#my-quick a').length;
+        return links === 6 && $('#my-date').textContent.length > 3 && $('#my-streak').textContent === '0' || links + ' ' + $('#my-date').textContent;` },
     { name: 'wod 개별 페이지: 내용과 연결 버튼', path: '/wod/murph/', run: `
         const actions = $$('.wod-actions a').map(a => a.getAttribute('href'));
         return $('h1').textContent === 'Murph' && /1-mile run/.test($('.wod-text').textContent) && actions.length === 3 && actions[0].indexOf('/timer/?mode=') === 0 && $$('.wod-links a').length >= 4 || JSON.stringify(actions);` },

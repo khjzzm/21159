@@ -1361,3 +1361,38 @@ html.lp-touch .manifesto-text .w { transition: none; }
         .scrolly .hud-br { bottom: calc(26px + var(--lp-bar, 0px)); }
     }
 }
+
+/* 다시 온 사람용 바로가기 (히어로 아래쪽, 스크롤하면 사라진다) */
+.hero-recent {
+    position: absolute;
+    left: 50%;
+    bottom: calc(86px + var(--lp-bar, 0px));
+    z-index: 3;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    width: min(92vw, 640px);
+    transform: translateX(-50%);
+    opacity: calc(1 - var(--p) * 6);
+}
+
+.hero-recent[hidden] { display: none; }
+
+.hero-recent a {
+    padding: 9px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    background: rgba(10, 11, 13, 0.55);
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #fff;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+}
+
+.hero-recent a:hover { border-color: var(--lp-accent); color: var(--lp-accent); }
+.hero-recent a:last-child { border-color: var(--lp-accent); color: var(--lp-accent); }
