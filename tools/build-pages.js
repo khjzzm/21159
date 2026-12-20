@@ -28,7 +28,10 @@ const OG_LOCALE = { en: 'en_US', ja: 'ja_JP', zh: 'zh_CN' };
 const HANGUL = /[가-힣]/;
 const showMisses = process.argv.includes('--misses');
 
-const rows = require(path.join(ROOT, 'i18n', 'strings.js'));
+// 워크아웃 개별 페이지(/wod/...)를 먼저 다시 만든다. 그 제목·설명은 이름이 들어가 사전에 없으므로 따로 받는다.
+const wods = require('./build-wods.js');
+wods.build();
+const rows = require(path.join(ROOT, 'i18n', 'strings.js')).concat(wods.metaRows());
 const dicts = {};
 LANGS.forEach((lang, i) => {
     dicts[lang] = new Map(rows.map(row => [row[0], row[i + 1]]));
@@ -40,6 +43,10 @@ function sourcePages() {
     for (const entry of fs.readdirSync(ROOT, { withFileTypes: true })) {
         if (!entry.isDirectory() || LANGS.includes(entry.name) || entry.name.startsWith('.')) continue;
         if (fs.existsSync(path.join(ROOT, entry.name, 'index.html'))) pages.push(entry.name);
+        // 한 단계 아래 폴더의 페이지 (/wod/murph/)
+        for (const sub of fs.readdirSync(path.join(ROOT, entry.name), { withFileTypes: true })) {
+            if (sub.isDirectory() && fs.existsSync(path.join(ROOT, entry.name, sub.name, 'index.html'))) pages.push(entry.name + '/' + sub.name);
+        }
     }
     return pages;
 }
@@ -297,7 +304,7 @@ function buildSitemap(pages) {
     const today = new Date().toISOString().slice(0, 10);
     let out = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n';
     for (const page of pages) {
-        const info = meta[page] || { lastmod: today, changefreq: 'monthly', priority: '0.7' };
+        const info = meta[page] || { lastmod: today, changefreq: 'monthly', priority: page.includes('/') ? '0.5' : '0.7' };
         const alternates = ['ko', ...LANGS].map(l => `        <xhtml:link rel="alternate" hreflang="${HTML_LANG[l]}" href="${pageUrl(l, page)}"/>`).join('\n') +
             `\n        <xhtml:link rel="alternate" hreflang="x-default" href="${pageUrl('ko', page)}"/>`;
         for (const lang of ['ko', ...LANGS]) {

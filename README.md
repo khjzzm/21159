@@ -121,6 +121,12 @@
 - 데이터 처리는 `js/transfer.js`(SiteData) 한 곳. 백업 대상 키를 늘릴 때는 그 파일의 `ITEMS`만 수정 (계산기 입력값·커스텀 타이머 설정은 기록이 아니라 대상에서 제외)
 - 로그인 동기화를 붙일 때도 이 페이지와 SiteData 를 기준으로 확장
 
+### 📄 워크아웃 개별 페이지 (`/wod/<이름>/`)
+- Hero WOD 254개, The Girls 16개, 역대 Open 71개를 워크아웃마다 한 장씩 생성 (예: `/wod/murph/`, `/wod/fran/`, `/wod/open-26-1/`), 전체 목록은 `/wod/`
+- 워크아웃 내용, Rx, 헌정 이야기 또는 레벨별 목표, "타이머로 시작 · 운동 일지에 기록 · My PR에 기록" 버튼
+- `node tools/build-wods.js` 가 기존 페이지의 데이터(hero_data.js, the-girls.js, crossfit-wod/index.html)를 읽어 만듦. `/wod` 폴더와 `js/wod-links.js` 는 결과물이라 직접 고치지 않음 (`build-pages.js` 가 먼저 실행)
+- Hero·The Girls·Open 목록의 워크아웃 이름이 개별 페이지로 연결됨
+
 ### 🗓️ Workout Log
 - 날짜별 운동 일지(이름, 결과, RX/Scaled, 메모), 월 달력, 1년 잔디 그래프, 연속 기록
 - 기기 저장(`workout-log`), 백업·옮기기 대상에 포함
@@ -270,6 +276,7 @@ node tools/bump-version.js --check  # sw.js 프리캐시 누락만 검사
 │   ├── bump-version.js     # 캐시 버전 갱신 + 프리캐시 검사
 │   ├── build-i18n.js       # 번역 사전 생성 (i18n/strings.js → en/ja/zh.js)
 │   ├── smoke-test.mjs      # 핵심 동작 자동 점검 (헤드리스 브라우저)
+│   ├── build-wods.js       # 워크아웃 개별 페이지(/wod/...) 생성
 │   ├── build-pages.js      # 언어별 정적 페이지(/en, /ja, /zh)와 sitemap.xml 생성
 │   └── fetch-open-data.js  # 오픈 리더보드 표본 수집
 ├── en/ ja/ zh/             # 번역본 (build-pages.js 결과물, 직접 수정 금지)

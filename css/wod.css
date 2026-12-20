@@ -1,0 +1,103 @@
+/* =========================
+   워크아웃 개별 페이지 (/wod/<이름>/) — tools/build-wods.js 가 만든다
+========================= */
+.wod-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.wod-badge,
+.wod-type {
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.wod-badge { background: var(--accent-primary); color: var(--on-accent); }
+.wod-type { border: 1px solid var(--border-medium); color: var(--text-secondary); }
+
+.wod-page .wod-date {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-tertiary);
+}
+
+.wod-text {
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--text-primary);
+}
+
+.wod-text p { margin: 0 0 14px; }
+.wod-text p:last-child { margin-bottom: 0; }
+
+.wod-rx {
+    margin: 16px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--line-soft);
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.wod-rx strong {
+    margin-right: 8px;
+    font-family: var(--font-display);
+    font-size: 15px;
+    color: var(--accent-text);
+}
+
+.wod-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.wod-actions .btn { text-decoration: none; }
+
+.wod-story {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text-secondary);
+}
+
+.wod-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.wod-links a {
+    padding: 7px 14px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-pill);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.wod-links a:hover { color: var(--accent-text); border-color: var(--accent-line); }
+.wod-links a[hidden] { display: none; }
+.wod-page h2 small { margin-left: 6px; font-family: var(--font-mono); font-size: 12px; color: var(--text-tertiary); }
+.wod-search { margin-bottom: 16px; }
+.wod-search input { width: 100%; }
+
+/* 목록 페이지(Hero·The Girls·Open)에서 개별 페이지로 가는 이름 링크 */
+a.wod-name, a.bm-card-name, a.workout-number { text-decoration: none; }
+a.wod-name:hover, a.bm-card-name:hover, a.workout-number:hover { color: var(--accent-text); }
+
+@media (max-width: 600px) {
+    .wod-actions .btn { flex: 1 1 100%; }
+    .wod-text { font-size: 16px; }
+}

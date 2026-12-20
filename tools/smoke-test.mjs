@@ -127,6 +127,17 @@ const CHECKS = [
     { name: '영어 번역본: 제목과 메뉴 주소', path: '/en/timer/', run: `
         const href = $('.mega-item').getAttribute('href');
         return document.documentElement.lang === 'en' && !/[가-힣]/.test(document.title) && href.indexOf('/en/') === 0 || document.title + ' ' + href;` },
+    { name: 'wod 개별 페이지: 내용과 연결 버튼', path: '/wod/murph/', run: `
+        const actions = $$('.wod-actions a').map(a => a.getAttribute('href'));
+        return $('h1').textContent === 'Murph' && /1-mile run/.test($('.wod-text').textContent) && actions.length === 3 && actions[0].indexOf('/timer/?mode=') === 0 && $$('.wod-links a').length >= 4 || JSON.stringify(actions);` },
+    { name: 'wod 목록: 검색과 개별 페이지 링크', path: '/wod/', run: `
+        const total = $$('.wod-links a').length;
+        set($('#wod-filter'), 'fran');
+        const shown = $$('.wod-links a').filter(a => !a.hidden).length;
+        return total > 300 && shown > 0 && shown < 10 || total + '/' + shown;` },
+    { name: 'hero 목록: 이름이 개별 페이지로 연결된다', path: '/hero-wod/', run: `
+        const link = $('a.wod-name');
+        return !!link && link.getAttribute('href').indexOf('/wod/') === 0 || '링크 없음';` },
     { name: '랜딩: 장면과 도구 목록', path: '/', run: `
         return $$('[data-track]').length >= 6 && $$('a.tool').length >= 15 && document.documentElement.classList.contains('scrolly') || $$('[data-track]').length + '/' + $$('a.tool').length;` }
 ];

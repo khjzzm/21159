@@ -532,6 +532,19 @@ document.addEventListener('DOMContentLoaded', function() {
     window.addEventListener('scroll', animateBars);
     animateBars();
 
+    // 워크아웃 번호(26.1)를 개별 페이지 링크로 바꾼다
+    if (window.WOD_SLUGS) {
+        document.querySelectorAll('#tab-workouts .workout-number').forEach(function (el) {
+            var slug = WOD_SLUGS[el.textContent.trim()];
+            if (!slug) return;
+            var link = document.createElement('a');
+            link.className = 'workout-number plain-link';
+            link.href = '/wod/' + slug + '/';
+            link.textContent = el.textContent;
+            el.parentNode.replaceChild(link, el);
+        });
+    }
+
     // 주소의 #stats 로 통계 탭을 바로 열 수 있다
     if (location.hash === '#stats') {
         var statsBtn = document.querySelector('.open-toggle .toggle-btn[data-tab="stats"]');

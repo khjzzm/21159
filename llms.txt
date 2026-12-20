@@ -88,6 +88,11 @@
 - URL: https://21-15-9.com/my/
 - 기기에 저장된 기록 요약, 파일 내보내기·가져오기(합치기/바꾸기), QR·링크로 기기 간 옮기기, 저장 보호
 
+### WOD Index
+- URL: https://21-15-9.com/wod/
+- Hero WOD, The Girls, 역대 Open 워크아웃을 워크아웃별 개별 페이지로 제공 (예: https://21-15-9.com/wod/murph/, /wod/fran/, /wod/open-26-1/)
+- 각 페이지: 워크아웃 내용, Rx, 헌정 이야기 또는 레벨별 목표, 타이머·일지·My PR 연결
+
 ### Percent Table
 - URL: https://21-15-9.com/percent/
 - 1RM 기준 50~100% 훈련 무게표, RPE 표, Prilepin 표

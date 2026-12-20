@@ -271,7 +271,9 @@
 
             card.innerHTML =
                 '<div class="bm-card-header">' +
-                    '<span class="bm-card-name">' + wod.name + '</span>' +
+                    (window.WOD_SLUGS && WOD_SLUGS[wod.name]
+                        ? '<a class="bm-card-name plain-link" href="/wod/' + WOD_SLUGS[wod.name] + '/">' + wod.name + '</a>'
+                        : '<span class="bm-card-name">' + wod.name + '</span>') +
                     '<span class="bm-card-type">' + wod.type + '</span>' +
                 '</div>' +
                 '<div class="bm-card-workout">' + wod.workout + (rx !== '—' ? '\n' + rx : '') + '</div>' +

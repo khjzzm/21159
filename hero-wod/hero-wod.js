@@ -152,7 +152,9 @@
 
         card.innerHTML =
             '<div class="wod-card-header">' +
-                '<span class="wod-name">' + escapeHtml(wod.n) + '</span>' +
+                (window.WOD_SLUGS && WOD_SLUGS[wod.n]
+                    ? '<a class="wod-name plain-link" href="/wod/' + WOD_SLUGS[wod.n] + '/">' + escapeHtml(wod.n) + '</a>'
+                    : '<span class="wod-name">' + escapeHtml(wod.n) + '</span>') +
                 dateHtml +
             '</div>' +
             '<div class="wod-body">' +

@@ -145,6 +145,7 @@
         '/crossfit-wod/': '오픈 워크아웃 open 통계',
         '/hero-wod/': '히어로 헌정 murph hero',
         '/the-girls/': '벤치마크 걸스 fran grace girls',
+        '/wod/': '와드 목록 전체 이름 찾기 index murph fran',
         '/search-wod/': '와드 검색 search',
         '/random-wod/': '랜덤 와드 random',
         '/timer/': '타이머 amrap emom tabata',

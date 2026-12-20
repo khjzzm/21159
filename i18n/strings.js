@@ -846,4 +846,26 @@ rows.push(
     ["다음","Next","次へ","下一张"]
 );
 
+// 워크아웃 개별 페이지 (/wod/)
+rows.push(
+    ["히어로 WOD · 헌정 워크아웃","Hero WOD · tribute workout","ヒーロー WOD・追悼ワークアウト","英雄 WOD · 纪念训练"],
+    ["벤치마크 WOD · The Girls","Benchmark WOD · The Girls","ベンチマーク WOD・The Girls","基准 WOD · The Girls"],
+    ["크로스핏 오픈 워크아웃","CrossFit Open workout","CrossFit Open ワークアウト","CrossFit Open 训练"],
+    ["타이머로 시작","Start with timer","タイマーで始める","用计时器开始"],
+    ["운동 일지에 기록","Log this workout","トレーニング日誌に記録","记到训练日志"],
+    ["My PR에 기록","Record in My PR","My PR に記録","记到 My PR"],
+    ["레벨별 목표","Targets by level","レベル別の目標","各水平目标"],
+    ["레벨","Level","レベル","水平"],
+    ["헌정 이야기","The story","追悼の物語","纪念故事"],
+    ["다른 워크아웃","More workouts","他のワークアウト","其他训练"],
+    ["Hero WODs 전체 보기 →","All Hero WODs →","Hero WODs をすべて見る →","查看全部 Hero WODs →"],
+    ["Benchmark WODs 전체 보기 →","All Benchmark WODs →","Benchmark WODs をすべて見る →","查看全部 Benchmark WODs →"],
+    ["Open Workouts 전체 보기 →","All Open Workouts →","Open Workouts をすべて見る →","查看全部 Open Workouts →"],
+    ["WOD 전체 목록 — Hero · The Girls · Open 워크아웃 | 21-15-9","WOD Index — Hero, The Girls and Open workouts | 21-15-9","WOD 一覧 — Hero・The Girls・Open ワークアウト | 21-15-9","WOD 总目录 — Hero、The Girls、Open 训练 | 21-15-9"],
+    ["크로스핏 워크아웃 전체 목록 - Hero WOD, The Girls 벤치마크, 역대 오픈 워크아웃을 이름으로 찾아 내용과 Rx 무게를 확인하고 타이머로 바로 시작하세요.","Every CrossFit workout in one index - find Hero WODs, The Girls benchmarks and past Open workouts by name, check the details and Rx weights, and start the timer right away.","CrossFit ワークアウトの総合一覧 - Hero WOD、The Girls ベンチマーク、歴代 Open ワークアウトを名前で探し、内容と Rx 重量を確認してすぐにタイマーを開始できます。","CrossFit 训练总目录 - 按名称查找 Hero WOD、The Girls 基准训练和历届 Open 训练，查看内容与 Rx 重量，并立即开始计时。"],
+    ["이름으로 찾는 크로스핏 워크아웃 전체 목록","Every CrossFit workout, searchable by name","名前で探せる CrossFit ワークアウト一覧","可按名称查找的 CrossFit 训练总目录"],
+    ["워크아웃 이름 검색","Search by workout name","ワークアウト名で検索","按训练名称搜索"],
+    ["예: Murph, Fran, {0}","e.g. Murph, Fran, {0}","例: Murph、Fran、{0}","例：Murph、Fran、{0}"]
+);
+
 module.exports = rows;
