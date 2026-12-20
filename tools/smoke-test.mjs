@@ -140,6 +140,23 @@ const CHECKS = [
     { name: '흐름: My PR 을 이름으로 바로 찾기', path: '/benchmark/?q=Fran', run: `
         const shown = $$('.bm-item').filter(visible).length;
         return $('#benchmark-search').value === 'Fran' && shown > 0 && shown < 10 || 'visible=' + shown;` },
+    { name: '기록 잇기: Benchmark WODs → My PR', path: '/the-girls/', run: `
+        const box = $('.bm-my-record[data-wod="Fran"]');
+        const min = box.querySelector('.bm-min-input'), sec = box.querySelector('.bm-sec-input');
+        min.value = '3'; min.dispatchEvent(new Event('input', { bubbles: true }));
+        set(sec, '58');
+        const stats = JSON.parse(localStorage.getItem('benchmark-stats') || '{}');
+        return stats.Fran === '3:58' || JSON.stringify(stats);` },
+    { name: '기록 잇기: My PR → Benchmark WODs', path: '/benchmark/', run: `
+        set($('.bm-input[data-name="Grace"]'), '2:41');
+        const records = JSON.parse(localStorage.getItem('bm-records') || '{}');
+        return records.Grace_male && records.Grace_male.min === '2' && records.Grace_male.sec === '41' && !!records.Grace_female || JSON.stringify(records);` },
+    { name: '기록 잇기: Lift Ratio → My PR (더 무거울 때만)', path: '/weightlifting/', run: `
+        localStorage.setItem('benchmark-stats', JSON.stringify({ '1RM Back Squat': '150kg', '1RM Squat Snatch': '70kg' }));
+        $('#back-squat').value = '140';
+        set($('#snatch'), '80');
+        const stats = JSON.parse(localStorage.getItem('benchmark-stats'));
+        return stats['1RM Back Squat'] === '150kg' && stats['1RM Squat Snatch'] === '80kg' || JSON.stringify(stats);` },
     { name: 'wod 개별 페이지: 내용과 연결 버튼', path: '/wod/murph/', run: `
         const actions = $$('.wod-actions a').map(a => a.getAttribute('href'));
         return $('h1').textContent === 'Murph' && /1-mile run/.test($('.wod-text').textContent) && actions.length === 3 && actions[0].indexOf('/timer/?mode=') === 0 && $$('.wod-links a').length >= 4 || JSON.stringify(actions);` },

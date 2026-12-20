@@ -359,6 +359,15 @@
 
             minInput.addEventListener('input', onInput);
             if (secInput) secInput.addEventListener('input', onInput);
+
+            // 입력을 마치면 My PR 의 같은 이름에도 반영한다 (js/record-sync.js)
+            function onCommit() {
+                if (window.RecordSync && RecordSync.girlsToPr(wodName, minInput.value, secInput ? secInput.value : '')) {
+                    showToast('My PR 에 반영했습니다.');
+                }
+            }
+            minInput.addEventListener('change', onCommit);
+            if (secInput) secInput.addEventListener('change', onCommit);
         });
     }
 

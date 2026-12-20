@@ -363,6 +363,8 @@
             var value = input.value.trim();
             if (value) {
                 recordHistory(name, value);
+                // The Girls 종목이면 Benchmark WODs 의 기록에도 반영한다 (js/record-sync.js)
+                if (window.RecordSync) RecordSync.prToGirls(name, value);
             } else if (history[name]) {
                 // 값을 지웠다: 그 종목의 추이도 남기지 않는다
                 delete history[name];

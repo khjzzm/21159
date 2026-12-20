@@ -230,6 +230,9 @@ function saveState() {
         }
     });
     if (newPRCount > 0) showToast(`🏆 새로운 PR ${newPRCount}개`);
+
+    // 실제로 든 중량이므로, My PR 의 같은 종목보다 무거우면 My PR 에도 올린다 (js/record-sync.js)
+    if (window.RecordSync && RecordSync.liftsToPr(exercises, currentUnit) > 0) showToast('My PR 에 반영했습니다.');
 }
 
 // 이벤트 핸들러
