@@ -127,6 +127,19 @@ const CHECKS = [
     { name: '영어 번역본: 제목과 메뉴 주소', path: '/en/timer/', run: `
         const href = $('.mega-item').getAttribute('href');
         return document.documentElement.lang === 'en' && !/[가-힣]/.test(document.title) && href.indexOf('/en/') === 0 || document.title + ' ' + href;` },
+    { name: '흐름: 워크아웃 → 타이머 설정이 채워진다', path: '/timer/?mode=amrap&min=20&name=Cindy', run: `
+        const active = $('.mode-btn.active').dataset.mode;
+        return active === 'amrap' && $('#amrapMinutes').value === '20' && $('#timerWod').textContent === 'Cindy' && $('#timeDisplay').textContent === '20:00' || active + ' ' + $('#amrapMinutes').value + ' ' + $('#timeDisplay').textContent;` },
+    { name: '흐름: 타이머 → 일지 → My PR', path: '/log/?t=Fran&r=4:32', run: `
+        window.confirm = () => true;
+        if ($('#log-title').value !== 'Fran' || $('#log-result').value !== '4:32') return '입력 칸이 채워지지 않음';
+        $('#log-submit').click();
+        const stats = JSON.parse(localStorage.getItem('benchmark-stats') || '{}');
+        const log = JSON.parse(localStorage.getItem('workout-log') || '[]');
+        return log.length === 1 && stats.Fran === '4:32' && location.search === '' || JSON.stringify([log.length, stats]);` },
+    { name: '흐름: My PR 을 이름으로 바로 찾기', path: '/benchmark/?q=Fran', run: `
+        const shown = $$('.bm-item').filter(visible).length;
+        return $('#benchmark-search').value === 'Fran' && shown > 0 && shown < 10 || 'visible=' + shown;` },
     { name: 'wod 개별 페이지: 내용과 연결 버튼', path: '/wod/murph/', run: `
         const actions = $$('.wod-actions a').map(a => a.getAttribute('href'));
         return $('h1').textContent === 'Murph' && /1-mile run/.test($('.wod-text').textContent) && actions.length === 3 && actions[0].indexOf('/timer/?mode=') === 0 && $$('.wod-links a').length >= 4 || JSON.stringify(actions);` },

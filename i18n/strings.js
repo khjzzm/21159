@@ -868,4 +868,12 @@ rows.push(
     ["예: Murph, Fran, {0}","e.g. Murph, Fran, {0}","例: Murph、Fran、{0}","例：Murph、Fran、{0}"]
 );
 
+// 기록 흐름 (타이머 → 일지 → My PR)
+rows.push(
+    ["일지에 기록","Log it","日誌に記録","记入日志"],
+    ["My PR 의 기록도 바꿀까요?","Update your My PR record too?","My PR の記録も更新しますか？","同时更新 My PR 的记录吗？"],
+    ["My PR 에도 기록할까요?","Record this in My PR too?","My PR にも記録しますか？","同时记录到 My PR 吗？"],
+    ["My PR 에 반영했습니다.","My PR updated.","My PR に反映しました。","已更新 My PR。"]
+);
+
 module.exports = rows;

@@ -518,3 +518,17 @@ body:has(.timer-display.danger)::before {
 
 .sound-settings { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; }
 .sound-toggle[hidden], .timer-controls [hidden] { display: none; }
+
+/* 워크아웃 페이지에서 넘어왔을 때 보여 주는 이름 */
+.timer-wod {
+    margin-bottom: 6px;
+    font-family: var(--font-display);
+    font-size: clamp(18px, 3vw, 26px);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+.timer-wod[hidden] { display: none; }
+.timer-controls a.btn { text-decoration: none; }

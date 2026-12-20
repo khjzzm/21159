@@ -44,6 +44,18 @@ document.addEventListener('DOMContentLoaded', function () {
             '</div>' +
         '</div>';
 
+        // 이 워크아웃으로 타이머를 열거나 일지에 남긴다
+        var links = document.getElementById('random-wod-links');
+        if (links) {
+            var amrap = workoutText.match(/(\d+)[- ]?min(?:ute)?s? AMRAP/i) || workoutText.match(/AMRAP\s*(?:in\s*)?(\d+)/i) || workoutText.match(/as many (?:rounds|reps)[^\n]* in (\d+) minutes/i);
+            var cap = workoutText.match(/time cap:?\s*(\d+)\s*min/i);
+            var query = amrap ? 'mode=amrap&min=' + amrap[1] : 'mode=countdown' + (cap ? '&min=' + cap[1] : '');
+            var L = (window.I18N && I18N.url) || function (p) { return p; };
+            var name = encodeURIComponent(wod.title);
+            links.innerHTML = '<a class="btn btn-primary" href="' + L('/timer/?' + query + '&name=' + name) + '">' + t('타이머로 시작') + '</a>' +
+                '<a class="btn btn-secondary" href="' + L('/log/?t=' + name) + '">' + t('운동 일지에 기록') + '</a>';
+        }
+
         var cardContainer = document.getElementById('random-wod-card');
         cardContainer.innerHTML = '';
         var wrapper = document.createElement('div');

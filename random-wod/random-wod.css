@@ -302,3 +302,14 @@
         font-size: 12px;
     }
 }
+
+.random-wod-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.random-wod-links .btn { text-decoration: none; }
+.random-wod-links:empty { display: none; }

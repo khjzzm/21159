@@ -42,8 +42,10 @@ document.addEventListener('DOMContentLoaded', function() {
         return custom.segments.reduce(function (sum, seg) { return sum + seg.seconds; }, 0);
     }
 
-    // 마지막으로 끝낸(또는 멈춘) 기록: 이미지 카드에 쓴다
+    // 마지막으로 끝낸(또는 멈춘) 기록: 이미지 카드와 "일지에 기록"에 쓴다
     let lastResult = null;
+    let showLogLink = function () {};
+    let hideLogLink = function () {};
 
     // 화면 꺼짐 방지 (지원 브라우저만)
     let wakeLock = null;
@@ -245,6 +247,7 @@ document.addEventListener('DOMContentLoaded', function() {
         isPaused = false;
         lastResult = null;
         if (cardBtn) cardBtn.hidden = true;
+        hideLogLink();
         keepAwake(true);
 
         startBtn.style.display = 'none';
@@ -314,6 +317,7 @@ document.addEventListener('DOMContentLoaded', function() {
         isPaused = false;
         keepAwake(true);
         if (cardBtn) cardBtn.hidden = true;
+        hideLogLink();
 
         startBtn.style.display = 'none';
         pauseBtn.style.display = '';
@@ -338,6 +342,7 @@ document.addEventListener('DOMContentLoaded', function() {
         lastCountSecond = null;
         lastResult = null;
         if (cardBtn) cardBtn.hidden = true;
+        hideLogLink();
         keepAwake(false);
 
         startBtn.style.display = '';
@@ -678,6 +683,7 @@ document.addEventListener('DOMContentLoaded', function() {
         var active = document.querySelector('.mode-btn.active');
         lastResult = { mode: active ? active.textContent.trim() : 'Timer', time: time };
         if (cardBtn && window.ShareCard) cardBtn.hidden = false;
+        showLogLink();
     }
 
     function plannedSeconds() {
@@ -940,4 +946,41 @@ document.addEventListener('DOMContentLoaded', function() {
     // 초기화
     updateSettingsDisplay();
     resetTimer();
+
+    // ---------- 다른 페이지에서 넘겨받은 설정 ----------
+    // /timer/?mode=amrap&min=20&name=Cindy  (워크아웃 페이지의 "타이머로 시작")
+    var params = new URLSearchParams(location.search);
+    var wodName = (params.get('name') || '').slice(0, 60);
+    var wantedMode = params.get('mode');
+    if (wantedMode) {
+        var wantedBtn = document.querySelector('.mode-btn[data-mode="' + wantedMode.replace(/[^a-z]/g, '') + '"]');
+        if (wantedBtn) wantedBtn.click();
+        var minutes = parseInt(params.get('min'), 10);
+        if (minutes > 0 && minutes <= 60) {
+            var target = { countdown: 'countdown', amrap: 'amrap' }[currentMode];
+            if (target) {
+                document.getElementById(target + 'Minutes').value = minutes;
+                document.getElementById(target + 'Seconds').value = 0;
+                resetTimer();
+            }
+        }
+    }
+    var wodEl = document.getElementById('timerWod');
+    if (wodEl && wodName) {
+        wodEl.textContent = wodName;
+        wodEl.hidden = false;
+    }
+
+    // 끝난(또는 멈춘) 기록을 운동 일지로 넘긴다
+    var logLink = document.getElementById('timerLog');
+    showLogLink = function () {
+        if (!logLink || !lastResult) return;
+        var title = wodName || lastResult.mode;
+        // 시간이 곧 기록인 것은 For Time 뿐이다. 나머지는 일지에서 라운드·렙을 직접 적는다.
+        var result = currentMode === 'countdown' ? lastResult.time : '';
+        var url = '/log/?t=' + encodeURIComponent(title) + (result ? '&r=' + encodeURIComponent(result) : '');
+        logLink.href = window.I18N && I18N.url ? I18N.url(url) : url;
+        logLink.hidden = false;
+    };
+    hideLogLink = function () { if (logLink) logLink.hidden = true; };
 });

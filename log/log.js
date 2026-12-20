@@ -212,6 +212,7 @@
         save();
         if (window.haptic) window.haptic(20);
         showToast(tr(editingId ? '기록을 고쳤습니다.' : '기록을 추가했습니다.'));
+        offerPr(entry);
         resetForm();
         renderAll();
     });
@@ -273,6 +274,39 @@
         });
     });
 
+    // ---------- My PR 과 잇기 ----------
+    // 일지에 적은 운동이 My PR 종목이면, 그 기록으로 My PR 도 바꿀지 묻는다.
+    var prNames = {};
+    if (window.BENCHMARKS) {
+        BENCHMARKS.forEach(function (category) {
+            category.items.forEach(function (name) { prNames[name.toLowerCase().replace(/[^a-z0-9]/g, '')] = name; });
+        });
+    }
+
+    function offerPr(entry) {
+        if (!entry.r) return;
+        var key = entry.t.toLowerCase().replace(/[^a-z0-9]/g, '');
+        // "Back Squat" 처럼 1RM 을 빼고 적어도 찾아 준다
+        var name = prNames[key] || prNames['1rm' + key];
+        if (!name) return;
+        var stats = {};
+        try { stats = JSON.parse(localStorage.getItem('benchmark-stats')) || {}; } catch (e) { stats = {}; }
+        if (stats[name] === entry.r) return;
+        var question = stats[name]
+            ? tr('My PR 의 기록도 바꿀까요?') + '\n' + name + ': ' + stats[name] + ' → ' + entry.r
+            : tr('My PR 에도 기록할까요?') + '\n' + name + ': ' + entry.r;
+        if (!confirm(question)) return;
+        stats[name] = entry.r;
+        var history = {};
+        try { history = JSON.parse(localStorage.getItem('benchmark-history')) || {}; } catch (e) { history = {}; }
+        (history[name] || (history[name] = [])).push({ v: entry.r, t: Date.now() });
+        try {
+            localStorage.setItem('benchmark-stats', JSON.stringify(stats));
+            localStorage.setItem('benchmark-history', JSON.stringify(history));
+            showToast(tr('My PR 에 반영했습니다.'));
+        } catch (e) { /* 저장 실패는 무시 */ }
+    }
+
     // 제목 자동완성: 이전에 쓴 제목 + 대표 WOD 이름
     var names = {};
     entries.forEach(function (e) { names[e.t] = true; });
@@ -281,4 +315,14 @@
     document.getElementById('log-titles').innerHTML = Object.keys(names).map(function (n) { return '<option value="' + escapeHtml(n) + '">'; }).join('');
 
     renderAll();
+
+    // 타이머·워크아웃 페이지에서 넘어온 값(?t=Fran&r=4:32)을 오늘 날짜의 입력 칸에 채운다
+    var incoming = new URLSearchParams(location.search);
+    if (incoming.get('t')) {
+        titleInput.value = incoming.get('t').slice(0, 80);
+        if (incoming.get('r')) resultInput.value = incoming.get('r').slice(0, 60);
+        history.replaceState(null, '', location.pathname);
+        form.scrollIntoView({ block: 'center' });
+        (incoming.get('r') ? memoInput : resultInput).focus();
+    }
 })();
