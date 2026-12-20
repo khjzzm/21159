@@ -178,6 +178,11 @@
 - Service Worker 기반 오프라인 캐싱
 - 오프라인/온라인 상태 감지 및 알림
 
+### 📊 사용 통계
+- Google Analytics 이벤트로 어떤 도구가 쓰이는지 기록 (`js/fx.js` 의 `TRACKED` 표와 `window.track()`)
+- 보내는 것: 페이지 이름, 언어, 누른 버튼의 종류(예: `timer_start`, `tool_use`, `card_open`, `backup_export`). 입력한 값이나 기록 내용은 보내지 않음
+- GA4 의 "이벤트" 보고서에서 확인. 버튼을 새로 추가하면 `TRACKED` 에 한 줄 추가
+
 ### 🔄 새 버전 반영 (캐시)
 - HTML 은 서비스 워커가 항상 서버에 새로 확인 (GitHub Pages 의 10분 캐시를 건너뜀), 오프라인일 때만 저장본 사용
 - CSS/JS 는 `?v=<배포 시각>` 까지 같은 저장본만 사용 → 새 HTML 에는 항상 새 CSS/JS 가 붙음

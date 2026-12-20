@@ -256,7 +256,72 @@
         if (trigger) trigger.addEventListener('click', openPalette);
     }
 
+    // ---------- 사용 통계 (Google Analytics 이벤트) ----------
+    // 어떤 도구가 실제로 쓰이는지 보기 위한 것. 입력한 값이나 기록 내용은 보내지 않고,
+    // "어느 페이지에서 어떤 버튼을 눌렀는지"만 보낸다.
+    //   window.track('이벤트 이름', { 추가 정보 })
+    var pageName = ((window.I18N && I18N.basePath) || location.pathname).replace(/^\/|\/$/g, '') || 'home';
+    window.track = function (name, params) {
+        try {
+            if (typeof window.gtag !== 'function') return;
+            var data = { page: pageName, lang: (window.I18N && I18N.lang) || 'ko' };
+            if (params) Object.keys(params).forEach(function (key) { data[key] = params[key]; });
+            window.gtag('event', name, data);
+        } catch (e) { /* 통계 실패는 무시 */ }
+    };
+
+    // [선택자, 이벤트 이름, 추가 정보를 만드는 함수]
+    var TRACKED = [
+        ['.calculate-btn', 'tool_calculate', function (el) { return { item: el.getAttribute('data-exercise') || '' }; }],
+        ['#calc-btn', 'percentile_check'],
+        ['#startBtn', 'timer_start', function () { var m = document.querySelector('.mode-btn.active'); return { mode: m ? m.getAttribute('data-mode') : '' }; }],
+        ['#timerLog', 'timer_to_log'],
+        ['#log-submit', 'log_add'],
+        ['.card-btn, #sc-card, #timerCard, #log-card, #my-card, #result-card', 'card_open'],
+        ['.sc-overlay [data-act]', 'card_action', function (el) { return { action: el.getAttribute('data-act') }; }],
+        ['#my-export', 'backup_export'],
+        ['#my-share', 'backup_share'],
+        ['#my-transfer', 'backup_transfer'],
+        ['#my-import', 'backup_import'],
+        ['#paletteToggle', 'palette_open'],
+        ['.lang-option', 'lang_change', function (el) { return { to: el.getAttribute('data-lang-code') || '' }; }],
+        ['#themeToggle', 'theme_toggle'],
+        ['#btn-reroll', 'random_wod_reroll'],
+        ['.wod-actions a, .random-wod-links a', 'wod_action', function (el) { return { target: (el.getAttribute('href') || '').replace(/^\/(en|ja|zh)(?=\/)/, '').split('?')[0] }; }],
+        ['#season-ics', 'season_calendar'],
+        ['.bm-tab', 'pr_tab', function (el) { return { category: el.getAttribute('data-category') || '' }; }],
+        ['.hero-recent a, #my-quick a', 'shortcut_click', function (el) { return { target: (el.getAttribute('href') || '').replace(/^\/(en|ja|zh)(?=\/)/, '') }; }]
+    ];
+
+    function initTracking() {
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest) return;
+            for (var i = 0; i < TRACKED.length; i++) {
+                var el = e.target.closest(TRACKED[i][0]);
+                if (el) { window.track(TRACKED[i][1], TRACKED[i][2] ? TRACKED[i][2](el) : null); return; }
+            }
+        }, true);
+
+        // 페이지에서 처음 값을 입력했을 때 한 번: 그 도구를 "실제로 썼다"는 표시
+        var used = false;
+        document.addEventListener('input', function (e) {
+            if (used || !e.target.closest || !e.target.closest('main')) return;
+            used = true;
+            window.track('tool_use');
+        }, true);
+
+        // 홈 화면에 설치해서 연 경우 (세션당 한 번)
+        try {
+            var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+            if (standalone && !sessionStorage.getItem('pwa-launch')) {
+                sessionStorage.setItem('pwa-launch', '1');
+                window.track('pwa_launch');
+            }
+        } catch (e) { /* 무시 */ }
+    }
+
     function init() {
+        initTracking();
         initRoll();
         initSpotlight();
         initScramble();

@@ -174,6 +174,13 @@ const CHECKS = [
         const text = await saved.text();
         const events = await (await fetch('/open-percentile/data/events.json')).json();
         return /BEGIN:VCALENDAR/.test(text) && (text.match(/BEGIN:VEVENT/g) || []).length >= 5 && /DTSTART;VALUE=DATE:2027/.test(text) && !!events['2026']['1'].desc || text.slice(0, 200);` },
+    { name: '통계: 버튼과 첫 입력이 이벤트로 기록된다', path: '/timer/', run: `
+        const sent = [];
+        window.gtag = (kind, name, data) => { if (kind === 'event') sent.push(name + ':' + (data.mode || data.page)); };
+        set($('#countdownMinutes'), '10');
+        $('#startBtn').click();
+        $('#resetBtn').click();
+        return sent.includes('tool_use:timer') && sent.includes('timer_start:countdown') || JSON.stringify(sent);` },
     { name: 'wod 개별 페이지: 내용과 연결 버튼', path: '/wod/murph/', run: `
         const actions = $$('.wod-actions a').map(a => a.getAttribute('href'));
         return $('h1').textContent === 'Murph' && /1-mile run/.test($('.wod-text').textContent) && actions.length === 3 && actions[0].indexOf('/timer/?mode=') === 0 && $$('.wod-links a').length >= 4 || JSON.stringify(actions);` },
