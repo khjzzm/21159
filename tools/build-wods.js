@@ -221,7 +221,7 @@ function page(wod, all, fr) {
 ${textHtml(wod.text)}
                     </div>${wod.rx ? `\n                    <p class="wod-rx"><strong>Rx</strong> <span data-no-i18n>${esc(wod.rx)}</span></p>` : ''}
                     <div class="wod-actions">
-                        <a class="btn btn-primary" href="/timer/?${timerQuery(wod).replace(/&/g, '&amp;')}&amp;name=${q}">타이머로 시작</a>
+                        <a class="btn btn-primary" href="/timer/?${timerQuery(wod).replace(/&/g, '&amp;')}&amp;name=${q}&amp;wod=${wod.slug}">타이머로 시작</a>
                         <a class="btn btn-secondary" href="/log/?t=${q}">운동 일지에 기록</a>${wod.kind === 'open' ? `\n                        <a class="btn btn-secondary" href="/open-percentile/">내 순위 확인</a>` : `\n                        <a class="btn btn-secondary" href="/benchmark/?q=${q}">My PR에 기록</a>`}
                     </div>
                 </section>${levelTable(wod)}${wod.story ? `

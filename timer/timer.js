@@ -971,6 +971,74 @@ document.addEventListener('DOMContentLoaded', function() {
         wodEl.hidden = false;
     }
 
+    // ---------- 워크아웃 내용을 타이머 옆에 보여 준다 ----------
+    // ?wod=<주소> 면 /wod/<주소>/ 페이지에서 본문을 읽어 오고, ?wod=session 이면 Random WOD 가 맡겨 둔 내용을 쓴다.
+    function showWorkout(text, rx) {
+        var panel = document.getElementById('timerWorkout');
+        var lines = String(text || '').split('\n').map(function (l) { return l.trim(); }).filter(Boolean).slice(0, 40);
+        if (!panel || !lines.length) return;
+        var list = document.getElementById('twLines');
+        list.innerHTML = '';
+        lines.forEach(function (line) {
+            var item = document.createElement('li');
+            // "For time:", "3 rounds of:" 같은 줄은 소제목, 그 밖은 누르면 완료 표시가 되는 동작 줄
+            if (/:$/.test(line) || /^(for time|amrap|then|rest|time cap)/i.test(line)) {
+                item.className = 'tw-title';
+                item.textContent = line;
+            } else {
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                var qty = line.match(/^(\d[\d,.\-–/]*(?:\s?(?:m|ft|cal|lb|kg))?)\s+(.*)$/i);
+                if (qty) {
+                    var num = document.createElement('b');
+                    num.textContent = qty[1];
+                    btn.appendChild(num);
+                    btn.appendChild(document.createTextNode(' ' + qty[2]));
+                } else {
+                    btn.textContent = line;
+                }
+                item.appendChild(btn);
+            }
+            list.appendChild(item);
+        });
+        // 맨몸 워크아웃은 Rx 가 "♂ — ♀ —" 로 비어 있다. 숫자가 있을 때만 보여 준다.
+        document.getElementById('twRx').textContent = /\d/.test(rx || '') ? rx : '';
+        panel.hidden = false;
+        document.querySelector('.timer-display').classList.add('has-workout');
+    }
+
+    var workoutPanel = document.getElementById('timerWorkout');
+    if (workoutPanel) {
+        // 동작 줄을 누르면 끝낸 표시 (라운드를 세는 용도). 리셋하면 지운다.
+        workoutPanel.addEventListener('click', function (e) {
+            var btn = e.target.closest('.tw-lines button');
+            if (btn) btn.parentNode.classList.toggle('is-done');
+        });
+        resetBtn.addEventListener('click', function () {
+            workoutPanel.querySelectorAll('.is-done').forEach(function (li) { li.classList.remove('is-done'); });
+        });
+    }
+
+    var wodSlug = params.get('wod') || '';
+    if (wodSlug === 'session') {
+        try {
+            var kept = JSON.parse(sessionStorage.getItem('timer-wod'));
+            if (kept && kept.text) showWorkout(kept.text, '');
+        } catch (e) { /* 맡겨 둔 내용이 없으면 이름만 보여 준다 */ }
+    } else if (/^[a-z0-9-]+$/.test(wodSlug)) {
+        fetch('/wod/' + wodSlug + '/').then(function (res) { return res.ok ? res.text() : ''; }).then(function (html) {
+            if (!html) return;
+            var doc = new DOMParser().parseFromString(html, 'text/html');
+            var body = doc.querySelector('.wod-text');
+            if (!body) return;
+            // <br> 과 문단을 줄바꿈으로 바꿔 글자만 꺼낸다
+            body.querySelectorAll('br').forEach(function (br) { br.replaceWith('\n'); });
+            var text = [].map.call(body.querySelectorAll('p'), function (p) { return p.textContent; }).join('\n');
+            var rx = doc.querySelector('.wod-rx span');
+            showWorkout(text, rx ? rx.textContent.trim() : '');
+        }).catch(function () { /* 오프라인이면 이름만 보여 준다 */ });
+    }
+
     // 끝난(또는 멈춘) 기록을 운동 일지로 넘긴다
     var logLink = document.getElementById('timerLog');
     showLogLink = function () {

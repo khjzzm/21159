@@ -130,6 +130,12 @@ const CHECKS = [
     { name: '흐름: 워크아웃 → 타이머 설정이 채워진다', path: '/timer/?mode=amrap&min=20&name=Cindy', run: `
         const active = $('.mode-btn.active').dataset.mode;
         return active === 'amrap' && $('#amrapMinutes').value === '20' && $('#timerWod').textContent === 'Cindy' && $('#timeDisplay').textContent === '20:00' || active + ' ' + $('#amrapMinutes').value + ' ' + $('#timeDisplay').textContent;` },
+    { name: '흐름: 타이머에 워크아웃 내용이 나온다', path: '/timer/?mode=amrap&min=20&name=Cindy&wod=cindy', run: `
+        for (let i = 0; i < 20 && $('#timerWorkout').hidden; i++) await wait(150);
+        const lines = $$('#twLines button');
+        if (lines.length !== 3) return '줄 수 ' + lines.length;
+        lines[0].click();
+        return /pull-ups/i.test(lines[0].textContent) && lines[0].parentNode.classList.contains('is-done') && $('.timer-display').classList.contains('has-workout') || lines[0].textContent;` },
     { name: '흐름: 타이머 → 일지 → My PR', path: '/log/?t=Fran&r=4:32', run: `
         window.confirm = () => true;
         if ($('#log-title').value !== 'Fran' || $('#log-result').value !== '4:32') return '입력 칸이 채워지지 않음';

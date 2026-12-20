@@ -532,3 +532,142 @@ body:has(.timer-display.danger)::before {
 
 .timer-wod[hidden] { display: none; }
 .timer-controls a.btn { text-decoration: none; }
+
+/* =========================
+   워크아웃 내용 패널 (워크아웃 페이지에서 넘어왔을 때)
+   넓은 화면: 시계 왼쪽, 워크아웃 오른쪽. 좁은 화면: 시계 아래.
+========================= */
+.timer-workout {
+    position: relative;
+    text-align: left;
+    padding: 18px 20px;
+    border: 1px solid var(--border-light);
+    border-left: 3px solid var(--accent-primary);
+    border-radius: 14px;
+    background: rgba(var(--fg-rgb), 0.03);
+}
+
+.timer-workout[hidden] { display: none; }
+
+.tw-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.tw-kicker {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+}
+
+.tw-rx {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-tertiary);
+    text-align: right;
+}
+
+.tw-lines {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    max-height: min(46vh, 420px);
+    overflow-y: auto;
+}
+
+.tw-lines li + li { border-top: 1px solid var(--line-soft); }
+
+.tw-title {
+    padding: 9px 0 7px;
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+.tw-lines button {
+    display: block;
+    width: 100%;
+    padding: 9px 0;
+    border: none;
+    background: none;
+    font: inherit;
+    font-size: 17px;
+    line-height: 1.35;
+    text-align: left;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.tw-lines button b {
+    display: inline-block;
+    min-width: 2.2em;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--accent-text);
+}
+
+.tw-lines .is-done button {
+    opacity: 0.35;
+    text-decoration: line-through;
+}
+
+.timer-display.has-workout { text-align: center; }
+.timer-display.has-workout .timer-workout { margin-top: 20px; }
+
+@media (min-width: 900px) {
+    .timer-display.has-workout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+        grid-template-areas: 'main workout' 'round workout';
+        gap: 0 28px;
+        align-items: center;
+        padding: 32px 28px;
+    }
+
+    .timer-display.has-workout .timer-main { grid-area: main; margin-bottom: 0; }
+    .timer-display.has-workout .round-info { grid-area: round; }
+    .timer-display.has-workout .timer-workout { grid-area: workout; margin-top: 0; align-self: stretch; }
+    .timer-display.has-workout .time-display { font-size: clamp(4rem, 11vw, 9rem); }
+}
+
+/* 전체 화면: 시계 아래에 넓게 */
+.timer-display:fullscreen .timer-workout { width: min(90vw, 760px); margin-top: 3vh; }
+.timer-display:fullscreen.has-workout { display: flex; }
+.timer-display:fullscreen .tw-lines { max-height: 30vh; }
+.timer-display:fullscreen .tw-lines button { font-size: clamp(16px, 2.2vh, 22px); }
+
+/* 휴대폰 가로 모드: 시계 왼쪽, 워크아웃 오른쪽 */
+@media (max-width: 1024px) and (orientation: landscape) {
+    .timer-display.has-workout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        grid-template-areas: 'main workout' 'round workout';
+        gap: 0 16px;
+        align-content: center;
+    }
+
+    .timer-display.has-workout .timer-main { grid-area: main; }
+    .timer-display.has-workout .round-info { grid-area: round; }
+    .timer-display.has-workout .timer-workout { grid-area: workout; margin: 0; padding: 12px 14px; }
+    .timer-display.has-workout .time-display { font-size: clamp(2.5rem, 13vw, 7rem); }
+    .timer-display.has-workout .tw-lines { max-height: 68vh; }
+    .timer-display.has-workout .tw-lines button { font-size: 14px; padding: 6px 0; }
+    .timer-display.has-workout .tw-lines button b { font-size: 17px; }
+}
+
+/* 모드가 5개라 좁은 화면에서는 칸을 고르게 나눠 잘리지 않게 한다 */
+@media (max-width: 520px) {
+    .timer-mode-selector { display: flex; width: 100%; }
+    .timer-mode-selector .mode-btn { flex: 1 1 0; min-width: 0; padding-left: 4px; padding-right: 4px; font-size: 14px; letter-spacing: 0; }
+}

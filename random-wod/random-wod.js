@@ -52,7 +52,8 @@ document.addEventListener('DOMContentLoaded', function () {
             var query = amrap ? 'mode=amrap&min=' + amrap[1] : 'mode=countdown' + (cap ? '&min=' + cap[1] : '');
             var L = (window.I18N && I18N.url) || function (p) { return p; };
             var name = encodeURIComponent(wod.title);
-            links.innerHTML = '<a class="btn btn-primary" href="' + L('/timer/?' + query + '&name=' + name) + '">' + t('타이머로 시작') + '</a>' +
+            try { sessionStorage.setItem('timer-wod', JSON.stringify({ text: workoutText })); } catch (e) { /* 무시 */ }
+            links.innerHTML = '<a class="btn btn-primary" href="' + L('/timer/?' + query + '&name=' + name + '&wod=session') + '">' + t('타이머로 시작') + '</a>' +
                 '<a class="btn btn-secondary" href="' + L('/log/?t=' + name) + '">' + t('운동 일지에 기록') + '</a>';
         }
 
