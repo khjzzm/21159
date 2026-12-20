@@ -28,6 +28,13 @@
         }
     };
 
+    // Open Workouts 페이지의 카드에서 자동으로 뽑은 요약 (tools/build-wods.js → data/events.json)
+    var generatedEvents = {};
+    fetch('/open-percentile/data/events.json').then(function (res) { return res.ok ? res.json() : {}; }).then(function (json) {
+        generatedEvents = json || {};
+        updateEventInfo();
+    }).catch(function () { /* 없어도 설명만 빠질 뿐이다 */ });
+
     var yearBtns = document.querySelectorAll('.pct-year');
     var divisionBtns = document.querySelectorAll('.pct-div');
     var eventBtns = document.querySelectorAll('.pct-event');
@@ -78,7 +85,8 @@
     // =====================
     function updateEventInfo() {
         var year = currentYear;
-        var data = EVENTS[year] && EVENTS[year][currentEvent];
+        // 손으로 다듬어 둔 설명이 우선, 없으면 Open Workouts 카드에서 뽑은 요약(events.json)
+        var data = (EVENTS[year] && EVENTS[year][currentEvent]) || (generatedEvents[year] && generatedEvents[year][currentEvent]);
         if (!data) {
             eventInfoEl.innerHTML = '';
             return;

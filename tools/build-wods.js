@@ -287,6 +287,36 @@ ${list.map(w => `                        <a class="plain-link" href="/wod/${w.sl
     return head + main + fr.tail.replace('</body>', filter + '</body>');
 }
 
+// Open Percentile 이 이벤트 설명으로 쓰는 요약: { 연도: { 이벤트: { type, cap, desc, rx } } }
+// Open Workouts 페이지에 카드를 추가하면 여기도 따라 생긴다 (27.1 을 두 군데에 따로 적지 않아도 된다).
+function writeOpenEvents(all) {
+    const events = {};
+    for (const wod of all.filter(w => w.kind === 'open')) {
+        const m = wod.number.match(/^(\d{2})\.(\d)$/);      // 23.2A 같은 변형은 리더보드 이벤트가 아니다
+        if (!m) continue;
+        const lines = wod.text.split('\n').map(l => l.trim()).filter(Boolean);
+        const cap = (wod.text.match(/time cap:?\s*(\d+)\s*min/i) || [])[1];
+        // 동작 이름만 추린다: 앞의 수량·단위를 떼고, 같은 동작은 한 번만
+        const moves = [];
+        for (const line of lines) {
+            if (/^(for time|amrap|time cap|♀|♂|then|rest|complete|as many|\*|prior to|post|if you|begin|every|in \d|\d+ rounds?|rounds? |round \d)/i.test(line) || /:$/.test(line)) continue;
+            // "80-foot dumbbell lunge" → "dumbbell lunge", "20 wall-ball shots" → "wall-ball shots" (단위만 떼고 이름의 하이픈은 둔다)
+            let name = line.replace(/^[\d,.–/ ]+-?(?:(?:foot|feet|ft|meters?|m|calories?|cal|lb|kg|inch|reps?|rounds? of)\b)?\s*/i, '').replace(/\s*\(.*$/, '').replace(/,.*$/, '').trim();
+            if (!name || name.length > 40 || /\d{2,}/.test(name)) continue;
+            name = name.charAt(0).toUpperCase() + name.slice(1);
+            const key = name.toLowerCase().replace(/s$/, '');
+            if (!moves.some(x => x.toLowerCase().replace(/s$/, '') === key)) moves.push(name);
+        }
+        const rx = lines.filter(l => /^[♀♂]/.test(l)).map(l => l.replace(/\s+/g, ' ')).join('  ');
+        const year = 2000 + Number(m[1]);
+        (events[year] || (events[year] = {}))[m[2]] = {
+            type: wod.type, cap: cap ? cap + ' min' : null,
+            desc: moves.slice(0, 4).join(' + ') || wod.summary.slice(0, 80), rx: rx.length > 90 ? rx.slice(0, 87) + '…' : rx
+        };
+    }
+    fs.writeFileSync(path.join(ROOT, 'open-percentile', 'data', 'events.json'), JSON.stringify(events));
+}
+
 function build() {
     const all = collect();
     const fr = frame();
@@ -298,6 +328,8 @@ function build() {
         fs.mkdirSync(path.join(dir, wod.slug), { recursive: true });
         fs.writeFileSync(path.join(dir, wod.slug, 'index.html'), page(wod, all, fr));
     }
+    writeOpenEvents(all);
+
     // 목록 페이지가 개별 페이지로 연결할 때 쓰는 이름 → 주소 표
     const map = {};
     for (const wod of all) map[wod.kind === 'open' ? wod.number : wod.name] = wod.slug;

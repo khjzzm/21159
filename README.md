@@ -104,6 +104,12 @@
 - WOD Pace: For Time 목표 시간과 렙 구성으로 세트별 통과 시간, AMRAP 목표 라운드로 라운드당 시간
 - HYROX Pace: 목표 완주 시간과 스테이션 예상 시간으로 필요한 러닝 페이스와 16개 구간 통과 시간
 
+### 🆕 새 오픈 워크아웃이 발표되면 (예: 27.1)
+1. `crossfit-wod/index.html` 에 그 해의 `.workout-year` 묶음과 `.workout-card` 를 추가 (기존 카드를 복사해 내용만 교체)
+2. `node tools/bump-version.js` 실행 → 개별 페이지(`/wod/open-27-1/`), 통계, Open Percentile 의 이벤트 설명(`open-percentile/data/events.json`)이 함께 갱신됨
+3. 리더보드 데이터는 GitHub Actions 가 매일 받아 오고, Open Percentile 의 연도 버튼은 데이터가 생기면 자동으로 추가됨
+- 이벤트 설명을 더 다듬고 싶으면 `open-percentile/percentile.js` 의 `EVENTS` 에 직접 적은 것이 우선 적용됨
+
 ### 📅 2027 시즌 일정
 - Open Workouts 상단에 오픈 등록·발표·제출 마감·쿼터파이널·게임즈 일정과 다음 일정까지 남은 날짜
 - 일정은 `crossfit-wod/open.js`의 `SEASON` 배열 (UTC 시각, 기기 시간대로 표시)

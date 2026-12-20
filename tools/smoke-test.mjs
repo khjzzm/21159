@@ -165,6 +165,15 @@ const CHECKS = [
     { name: '홈: My Page 오늘 요약', path: '/my/', run: `
         const links = $$('#my-quick a').length;
         return links === 6 && $('#my-date').textContent.length > 3 && $('#my-streak').textContent === '0' || links + ' ' + $('#my-date').textContent;` },
+    { name: 'open: 시즌 일정 캘린더 파일과 이벤트 요약', path: '/crossfit-wod/', run: `
+        let saved = null;
+        const original = URL.createObjectURL;
+        URL.createObjectURL = blob => { saved = blob; return original(blob); };
+        $('#season-ics').click();
+        if (!saved) return '캘린더 파일이 만들어지지 않음';
+        const text = await saved.text();
+        const events = await (await fetch('/open-percentile/data/events.json')).json();
+        return /BEGIN:VCALENDAR/.test(text) && (text.match(/BEGIN:VEVENT/g) || []).length >= 5 && /DTSTART;VALUE=DATE:2027/.test(text) && !!events['2026']['1'].desc || text.slice(0, 200);` },
     { name: 'wod 개별 페이지: 내용과 연결 버튼', path: '/wod/murph/', run: `
         const actions = $$('.wod-actions a').map(a => a.getAttribute('href'));
         return $('h1').textContent === 'Murph' && /1-mile run/.test($('.wod-text').textContent) && actions.length === 3 && actions[0].indexOf('/timer/?mode=') === 0 && $$('.wod-links a').length >= 4 || JSON.stringify(actions);` },

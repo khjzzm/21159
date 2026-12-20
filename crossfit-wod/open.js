@@ -594,6 +594,38 @@ document.addEventListener('DOMContentLoaded', function() {
     }).join('');
     list.innerHTML = html;
 
+    // 일정 전체를 캘린더 파일(.ics)로 내려받는다. 휴대폰에서 열면 기본 캘린더 앱에 추가된다.
+    var icsBtn = document.getElementById('season-ics');
+    if (icsBtn) icsBtn.addEventListener('click', function () {
+        var tr = window.t || function (s) { return s; };
+        function p2(n) { return n < 10 ? '0' + n : String(n); }
+        function utc(d) { return d.getUTCFullYear() + p2(d.getUTCMonth() + 1) + p2(d.getUTCDate()) + 'T' + p2(d.getUTCHours()) + p2(d.getUTCMinutes()) + '00Z'; }
+        function day(d) { return d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()); }
+        var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//21-15-9//CrossFit Season//KO', 'CALSCALE:GREGORIAN'];
+        SEASON.forEach(function (ev, i) {
+            lines.push('BEGIN:VEVENT', 'UID:season-2027-' + i + '@21-15-9.com', 'DTSTAMP:' + utc(new Date()));
+            if (ev.time) {
+                var start = new Date(ev.time);
+                lines.push('DTSTART:' + utc(start), 'DTEND:' + utc(new Date(start.getTime() + 3600000)));
+            } else {
+                // 종일 일정: 끝 날짜는 "다음 날"로 적는 것이 규칙이다
+                var last = localDate(ev.end || ev.date);
+                last.setDate(last.getDate() + 1);
+                lines.push('DTSTART;VALUE=DATE:' + day(localDate(ev.date)), 'DTEND;VALUE=DATE:' + day(last));
+            }
+            lines.push('SUMMARY:CrossFit · ' + String(tr(ev.name)).replace(/([,;])/g, '\\$1'), 'URL:https://games.crossfit.com/', 'END:VEVENT');
+        });
+        lines.push('END:VCALENDAR');
+        var blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+        var link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = 'crossfit-2027-season.ics';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(function () { URL.revokeObjectURL(link.href); }, 1000);
+    });
+
     var nextEl = document.getElementById('season-next');
     if (nextIndex === -1) { nextEl.textContent = ''; return; }
     var next = SEASON[nextIndex];

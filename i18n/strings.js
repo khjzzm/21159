@@ -883,4 +883,8 @@ rows.push(
     ["바로가기","Shortcuts","ショートカット","快捷入口"]
 );
 
+rows.push(
+    ["캘린더에 추가","Add to calendar","カレンダーに追加","添加到日历"]
+);
+
 module.exports = rows;
