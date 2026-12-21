@@ -117,6 +117,21 @@ const CHECKS = [
         const click = new MouseEvent('click', { bubbles: true, cancelable: true });
         trigger.dispatchEvent(click);
         return click.defaultPrevented && $('.nav-mega-wrapper').classList.contains('is-open') || '열리지 않음';` },
+    { name: '명령 팔레트: 워크아웃 이름 검색', path: '/percent/', run: `
+        window.openPalette();
+        const input = $('.cmdk-overlay input');
+        for (let i = 0; i < 30 && !window.WOD_SLUGS; i++) await wait(100);
+        set(input, 'murph');
+        const murph = $$('.cmdk-item').map(e => e.textContent).join('|');
+        set(input, '26.1');
+        const open = $$('.cmdk-item').map(e => e.textContent).join('|');
+        return /MurphWOD/.test(murph) && /Open 26\\.1WOD/.test(open) || murph + ' // ' + open;` },
+    { name: '오류 수집: 스크립트 오류가 이벤트로 남는다', path: '/percent/', run: `
+        const sent = [];
+        window.gtag = (kind, name, data) => { if (kind === 'event') sent.push(name + ':' + data.message); };
+        window.dispatchEvent(new ErrorEvent('error', { message: 'Uncaught TypeError: smoke', filename: location.origin + '/js/x.js?v=1', lineno: 7 }));
+        window.dispatchEvent(new ErrorEvent('error', { message: 'Script error.' }));
+        return sent.length === 1 && sent[0] === 'js_error:Uncaught TypeError: smoke' || JSON.stringify(sent);` },
     { name: '명령 팔레트: 한글 검색', path: '/percent/', run: `
         window.openPalette();
         const input = $('.cmdk-overlay input');

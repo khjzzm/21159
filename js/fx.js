@@ -179,6 +179,29 @@
         return items;
     }
 
+    // 워크아웃 이름 → 주소 표 (js/wod-links.js). 이미 불러온 페이지(Hero·The Girls·Open 목록)에서는 그대로 쓴다.
+    var wodNames = null;
+    var wodLoading = false;
+    function loadWodNames(done) {
+        function build() {
+            var map = window.WOD_SLUGS || {};
+            wodNames = Object.keys(map).map(function (name) {
+                // Open 은 번호(26.1)로 들어 있다
+                var label = /^\d{2}\.\d/.test(name) ? 'Open ' + name : name;
+                return { name: label, slug: map[name], key: label.toLowerCase().replace(/[^a-z0-9.]/g, '') };
+            });
+            done();
+        }
+        if (wodNames) return;
+        if (window.WOD_SLUGS) { build(); return; }
+        if (wodLoading) return;
+        wodLoading = true;
+        var script = document.createElement('script');
+        script.src = '/js/wod-links.js';
+        script.onload = build;
+        document.head.appendChild(script);
+    }
+
     function closePalette() {
         if (!palette) return;
         palette.overlay.remove();
@@ -205,9 +228,20 @@
         var active = 0;
         var shown = items;
 
+        // 워크아웃 이름 표(341개)는 팔레트를 처음 열 때 한 번만 받아 온다
+        loadWodNames(function () { render(); });
+
         function render() {
             var q = input.value.trim().toLowerCase();
             shown = q ? items.filter(function (it) { return q.split(/\s+/).every(function (word) { return it.search.indexOf(word) !== -1; }); }) : items;
+            // 두 글자 이상 치면 워크아웃도 함께 찾는다 (앞에서부터 맞는 것 우선, 최대 8개)
+            if (q.length >= 2 && wodNames) {
+                var plain = q.replace(/[^a-z0-9.]/g, '');
+                var hits = wodNames.filter(function (w) { return plain && w.key.indexOf(plain) !== -1; })
+                    .sort(function (a, b) { return (a.key.indexOf(plain) - b.key.indexOf(plain)) || (a.key.length - b.key.length); })
+                    .slice(0, 8);
+                shown = shown.concat(hits.map(function (w) { return { label: w.name, group: 'WOD', href: '/wod/' + w.slug + '/' }; }));
+            }
             active = Math.min(active, Math.max(0, shown.length - 1));
             list.innerHTML = shown.length
                 ? shown.map(function (it, i) {
@@ -293,7 +327,29 @@
         ['.hero-recent a, #my-quick a', 'shortcut_click', function (el) { return { target: (el.getAttribute('href') || '').replace(/^\/(en|ja|zh)(?=\/)/, '') }; }]
     ];
 
+    // 실제 사용자 기기에서 난 스크립트 오류를 통계로 남긴다 (어느 페이지·어느 파일·무슨 오류인지).
+    // 개인 정보는 없고, 한 페이지에서 최대 3건만 보낸다. 광고 등 다른 사이트 스크립트의 오류는 내용을 알 수 없어 뺀다.
+    function initErrorReport() {
+        var sent = 0;
+        function report(message, source) {
+            if (sent >= 3) return;
+            message = String(message || '').slice(0, 120);
+            if (!message || message === 'Script error.') return;
+            sent++;
+            window.track('js_error', { message: message, source: String(source || '').replace(location.origin, '').replace(/\?v=\d+/, '').slice(0, 80) });
+        }
+        window.addEventListener('error', function (e) {
+            // 이미지·스크립트 로딩 실패가 아니라 실행 중 오류만
+            if (e && e.message) report(e.message, (e.filename || '') + ':' + (e.lineno || 0));
+        });
+        window.addEventListener('unhandledrejection', function (e) {
+            var reason = e && e.reason;
+            report(reason && reason.message ? reason.message : reason, 'promise');
+        });
+    }
+
     function initTracking() {
+        initErrorReport();
         document.addEventListener('click', function (e) {
             if (!e.target.closest) return;
             for (var i = 0; i < TRACKED.length; i++) {
