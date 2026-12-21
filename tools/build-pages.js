@@ -288,32 +288,64 @@ function buildPage(source, lang, page, pages, misses) {
 }
 
 // ---------- 사이트맵 ----------
+// 페이지가 마지막으로 바뀐 날짜: 그 페이지를 이루는 원본 파일의 마지막 커밋 날짜를 쓴다.
+// (검색 엔진은 lastmod 가 실제와 맞을 때만 다시 읽으러 오는 신호로 쓴다. 배포할 때마다 오늘 날짜를 찍으면 무시당한다.)
+// git 기록을 볼 수 없으면(얕은 복제 등) 오늘 날짜로 대신한다.
+const { execFileSync } = require('child_process');
+const dateCache = new Map();
+function lastChanged(paths) {
+    const key = paths.join('|');
+    if (dateCache.has(key)) return dateCache.get(key);
+    let date = '';
+    try {
+        const git = args => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 });
+        // 예전에는 배포할 때마다 모든 HTML 의 ?v= 값만 바꾸는 커밋이 있었다. 그런 커밋은 내용 변경이 아니므로 건너뛴다.
+        // 최근 커밋부터 보며, ?v= · canonical · hreflang 이 아닌 줄이 바뀐 첫 커밋의 날짜를 쓴다.
+        const commits = git(['log', '-25', '--format=%H %cs', '--', ...paths]).trim().split('\n').filter(Boolean);
+        for (const line of commits) {
+            const [hash, day] = line.split(' ');
+            const diff = git(['show', '--format=', '-U0', hash, '--', ...paths]);
+            const real = diff.split('\n').some(l => /^[+-](?![+-])/.test(l) && l.length > 1 && !/\?v=\d+|rel="canonical"|hreflang|og:url/.test(l));
+            if (real) { date = day; break; }
+        }
+        if (!date && commits.length) date = commits[commits.length - 1].split(' ')[1];
+    } catch (e) { date = ''; }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) date = new Date().toISOString().slice(0, 10);
+    dateCache.set(key, date);
+    return date;
+}
+
+// 페이지 → 그 내용을 결정하는 원본 파일들
+const WOD_SOURCES = ['hero-wod/hero_data.js', 'the-girls/the-girls.js', 'crossfit-wod/index.html', 'tools/build-wods.js', 'tools/wod-notes.js', 'tools/wod-movements.js'];
+function sourcesOf(page) {
+    if (page === '') return ['index.html', 'css/index.css', 'js/landing.js'];
+    if (page === 'wod' || page.startsWith('wod/') || page === 'movement' || page.startsWith('movement/')) return WOD_SOURCES;
+    return [page + '/'];
+}
+
+// 검색 엔진에 알려 주는 상대적 중요도 (참고값)
+const PRIORITY = { '': '1.0', 'privacy': '0.3', 'my': '0.4', 'plan': '0.6', 'log': '0.6' };
+const MAIN_TOOLS = ['weightlifting', 'nsca', 'convert', 'plates', 'timer', 'crossfit-wod', 'hero-wod', 'the-girls', 'wod', 'movement'];
+function priorityOf(page) {
+    if (PRIORITY[page] !== undefined) return PRIORITY[page];
+    if (page.includes('/')) return '0.5';
+    return MAIN_TOOLS.includes(page) ? '0.8' : '0.7';
+}
+
 function buildSitemap(pages) {
-    const file = path.join(ROOT, 'sitemap.xml');
-    const old = fs.readFileSync(file, 'utf8');
-    const meta = {};
-    for (const m of old.matchAll(/<url>\s*<loc>([^<]+)<\/loc>([\s\S]*?)<\/url>/g)) {
-        const rel = m[1].replace(SITE, '').replace(/^\/(en|ja|zh)(?=\/)/, '').replace(/^\/|\/$/g, '');
-        if (m[1].replace(SITE, '').match(/^\/(en|ja|zh)\//)) continue;
-        meta[rel] = {
-            lastmod: (m[2].match(/<lastmod>([^<]+)/) || [])[1],
-            changefreq: (m[2].match(/<changefreq>([^<]+)/) || [])[1] || 'monthly',
-            priority: (m[2].match(/<priority>([^<]+)/) || [])[1] || '0.7'
-        };
-    }
-    const today = new Date().toISOString().slice(0, 10);
     let out = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n';
     for (const page of pages) {
-        const info = meta[page] || { lastmod: today, changefreq: 'monthly', priority: page.includes('/') ? '0.5' : '0.7' };
+        const lastmod = lastChanged(sourcesOf(page));
+        const base = priorityOf(page);
         const alternates = ['ko', ...LANGS].map(l => `        <xhtml:link rel="alternate" hreflang="${HTML_LANG[l]}" href="${pageUrl(l, page)}"/>`).join('\n') +
             `\n        <xhtml:link rel="alternate" hreflang="x-default" href="${pageUrl('ko', page)}"/>`;
         for (const lang of ['ko', ...LANGS]) {
-            const priority = lang === 'ko' ? info.priority : (Math.max(0.1, Number(info.priority) - 0.1)).toFixed(1);
-            out += `    <url>\n        <loc>${pageUrl(lang, page)}</loc>\n        <lastmod>${info.lastmod || today}</lastmod>\n        <changefreq>${info.changefreq}</changefreq>\n        <priority>${priority}</priority>\n${alternates}\n    </url>\n`;
+            const priority = lang === 'ko' ? base : (Math.max(0.1, Number(base) - 0.1)).toFixed(1);
+            out += `    <url>\n        <loc>${pageUrl(lang, page)}</loc>\n        <lastmod>${lastmod}</lastmod>\n        <changefreq>monthly</changefreq>\n        <priority>${priority}</priority>\n${alternates}\n    </url>\n`;
         }
     }
     out += '</urlset>\n';
-    fs.writeFileSync(file, out);
+    fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), out);
 }
 
 // ---------- 실행 ----------

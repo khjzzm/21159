@@ -268,7 +268,7 @@ node tools/bump-version.js --check  # sw.js 프리캐시 누락만 검사
 
 - 푸시 전 자동 점검: `node tools/smoke-test.mjs` (페이지를 헤드리스 브라우저로 열어 탭·계산·저장·메뉴 등 핵심 동작 확인, 인자로 이름 일부를 주면 그 항목만). 기능을 추가하면 이 파일의 `CHECKS` 에 한 줄 추가. 푸시하면 GitHub Actions(`smoke.yml`)도 같은 점검을 돌림
 - 메뉴 항목 추가/변경: `js/nav.js`의 `MENU` 한 곳만 수정 (헤더 메가메뉴와 모바일 사이드바에 함께 반영)
-- 새 페이지 추가 시: `sw.js` 프리캐시 목록, `sitemap.xml`, `llms.txt`, `manifest.json`도 함께 갱신
+- 새 페이지 추가 시: `sw.js` 프리캐시 목록, `llms.txt`, `manifest.json`도 함께 갱신. `sitemap.xml` 은 빌드 때 자동 생성(수정일은 그 페이지 원본의 마지막 커밋 날짜)이라 손댈 필요 없음
 - OG 이미지/아이콘 PNG는 `assets/`의 SVG 원본을 래스터화한 것 (SVG 수정 시 PNG도 다시 생성)
 - 오픈 퍼센타일 데이터 갱신: `node tools/fetch-open-data.js [연도] [--events=1,2] [--resume]` (API 속도 제한 때문에 천천히 받음, 연도당 20분 안팎)
 - 번역본만 다시 만들기: `node tools/build-pages.js` (`--misses`로 사전에 없는 문구 확인)

@@ -53,6 +53,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+          # 사이트맵의 수정일을 커밋 기록에서 읽으므로 전체 기록을 받는다
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
