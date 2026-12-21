@@ -962,4 +962,11 @@ rows.push(
     ["크로스핏 동작별 워크아웃 모음 - 쓰러스터, 풀업, 머슬업, 더블 언더 등 동작을 고르면 그 동작이 들어간 Hero WOD, The Girls, 역대 오픈 워크아웃을 보여 줍니다.","CrossFit workouts by movement - pick thrusters, pull-ups, muscle-ups, double-unders and more to see the Hero WODs, The Girls and past Open workouts that include them.","CrossFit の種目別ワークアウト一覧 - スラスター、プルアップ、マッスルアップ、ダブルアンダーなどを選ぶと、その種目を含む Hero WOD、The Girls、歴代 Open のワークアウトを表示します。","按动作分类的 CrossFit 训练 - 选择火箭推、引体向上、双力臂、双摇等动作，查看包含该动作的 Hero WOD、The Girls 和历届 Open 训练。"]
 );
 
+// 워크아웃 설명
+rows.push(
+    ["어떻게 풀까","How to approach it","進め方","怎么做"],
+    ["스케일 방법","How to scale","スケールの方法","降阶方法"],
+    ["일반적인 가이드입니다. 무게와 동작은 자신의 수준과 몸 상태에 맞춰 조절하세요.","General guidance only. Adjust loads and movements to your own level and how you feel.","一般的な目安です。重量と種目は自分のレベルと体調に合わせて調整してください。","仅为一般性建议。请根据自身水平和身体状况调整重量与动作。"]
+);
+
 module.exports = rows;

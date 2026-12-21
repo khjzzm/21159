@@ -21,6 +21,7 @@ const path = require('path');
 const vm = require('vm');
 
 const MOVEMENTS = require('./wod-movements.js');
+const NOTES = require('./wod-notes.js');
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://21-15-9.com';
 const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8').replace(/\r\n/g, '\n');
@@ -151,6 +152,10 @@ function metaRows() {
         rows.push([d.ko(m, n), d.en(m, n), d.ja(m, n), d.zh(m, n)]);
         rows.push([MOVE_META.sub.ko(m, n), MOVE_META.sub.en(m, n), MOVE_META.sub.ja(m, n), MOVE_META.sub.zh(m, n)]);
     }
+    for (const slug of Object.keys(NOTES)) {
+        rows.push(NOTES[slug].tip);
+        rows.push(NOTES[slug].scale);
+    }
     // 같은 한국어 원문이 두 번 들어가지 않게 한다
     const seen = new Set();
     return rows.filter(r => !seen.has(r[0]) && seen.add(r[0]));
@@ -265,7 +270,15 @@ ${wod.moves.map(slug => { const m = MOVEMENTS.find(x => x.slug === slug); return
                     </div>
                 </section>
 
-                <section class="tool-card wod-mine" id="wod-mine" data-wod="${escAttr(wod.name)}" data-slug="${wod.slug}">
+${NOTES[wod.slug] ? `                <section class="tool-card wod-notes">
+                    <h2>어떻게 풀까</h2>
+                    <p>${NOTES[wod.slug].tip[0]}</p>
+                    <h2>스케일 방법</h2>
+                    <p>${NOTES[wod.slug].scale[0]}</p>
+                    <p class="tool-note">일반적인 가이드입니다. 무게와 동작은 자신의 수준과 몸 상태에 맞춰 조절하세요.</p>
+                </section>
+
+` : ''}                <section class="tool-card wod-mine" id="wod-mine" data-wod="${escAttr(wod.name)}" data-slug="${wod.slug}">
                     <div class="wod-mine-head">
                         <h2>내 기록</h2>
                         <button type="button" class="wod-fav" id="wod-fav" aria-pressed="false" aria-label="즐겨찾기" data-no-i18n>☆</button>

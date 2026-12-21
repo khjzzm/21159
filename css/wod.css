@@ -239,3 +239,8 @@ a.wod-name:hover, a.bm-card-name:hover, a.workout-number:hover { color: var(--ac
 .move-item strong { font-family: var(--font-display); font-size: 17px; font-weight: 600; text-transform: uppercase; color: var(--text-primary); }
 .move-item span { grid-column: 1; font-size: 12px; color: var(--text-tertiary); }
 .move-item b { grid-row: 1 / 3; grid-column: 2; align-self: center; font-family: var(--font-display); font-size: 26px; font-weight: 600; color: var(--accent-text); }
+
+/* 대표 워크아웃의 설명 */
+.wod-notes h2 { margin: 0 0 8px; }
+.wod-notes h2:not(:first-child) { margin-top: 18px; }
+.wod-notes p:not(.tool-note) { margin: 0; font-size: 15px; line-height: 1.8; color: var(--text-secondary); }
