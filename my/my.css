@@ -218,3 +218,13 @@
 @media (max-width: 700px) {
     .my-home { grid-template-columns: 1fr; }
 }
+
+.my-prefs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    align-items: end;
+}
+
+.my-prefs .segmented { margin: 0; max-width: none; }
+.my-prefs input { width: 100%; }

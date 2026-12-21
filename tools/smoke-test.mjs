@@ -182,6 +182,20 @@ const CHECKS = [
         if (!recent.length || recent[0].href !== '/timer/') return 'recent-tools=' + JSON.stringify(recent);
         const html = await (await fetch('/my/')).text();
         return /id="my-quick"/.test(html) && /id="my-streak"/.test(html) || 'My Page 에 바로가기 칸이 없음';` },
+    { name: '공통 설정: My Page 에서 저장된다', path: '/my/', run: `
+        $('[data-pref-unit="lb"]').click();
+        $('[data-pref-gender="female"]').click();
+        set($('#pref-bw'), '62.5');
+        const prefs = JSON.parse(localStorage.getItem('site-prefs') || '{}');
+        return prefs.unit === 'lb' && prefs.gender === 'female' && prefs.bw === 62.5 || JSON.stringify(prefs);` },
+    { name: '공통 설정: 워밍업·Sinclair 가 그 값으로 시작한다', path: '/sinclair/', run: `
+        SitePrefs.set({ unit: 'lb', gender: 'female', bw: 62.5 });
+        window.dispatchEvent(new Event('load'));
+        await wait(100);
+        const women = $('[data-sc-gender="women"]').classList.contains('active');
+        const bw = $('#sc-bodyweight').value;
+        const html = await (await fetch('/warmup/')).text();
+        return women && bw === '62.5' && /data-wu-unit="lb"/.test(html) || women + ' ' + bw;` },
     { name: '홈: My Page 오늘 요약', path: '/my/', run: `
         const links = $$('#my-quick a').length;
         return links === 6 && $('#my-date').textContent.length > 3 && $('#my-streak').textContent === '0' || links + ' ' + $('#my-date').textContent;` },

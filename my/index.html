@@ -146,6 +146,31 @@
                     <ul class="my-items" id="my-items"></ul>
                 </section>
 
+                <section class="tool-card">
+                    <h2>기본 설정</h2>
+                    <p class="tool-hint">한 번 정해 두면 1RM · Lift Ratio · 플레이트 · 워밍업 · Sinclair · Erg · Benchmark WODs · Open Percentile 이 이 값으로 시작합니다.</p>
+                    <div class="my-prefs">
+                        <div class="tool-field">
+                            <label>단위</label>
+                            <div class="segmented" role="group" aria-label="단위">
+                                <button type="button" data-pref-unit="kg" data-no-i18n>KG</button>
+                                <button type="button" data-pref-unit="lb" data-no-i18n>LB</button>
+                            </div>
+                        </div>
+                        <div class="tool-field">
+                            <label>성별</label>
+                            <div class="segmented" role="group" aria-label="성별">
+                                <button type="button" data-pref-gender="male">남자</button>
+                                <button type="button" data-pref-gender="female">여자</button>
+                            </div>
+                        </div>
+                        <div class="tool-field">
+                            <label for="pref-bw">체중 (kg)</label>
+                            <input type="number" inputmode="decimal" step="0.1" min="0" max="300" id="pref-bw" placeholder="선택">
+                        </div>
+                    </div>
+                </section>
+
                 <section class="tool-card my-cards">
                     <div>
                         <h2>내 기록 카드</h2>

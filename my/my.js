@@ -291,6 +291,34 @@
         ShareCard.open({ pages: pages });
     });
 
+    // ---------- 기본 설정 ----------
+    (function initPrefs() {
+        var prefs = window.SitePrefs ? SitePrefs.get() : {};
+        var bwInput = document.getElementById('pref-bw');
+        function paint() {
+            document.querySelectorAll('[data-pref-unit]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-pref-unit') === (prefs.unit || 'kg')); });
+            document.querySelectorAll('[data-pref-gender]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-pref-gender') === (prefs.gender || 'male')); });
+        }
+        function save() {
+            if (window.SitePrefs) SitePrefs.set(prefs);
+            paint();
+        }
+        document.querySelectorAll('[data-pref-unit]').forEach(function (b) {
+            b.addEventListener('click', function () { prefs.unit = b.getAttribute('data-pref-unit'); save(); });
+        });
+        document.querySelectorAll('[data-pref-gender]').forEach(function (b) {
+            b.addEventListener('click', function () { prefs.gender = b.getAttribute('data-pref-gender'); save(); });
+        });
+        bwInput.value = prefs.bw > 0 ? prefs.bw : '';
+        bwInput.addEventListener('change', function () {
+            var value = parseFloat(bwInput.value);
+            if (value > 0 && value <= 300) prefs.bw = Math.round(value * 10) / 10;
+            else delete prefs.bw;
+            save();
+        });
+        paint();
+    })();
+
     renderHome();
     renderSummary();
     renderPersist();

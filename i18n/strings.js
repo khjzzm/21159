@@ -933,4 +933,10 @@ rows.push(
     ["랩","Laps","ラップ","圈"]
 );
 
+// 공통 설정
+rows.push(
+    ["기본 설정","Defaults","基本設定","默认设置"],
+    ["한 번 정해 두면 1RM · Lift Ratio · 플레이트 · 워밍업 · Sinclair · Erg · Benchmark WODs · Open Percentile 이 이 값으로 시작합니다.","Set these once and 1RM, Lift Ratio, Plates, Warm-up, Sinclair, Erg, Benchmark WODs and Open Percentile will start with them.","一度設定すると、1RM・Lift Ratio・プレート・ウォームアップ・Sinclair・Erg・Benchmark WODs・Open Percentile がこの値で始まります。","设置一次后，1RM、Lift Ratio、杠铃片、热身、Sinclair、Erg、Benchmark WODs 和 Open Percentile 都会以这些值开始。"]
+);
+
 module.exports = rows;

@@ -320,6 +320,61 @@
         } catch (e) { /* 무시 */ }
     }
 
+    // ---------- 공통 설정 (My Page 에서 정한다) ----------
+    //   localStorage 'site-prefs' = { unit: 'kg' | 'lb', gender: 'male' | 'female', bw: 체중(kg) }
+    // 도구마다 단위·성별·체중을 다시 고르지 않도록, 페이지가 다 준비된 뒤 그 값으로 맞춰 준다.
+    // 그 도구에서 이미 저장해 둔 값이 있으면 건드리지 않는다.
+    window.SitePrefs = {
+        get: function () {
+            try { return JSON.parse(localStorage.getItem('site-prefs')) || {}; } catch (e) { return {}; }
+        },
+        set: function (prefs) {
+            try { localStorage.setItem('site-prefs', JSON.stringify(prefs)); } catch (e) { /* 저장 실패는 무시 */ }
+        }
+    };
+
+    function applyPrefs() {
+        var prefs = window.SitePrefs.get();
+        var page = pageName;
+        function click(selector) { var el = document.querySelector(selector); if (el && !el.classList.contains('active')) el.click(); }
+        function fill(id, value) {
+            var el = document.getElementById(id);
+            if (!el || el.value) return;
+            el.value = value;
+            el.dispatchEvent(new Event('input', { bubbles: true }));
+            el.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        var saved = {};
+        try { saved = JSON.parse(localStorage.getItem('weightlifting-data')) || {}; } catch (e) { saved = {}; }
+
+        if (prefs.unit === 'lb') {
+            if (page === 'nsca' && !saved.rmCalculator) click('.unit-btn[data-unit="lb"]');
+            if (page === 'weightlifting' && !saved.exercises) click('.unit-btn[data-unit="lb"]');
+            if (page === 'warmup') click('[data-wu-unit="lb"]');
+            if (page === 'plates') click('.plate-toggle-btn[data-unit="lb"]');
+        }
+        if (prefs.gender === 'female') {
+            if (page === 'sinclair') click('[data-sc-gender="women"]');
+            if (page === 'the-girls') click('.bm-gender[data-gender="female"]');
+            if (page === 'open-percentile') click('.pct-div[data-division="2"]');
+        }
+        if (prefs.bw > 0) {
+            if (page === 'sinclair') fill('sc-bodyweight', String(prefs.bw));
+            if (page === 'erg') {
+                var weight = document.getElementById('user-weight');
+                // Erg 는 기본값(79.5)이 들어 있다. 사용자가 바꾼 적이 없을 때만 맞춘다.
+                if (weight && weight.value === weight.defaultValue) {
+                    weight.value = String(prefs.bw);
+                    weight.dispatchEvent(new Event('input', { bubbles: true }));
+                    weight.dispatchEvent(new Event('change', { bubbles: true }));
+                }
+            }
+        }
+    }
+    // 각 페이지의 스크립트가 초기화를 마친 뒤에 적용한다
+    if (document.readyState === 'complete') setTimeout(applyPrefs, 0);
+    else window.addEventListener('load', applyPrefs);
+
     function init() {
         initTracking();
         initRoll();
