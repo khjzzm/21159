@@ -136,6 +136,20 @@ const CHECKS = [
         if (lines.length !== 3) return '줄 수 ' + lines.length;
         lines[0].click();
         return /pull-ups/i.test(lines[0].textContent) && lines[0].parentNode.classList.contains('is-done') && $('.timer-display').classList.contains('has-workout') || lines[0].textContent;` },
+    { name: 'timer: 라운드 카운터와 랩 (준비 10초를 기다린다)', path: '/timer/?mode=amrap&min=1&name=Cindy', run: `
+        if ($('#lapWrap').hidden) return 'AMRAP 인데 카운터가 안 보임';
+        $('#startBtn').click();
+        $('#lapBtn').click();
+        if ($('#lapCount').textContent !== '0') return '준비 시간에 라운드가 올라감';
+        await wait(11200);
+        $('#lapBtn').click();
+        $('#timeDisplay').click();
+        const counted = $('#lapCount').textContent, rows = $$('#lapList li').length;
+        $('[data-mode="emom"]');
+        $('#resetBtn').click();
+        const cleared = $('#lapCount').textContent;
+        $('[data-mode="emom"]').click();
+        return counted === '2' && rows === 2 && cleared === '0' && $('#lapWrap').hidden || [counted, rows, cleared, $('#lapWrap').hidden].join('/');` },
     { name: '흐름: 타이머 → 일지 → My PR', path: '/log/?t=Fran&r=4:32', run: `
         window.confirm = () => true;
         if ($('#log-title').value !== 'Fran' || $('#log-result').value !== '4:32') return '입력 칸이 채워지지 않음';

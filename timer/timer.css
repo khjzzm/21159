@@ -671,3 +671,94 @@ body:has(.timer-display.danger)::before {
     .timer-mode-selector { display: flex; width: 100%; }
     .timer-mode-selector .mode-btn { flex: 1 1 0; min-width: 0; padding-left: 4px; padding-right: 4px; font-size: 14px; letter-spacing: 0; }
 }
+
+/* =========================
+   라운드 카운터와 랩 (For Time, AMRAP)
+========================= */
+.lap-wrap { margin-top: 18px; }
+.lap-wrap[hidden] { display: none; }
+
+.lap-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+}
+
+.lap-count {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+}
+
+.lap-count b {
+    display: inline-block;
+    min-width: 1.4em;
+    font-family: var(--font-display);
+    font-size: 44px;
+    font-weight: 600;
+    line-height: 1;
+    text-align: right;
+    color: var(--accent-text);
+}
+
+.lap-count b.bump { animation: lap-bump 0.3s cubic-bezier(0.3, 1.6, 0.5, 1); }
+
+@keyframes lap-bump {
+    from { transform: scale(1.35); }
+    to { transform: scale(1); }
+}
+
+.lap-btn { min-width: 132px; }
+
+.lap-list {
+    display: grid;
+    gap: 2px;
+    width: min(100%, 320px);
+    margin: 12px auto 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: 13px;
+}
+
+.lap-list:empty { display: none; }
+
+.lap-list li {
+    display: grid;
+    grid-template-columns: 44px 1fr auto;
+    gap: 10px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    color: var(--text-secondary);
+    text-align: left;
+}
+
+.lap-list li:first-child { background: rgba(var(--fg-rgb), 0.06); color: var(--text-primary); }
+.lap-no { font-weight: 700; color: var(--accent-text); }
+.lap-split { color: var(--text-tertiary); }
+.time-display { cursor: default; }
+.timer-display:has(.lap-wrap:not([hidden])) .time-display { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+@media (min-width: 900px) {
+    .timer-display.has-workout .lap-wrap { grid-area: round; }
+}
+
+.timer-display:fullscreen .lap-count b { font-size: clamp(44px, 8vh, 90px); }
+.timer-display:fullscreen .lap-list { display: none; }
+
+@media (max-width: 1024px) and (orientation: landscape) {
+    .lap-wrap { margin-top: 8px; }
+    .lap-list { display: none; }
+    .lap-count b { font-size: 34px; }
+    .timer-display.has-workout .lap-wrap { grid-area: round; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lap-count b.bump { animation: none; }
+}

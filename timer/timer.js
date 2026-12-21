@@ -44,6 +44,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // 마지막으로 끝낸(또는 멈춘) 기록: 이미지 카드와 "일지에 기록"에 쓴다
     let lastResult = null;
+    // 라운드·랩 기록: 눌렀을 때의 경과 시간(초)
+    let laps = [];
+    let renderLaps = function () {};
     let showLogLink = function () {};
     let hideLogLink = function () {};
 
@@ -182,6 +185,9 @@ document.addEventListener('DOMContentLoaded', function() {
         } else {
             roundInfo.style.display = 'none';
         }
+
+        // 라운드 카운터는 For Time 과 AMRAP 에서만 쓴다 (EMOM·TABATA·CUSTOM 은 라운드가 자동으로 넘어간다)
+        renderLaps();
 
         // 타이머 라벨 업데이트
         updateTimerLabel();
@@ -340,6 +346,8 @@ document.addEventListener('DOMContentLoaded', function() {
         isPrepPhase = false; // 준비시간 플래그 리셋
         customIndex = -1;
         lastCountSecond = null;
+        laps = [];
+        renderLaps();
         lastResult = null;
         if (cardBtn) cardBtn.hidden = true;
         hideLogLink();
@@ -681,7 +689,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // 이미지 카드에 쓸 기록
     function setResult(time) {
         var active = document.querySelector('.mode-btn.active');
-        lastResult = { mode: active ? active.textContent.trim() : 'Timer', time: time };
+        lastResult = { mode: active ? active.textContent.trim() : 'Timer', time: time, laps: laps.length };
         if (cardBtn && window.ShareCard) cardBtn.hidden = false;
         showLogLink();
     }
@@ -700,6 +708,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!lastResult || !window.ShareCard) return;
         var rows = [[t('날짜'), new Date().toLocaleDateString()]];
         if (currentMode !== 'countdown' && currentMode !== 'amrap') rows.push([t('라운드'), String(totalRounds)]);
+        else if (lastResult.laps) rows.push([t(currentMode === 'amrap' ? '라운드' : '랩'), String(lastResult.laps)]);
         ShareCard.open({ kicker: 'Timer', title: lastResult.mode, big: lastResult.time, sub: t('운동 완료'), rows: rows, file: '21-15-9-timer' });
     });
 
@@ -1039,13 +1048,57 @@ document.addEventListener('DOMContentLoaded', function() {
         }).catch(function () { /* 오프라인이면 이름만 보여 준다 */ });
     }
 
+    // ---------- 라운드 카운터와 랩 ----------
+    // AMRAP: 한 라운드를 끝낼 때마다 눌러 센다. For Time: 누른 시각이 구간 기록으로 남는다.
+    // 버튼, 시계 숫자 탭, L 키 어느 것으로도 된다.
+    var lapWrap = document.getElementById('lapWrap');
+    var lapCount = document.getElementById('lapCount');
+    var lapList = document.getElementById('lapList');
+    var lapBtn = document.getElementById('lapBtn');
+    var lapUnit = document.getElementById('lapUnit');
+
+    renderLaps = function () {
+        if (!lapWrap) return;
+        var on = currentMode === 'countdown' || currentMode === 'amrap';
+        lapWrap.hidden = !on;
+        if (!on) return;
+        var isAmrap = currentMode === 'amrap';
+        lapUnit.textContent = isAmrap ? '라운드' : '랩';
+        lapBtn.textContent = isAmrap ? '라운드 +1' : '랩 기록';
+        lapCount.textContent = laps.length;
+        // 최근 것부터 6줄: 번호, 누른 시각, 앞 기록과의 간격
+        lapList.innerHTML = laps.map(function (sec, i) {
+            var split = sec - (i ? laps[i - 1] : 0);
+            return '<li><span class="lap-no">' + (isAmrap ? 'R' : 'L') + (i + 1) + '</span><span class="lap-at">' + formatTime(sec) + '</span><span class="lap-split">+' + formatTime(split) + '</span></li>';
+        }).reverse().slice(0, 6).join('');
+    };
+
+    function addLap() {
+        if (currentMode !== 'countdown' && currentMode !== 'amrap') return;
+        if (!isRunning || isPrepPhase) return;
+        laps.push(Math.floor(elapsedTime / 1000));
+        renderLaps();
+        playBeep(900, 70);
+        if (window.haptic) window.haptic(15);
+        lapCount.classList.remove('bump');
+        void lapCount.offsetWidth;
+        lapCount.classList.add('bump');
+    }
+
+    if (lapBtn) lapBtn.addEventListener('click', addLap);
+    timeDisplay.addEventListener('click', addLap);
+    document.addEventListener('keydown', function (e) {
+        if (e.code === 'KeyL' && !e.target.matches('input, textarea, select')) addLap();
+    });
+    renderLaps();
+
     // 끝난(또는 멈춘) 기록을 운동 일지로 넘긴다
     var logLink = document.getElementById('timerLog');
     showLogLink = function () {
         if (!logLink || !lastResult) return;
         var title = wodName || lastResult.mode;
-        // 시간이 곧 기록인 것은 For Time 뿐이다. 나머지는 일지에서 라운드·렙을 직접 적는다.
-        var result = currentMode === 'countdown' ? lastResult.time : '';
+        // For Time 은 시간이 기록, AMRAP 은 센 라운드 수가 기록이다. 나머지는 일지에서 직접 적는다.
+        var result = currentMode === 'countdown' ? lastResult.time : (currentMode === 'amrap' && lastResult.laps ? lastResult.laps + 'R' : '');
         var url = '/log/?t=' + encodeURIComponent(title) + (result ? '&r=' + encodeURIComponent(result) : '');
         logLink.href = window.I18N && I18N.url ? I18N.url(url) : url;
         logLink.hidden = false;
