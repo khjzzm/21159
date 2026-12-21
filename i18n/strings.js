@@ -969,4 +969,13 @@ rows.push(
     ["일반적인 가이드입니다. 무게와 동작은 자신의 수준과 몸 상태에 맞춰 조절하세요.","General guidance only. Adjust loads and movements to your own level and how you feel.","一般的な目安です。重量と種目は自分のレベルと体調に合わせて調整してください。","仅为一般性建议。请根据自身水平和身体状况调整重量与动作。"]
 );
 
+// 운동 일지 확장
+rows.push(
+    ["주간 추이","Weekly trend","週間推移","每周趋势"],
+    ["이번 주","This week","今週","本周"],
+    ["주 평균","weekly avg","週平均","周均"],
+    ["운동 이름·메모로 검색","Search by workout or notes","ワークアウト名・メモで検索","按训练名称或备注搜索"],
+    ["기록 검색","Search entries","記録を検索","搜索记录"]
+);
+
 module.exports = rows;

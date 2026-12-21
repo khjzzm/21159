@@ -148,9 +148,78 @@
         }).join('') : '<li class="tool-empty">' + tr('이 날의 기록이 없습니다.') + '</li>';
     }
 
+    // "3:25" → 205초, "1:02:03" → 3723초, "100kg" → 100. 숫자가 없으면 null.
+    function toNumber(value) {
+        var time = String(value).match(/^(\d+):(\d{1,2})(?::(\d{1,2}))?/);
+        if (time) return time[3] !== undefined ? time[1] * 3600 + time[2] * 60 + Number(time[3]) : time[1] * 60 + Number(time[2]);
+        var n = parseFloat(String(value).replace(/,/g, ''));
+        return isFinite(n) ? n : null;
+    }
+
+    // 검색 결과가 한 가지 운동이면 그 운동의 기록 추이를 그려 준다
+    function renderTrend(list) {
+        var host = document.getElementById('log-trend');
+        var titles = {};
+        list.forEach(function (e) { titles[e.t.toLowerCase().replace(/[^a-z0-9가-힣]/g, '')] = e.t; });
+        var points = list.slice().reverse().map(function (e) { return { d: e.d, r: e.r, n: toNumber(e.r || '') }; }).filter(function (p) { return p.n !== null; });
+        if (Object.keys(titles).length !== 1 || points.length < 2) { host.hidden = true; host.innerHTML = ''; return; }
+        var w = 520, h = 120, pad = 14;
+        var min = Math.min.apply(null, points.map(function (p) { return p.n; }));
+        var max = Math.max.apply(null, points.map(function (p) { return p.n; }));
+        var span = max - min || 1;
+        var coords = points.map(function (p, i) {
+            return [pad + (w - pad * 2) * i / (points.length - 1), h - pad - (h - pad * 2) * ((p.n - min) / span)];
+        });
+        host.innerHTML = '<div class="log-trend-head" data-no-i18n><strong>' + escapeHtml(list[0].t) + '</strong><span>' +
+            escapeHtml(points[0].r) + ' → ' + escapeHtml(points[points.length - 1].r) + ' · ' + points.length + '</span></div>' +
+            '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + tr('기록 추이 그래프') + '">' +
+            '<polyline fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="' +
+            coords.map(function (c) { return c[0].toFixed(1) + ',' + c[1].toFixed(1); }).join(' ') + '"/>' +
+            coords.map(function (c) { return '<circle cx="' + c[0].toFixed(1) + '" cy="' + c[1].toFixed(1) + '" r="4" fill="currentColor"/>'; }).join('') + '</svg>';
+        host.hidden = false;
+    }
+
+    // 최근 12주의 주별 운동 일수
+    function renderWeeks() {
+        var counts = countByDay();
+        var start = new Date();
+        start.setHours(0, 0, 0, 0);
+        start.setDate(start.getDate() - start.getDay() - 7 * 11);   // 11주 전 일요일
+        var weeks = [];
+        for (var w = 0; w < 12; w++) {
+            var days = 0;
+            for (var d = 0; d < 7; d++) {
+                var cursor = new Date(start);
+                cursor.setDate(start.getDate() + w * 7 + d);
+                if (counts[iso(cursor)]) days++;
+            }
+            var first = new Date(start);
+            first.setDate(start.getDate() + w * 7);
+            weeks.push({ days: days, label: (first.getMonth() + 1) + '/' + first.getDate() });
+        }
+        document.getElementById('week-chart').innerHTML = weeks.map(function (week, i) {
+            return '<div class="week-col' + (i === 11 ? ' is-now' : '') + '"><span class="week-num">' + (week.days || '') + '</span>' +
+                '<div class="week-bar"><i style="height:' + (week.days / 7 * 100).toFixed(0) + '%"></i></div>' +
+                '<span class="week-label">' + week.label + '</span></div>';
+        }).join('');
+        var total = weeks.reduce(function (sum, week) { return sum + week.days; }, 0);
+        var note = document.getElementById('week-note');
+        note.setAttribute('data-no-i18n', '');
+        note.textContent = tr('이번 주') + ' ' + weeks[11].days + ' · ' + tr('주 평균') + ' ' + (total / 12).toFixed(1);
+    }
+
+    var searchInput = document.getElementById('log-search');
+
     function renderRecent() {
-        var recent = entries.slice().sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : b.id - a.id; }).slice(0, 12);
+        var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+        var sorted = entries.slice().sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : b.id - a.id; });
+        // 검색 중에는 전체에서 찾아 최대 50개, 평소에는 최근 12개
+        var recent = query
+            ? sorted.filter(function (e) { return (e.t + ' ' + (e.m || '') + ' ' + (e.r || '')).toLowerCase().indexOf(query) !== -1; }).slice(0, 50)
+            : sorted.slice(0, 12);
+        renderTrend(query ? recent : []);
         var host = document.getElementById('recent-list');
+        if (query && !recent.length) { host.innerHTML = '<li class="tool-empty">' + tr('검색 결과가 없습니다.') + '</li>'; return; }
         host.innerHTML = recent.length ? recent.map(function (e) {
             return '<li data-no-i18n><button type="button" data-day="' + e.d + '"><span class="recent-date">' + e.d.slice(5).replace('-', '.') + '</span>' +
                 '<strong>' + escapeHtml(e.t) + '</strong><span class="recent-result">' + escapeHtml(e.r || '') + '</span></button></li>';
@@ -162,6 +231,7 @@
         renderHeatmap();
         renderCalendar();
         renderDay();
+        renderWeeks();
         renderRecent();
     }
 
@@ -257,6 +327,7 @@
         renderCalendar();
     });
     document.getElementById('cal-today').addEventListener('click', function () { select(today); });
+    if (searchInput) searchInput.addEventListener('input', renderRecent);
     document.getElementById('heat-prev').addEventListener('click', function () { heatYear--; renderHeatmap(); });
     document.getElementById('heat-next').addEventListener('click', function () { heatYear++; renderHeatmap(); });
 

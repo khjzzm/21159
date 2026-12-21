@@ -281,7 +281,7 @@ ${NOTES[wod.slug] ? `                <section class="tool-card wod-notes">
 ` : ''}                <section class="tool-card wod-mine" id="wod-mine" data-wod="${escAttr(wod.name)}" data-slug="${wod.slug}">
                     <div class="wod-mine-head">
                         <h2>내 기록</h2>
-                        <button type="button" class="wod-fav" id="wod-fav" aria-pressed="false" aria-label="즐겨찾기" data-no-i18n>☆</button>
+                        <button type="button" class="wod-fav" id="wod-fav" aria-pressed="false" aria-label="즐겨찾기">☆</button>
                     </div>
                     <p class="wod-best" id="wod-best" hidden></p>
                     <p class="wod-guide" id="wod-guide" hidden></p>

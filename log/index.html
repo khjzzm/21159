@@ -138,6 +138,14 @@
                     </div>
                 </section>
 
+                <section class="tool-card">
+                    <div class="log-head">
+                        <h2>주간 추이</h2>
+                        <span class="log-week-note" id="week-note"></span>
+                    </div>
+                    <div class="week-chart" id="week-chart" data-no-i18n></div>
+                </section>
+
                 <div class="log-columns">
                     <section class="tool-card">
                         <div class="log-head">
@@ -173,6 +181,8 @@
 
                 <section class="tool-card">
                     <h2>최근 기록</h2>
+                    <input type="search" class="log-search" id="log-search" placeholder="운동 이름·메모로 검색" aria-label="기록 검색" autocomplete="off">
+                    <div class="log-trend" id="log-trend" hidden></div>
                     <ul class="recent-list" id="recent-list"></ul>
                 </section>
 

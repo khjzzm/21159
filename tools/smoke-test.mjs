@@ -232,6 +232,16 @@ const CHECKS = [
         const partners = $$('.wod-links a[href^="/movement/"]').length;
         const page = await (await fetch('/wod/fran/')).text();
         return $('h1').textContent === 'Thruster' && wods > 30 && partners >= 4 && /href="\\/movement\\/thruster\\/"/.test(page) || wods + '/' + partners;` },
+    { name: 'workout log: 검색, 운동별 추이, 주간 추이', path: '/log/', run: `
+        window.confirm = () => false;
+        const add = (title, result) => { $('#log-title').value = title; $('#log-result').value = result; $('#log-submit').click(); };
+        add('Fran', '4:55'); await wait(5); add('Helen', '9:30'); await wait(5); add('Fran', '3:58');
+        set($('#log-search'), 'fran');
+        const rows = $$('#recent-list li').length;
+        const trend = !$('#log-trend').hidden && /4:55 → 3:58/.test($('.log-trend-head').textContent);
+        set($('#log-search'), 'zzz');
+        const none = $('#log-trend').hidden;
+        return rows === 2 && trend && none && $$('.week-col').length === 12 && /1/.test($('.week-col.is-now .week-num').textContent) || [rows, trend, none].join('/');` },
     { name: '홈: My Page 오늘 요약', path: '/my/', run: `
         const links = $$('#my-quick a').length;
         return links === 6 && $('#my-date').textContent.length > 3 && $('#my-streak').textContent === '0' || links + ' ' + $('#my-date').textContent;` },
