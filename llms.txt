@@ -97,6 +97,10 @@
 - URL: https://21-15-9.com/privacy/
 - 회원 가입 없음, 운동 기록은 기기에만 저장. Google Analytics·AdSense 쿠키와 외부 서비스 안내
 
+### Movements
+- URL: https://21-15-9.com/movement/
+- 동작별 워크아웃 모음 (예: https://21-15-9.com/movement/thruster/). 그 동작이 들어간 Hero WOD, The Girls, Open 워크아웃 목록
+
 ### Percent Table
 - URL: https://21-15-9.com/percent/
 - 1RM 기준 50~100% 훈련 무게표, RPE 표, Prilepin 표

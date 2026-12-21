@@ -227,6 +227,11 @@ const CHECKS = [
         const favs = JSON.parse(localStorage.getItem('fav-wods') || '[]');
         const guide = $('#wod-guide').textContent;
         return favs.length === 1 && favs[0].slug === 'fran' && $('#wod-fav').classList.contains('is-on') && /95 lb/.test(guide) && /62%/.test(guide) || JSON.stringify(favs) + ' ' + guide;` },
+    { name: '동작별 페이지: 워크아웃 목록과 상호 링크', path: '/movement/thruster/', run: `
+        const wods = $$('.wod-links a[href^="/wod/"]').length;
+        const partners = $$('.wod-links a[href^="/movement/"]').length;
+        const page = await (await fetch('/wod/fran/')).text();
+        return $('h1').textContent === 'Thruster' && wods > 30 && partners >= 4 && /href="\\/movement\\/thruster\\/"/.test(page) || wods + '/' + partners;` },
     { name: '홈: My Page 오늘 요약', path: '/my/', run: `
         const links = $$('#my-quick a').length;
         return links === 6 && $('#my-date').textContent.length > 3 && $('#my-streak').textContent === '0' || links + ' ' + $('#my-date').textContent;` },

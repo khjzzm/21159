@@ -952,4 +952,14 @@ rows.push(
     ["즐겨찾기 워크아웃","Favourite workouts","お気に入りのワークアウト","收藏的训练"]
 );
 
+// 동작별 페이지 (/movement/)
+rows.push(
+    ["함께 자주 나오는 동작","Often paired with","よく一緒に出る種目","经常一起出现的动作"],
+    ["동작 전체 보기 →","All movements →","種目をすべて見る →","查看全部动作 →"],
+    ["워크아웃 이름으로 찾기 →","Find by workout name →","ワークアウト名で探す →","按训练名称查找 →"],
+    ["동작을 고르면 그 동작이 들어간 워크아웃을 보여 줍니다","Pick a movement to see the workouts that include it","種目を選ぶと、その種目を含むワークアウトを表示します","选择一个动作，查看包含该动作的训练"],
+    ["동작별 와드 모음 — 쓰러스터, 풀업, 머슬업 워크아웃 | 21-15-9","WODs by movement — thruster, pull-up and muscle-up workouts | 21-15-9","種目別 WOD 一覧 — スラスター、プルアップ、マッスルアップ | 21-15-9","按动作分类的 WOD — 火箭推、引体向上、双力臂训练 | 21-15-9"],
+    ["크로스핏 동작별 워크아웃 모음 - 쓰러스터, 풀업, 머슬업, 더블 언더 등 동작을 고르면 그 동작이 들어간 Hero WOD, The Girls, 역대 오픈 워크아웃을 보여 줍니다.","CrossFit workouts by movement - pick thrusters, pull-ups, muscle-ups, double-unders and more to see the Hero WODs, The Girls and past Open workouts that include them.","CrossFit の種目別ワークアウト一覧 - スラスター、プルアップ、マッスルアップ、ダブルアンダーなどを選ぶと、その種目を含む Hero WOD、The Girls、歴代 Open のワークアウトを表示します。","按动作分类的 CrossFit 训练 - 选择火箭推、引体向上、双力臂、双摇等动作，查看包含该动作的 Hero WOD、The Girls 和历届 Open 训练。"]
+);
+
 module.exports = rows;

@@ -20,6 +20,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
+const MOVEMENTS = require('./wod-movements.js');
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://21-15-9.com';
 const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8').replace(/\r\n/g, '\n');
@@ -126,6 +127,8 @@ function collect() {
         used.add(slug);
         wod.slug = slug;
         wod.summary = summary(wod);
+        const lower = wod.text.toLowerCase();
+        wod.moves = MOVEMENTS.filter(m => m.re.test(lower)).map(m => m.slug);
     }
     return all;
 }
@@ -138,8 +141,41 @@ function metaRows() {
         rows.push([t.ko(wod.name), t.en(wod.name), t.ja(wod.name), t.zh(wod.name)]);
         rows.push([META.desc.ko(wod.name, wod.summary), META.desc.en(wod.name, wod.summary), META.desc.ja(wod.name, wod.summary), META.desc.zh(wod.name, wod.summary)]);
     }
-    return rows;
+    const all = collect();
+    for (const m of MOVEMENTS) {
+        const n = all.filter(w => w.moves.includes(m.slug)).length;
+        if (!n) continue;
+        if (m.ko !== m.name) rows.push([m.ko, m.name, m.ja, m.zh]);
+        const t = MOVE_META.title, d = MOVE_META.desc;
+        rows.push([t.ko(m, n), t.en(m, n), t.ja(m, n), t.zh(m, n)]);
+        rows.push([d.ko(m, n), d.en(m, n), d.ja(m, n), d.zh(m, n)]);
+        rows.push([MOVE_META.sub.ko(m, n), MOVE_META.sub.en(m, n), MOVE_META.sub.ja(m, n), MOVE_META.sub.zh(m, n)]);
+    }
+    // 같은 한국어 원문이 두 번 들어가지 않게 한다
+    const seen = new Set();
+    return rows.filter(r => !seen.has(r[0]) && seen.add(r[0]));
 }
+
+const MOVE_META = {
+    title: {
+        ko: (m, n) => `${m.ko} 와드 모음 — ${m.name} 워크아웃 ${n}개 | 21-15-9`,
+        en: (m, n) => `${m.name} WODs — ${n} CrossFit workouts | 21-15-9`,
+        ja: (m, n) => `${m.ja}の WOD 一覧 — ${m.name} ワークアウト ${n} 種 | 21-15-9`,
+        zh: (m, n) => `${m.zh} WOD 合集 — ${n} 个含 ${m.name} 的训练 | 21-15-9`
+    },
+    desc: {
+        ko: (m, n) => `${m.ko}(${m.name})가 들어간 크로스핏 워크아웃 ${n}개 - Hero WOD, The Girls, 역대 오픈에서 모았습니다. 워크아웃을 골라 내용을 보고 타이머로 바로 시작하세요.`,
+        en: (m, n) => `${n} CrossFit workouts that include the ${m.name} - collected from Hero WODs, The Girls and past Opens. Pick one, read the details and start the timer.`,
+        ja: (m, n) => `${m.ja}（${m.name}）を含む CrossFit ワークアウト ${n} 種 - Hero WOD、The Girls、歴代 Open から集めました。選んで内容を確認し、すぐにタイマーを開始できます。`,
+        zh: (m, n) => `包含${m.zh}（${m.name}）的 ${n} 个 CrossFit 训练 - 收集自 Hero WOD、The Girls 和历届 Open。选择一个查看内容并立即开始计时。`
+    },
+    sub: {
+        ko: (m, n) => `${m.ko}가 들어간 워크아웃 ${n}개`,
+        en: (m, n) => `${n} workouts with the ${m.name}`,
+        ja: (m, n) => `${m.ja}を含むワークアウト ${n} 種`,
+        zh: (m, n) => `包含${m.zh}的 ${n} 个训练`
+    }
+};
 
 // ---------- 페이지 만들기 ----------
 function frame() {
@@ -219,7 +255,10 @@ function page(wod, all, fr) {
                     </div>
                     <div class="wod-text" data-no-i18n>
 ${textHtml(wod.text)}
-                    </div>${wod.rx ? `\n                    <p class="wod-rx"><strong>Rx</strong> <span data-no-i18n>${esc(wod.rx)}</span></p>` : ''}
+                    </div>${wod.rx ? `\n                    <p class="wod-rx"><strong>Rx</strong> <span data-no-i18n>${esc(wod.rx)}</span></p>` : ''}${wod.moves.length ? `
+                    <div class="wod-moves">
+${wod.moves.map(slug => { const m = MOVEMENTS.find(x => x.slug === slug); return `                        <a class="plain-link" href="/movement/${slug}/">${m.ko}</a>`; }).join('\n')}
+                    </div>` : ''}
                     <div class="wod-actions">
                         <a class="btn btn-primary" href="/timer/?${timerQuery(wod).replace(/&/g, '&amp;')}&amp;name=${q}&amp;wod=${wod.slug}">타이머로 시작</a>
                         <a class="btn btn-secondary" href="/log/?t=${q}">운동 일지에 기록</a>${wod.kind === 'open' ? `\n                        <a class="btn btn-secondary" href="/open-percentile/">내 순위 확인</a>` : `\n                        <a class="btn btn-secondary" href="/benchmark/?q=${q}">My PR에 기록</a>`}
@@ -332,6 +371,79 @@ function writeOpenEvents(all) {
     fs.writeFileSync(path.join(ROOT, 'open-percentile', 'data', 'events.json'), JSON.stringify(events));
 }
 
+// 동작별 페이지: /movement/<slug>/ 와 /movement/ 목록
+function buildMovements(all, fr) {
+    const dir = path.join(ROOT, 'movement');
+    fs.rmSync(dir, { recursive: true, force: true });
+    fs.mkdirSync(dir, { recursive: true });
+    const used = MOVEMENTS.map(m => ({ m, wods: all.filter(w => w.moves.includes(m.slug)) })).filter(x => x.wods.length);
+    const links = wods => wods.map(w => `                        <a class="plain-link" href="/wod/${w.slug}/">${esc(w.name)}</a>`).join('\n');
+    const group = (wods, kind, title) => {
+        const list = wods.filter(w => w.kind === kind);
+        return list.length ? `
+                <section class="tool-card">
+                    <h2>${title} <small data-no-i18n>${list.length}</small></h2>
+                    <div class="wod-links" data-no-i18n>
+${links(list)}
+                    </div>
+                </section>` : '';
+    };
+    for (const { m, wods } of used) {
+        const url = `${SITE}/movement/${m.slug}/`;
+        const head = fillHead(fr.head, {
+            title: MOVE_META.title.ko(m, wods.length), desc: MOVE_META.desc.ko(m, wods.length), url, name: m.name, version: fr.version,
+            crumbs: [['21-15-9', SITE + '/'], ['Movements', SITE + '/movement/'], [m.name, url]]
+        });
+        // 함께 자주 나오는 동작
+        const together = {};
+        wods.forEach(w => w.moves.forEach(s => { if (s !== m.slug) together[s] = (together[s] || 0) + 1; }));
+        const partners = Object.keys(together).sort((a, b) => together[b] - together[a]).slice(0, 8).map(s => MOVEMENTS.find(x => x.slug === s));
+        const main = `            <div class="page-header">
+                <h1 data-no-i18n>${esc(m.name)}</h1>
+                <p>${MOVE_META.sub.ko(m, wods.length)}</p>
+            </div>
+
+            <div class="tool-page wod-page">${group(wods, 'girls', 'The Girls')}${group(wods, 'open', 'CrossFit Open')}${group(wods, 'hero', 'Hero WODs')}${partners.length ? `
+
+                <section class="tool-card">
+                    <h2>함께 자주 나오는 동작</h2>
+                    <div class="wod-links">
+${partners.map(p => `                        <a class="plain-link" href="/movement/${p.slug}/">${p.ko}</a>`).join('\n')}
+                    </div>
+                    <p class="tool-note"><a href="/movement/">동작 전체 보기 →</a></p>
+                </section>` : ''}
+            </div>
+        </div>
+
+`;
+        fs.mkdirSync(path.join(dir, m.slug), { recursive: true });
+        fs.writeFileSync(path.join(dir, m.slug, 'index.html'), head + main + fr.tail);
+    }
+    const url = SITE + '/movement/';
+    const head = fillHead(fr.head, {
+        title: '동작별 와드 모음 — 쓰러스터, 풀업, 머슬업 워크아웃 | 21-15-9',
+        desc: '크로스핏 동작별 워크아웃 모음 - 쓰러스터, 풀업, 머슬업, 더블 언더 등 동작을 고르면 그 동작이 들어간 Hero WOD, The Girls, 역대 오픈 워크아웃을 보여 줍니다.',
+        url, name: 'Movements', version: fr.version, crumbs: [['21-15-9', SITE + '/'], ['Movements', url]]
+    });
+    const main = `            <div class="page-header">
+                <h1>Movements</h1>
+                <p>동작을 고르면 그 동작이 들어간 워크아웃을 보여 줍니다</p>
+            </div>
+
+            <div class="tool-page wod-page">
+                <section class="tool-card">
+                    <div class="move-grid">
+${used.sort((a, b) => b.wods.length - a.wods.length).map(({ m, wods }) => `                        <a class="plain-link move-item" href="/movement/${m.slug}/"><strong data-no-i18n>${esc(m.name)}</strong><span>${m.ko}</span><b data-no-i18n>${wods.length}</b></a>`).join('\n')}
+                    </div>
+                    <p class="tool-note"><a href="/wod/">워크아웃 이름으로 찾기 →</a></p>
+                </section>
+            </div>
+        </div>
+
+`;
+    fs.writeFileSync(path.join(dir, 'index.html'), head + main + fr.tail);
+}
+
 function build() {
     const all = collect();
     const fr = frame();
@@ -344,6 +456,7 @@ function build() {
         fs.writeFileSync(path.join(dir, wod.slug, 'index.html'), page(wod, all, fr));
     }
     writeOpenEvents(all);
+    buildMovements(all, fr);
 
     // 목록 페이지가 개별 페이지로 연결할 때 쓰는 이름 → 주소 표
     const map = {};

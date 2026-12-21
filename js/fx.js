@@ -146,6 +146,7 @@
         '/hero-wod/': '히어로 헌정 murph hero',
         '/the-girls/': '벤치마크 걸스 fran grace girls',
         '/wod/': '와드 목록 전체 이름 찾기 index murph fran',
+        '/movement/': '동작 쓰러스터 풀업 머슬업 movement thruster',
         '/search-wod/': '와드 검색 search',
         '/random-wod/': '랜덤 와드 random',
         '/timer/': '타이머 amrap emom tabata',

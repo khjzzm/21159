@@ -17,7 +17,8 @@
                 { href: '/crossfit-wod/', label: 'Open Workouts' },
                 { href: '/hero-wod/', label: 'Hero WODs' },
                 { href: '/the-girls/', label: 'Benchmark WODs' },
-                { href: '/wod/', label: 'WOD Index' }
+                { href: '/wod/', label: 'WOD Index' },
+                { href: '/movement/', label: 'Movements' }
             ]
         },
         {
