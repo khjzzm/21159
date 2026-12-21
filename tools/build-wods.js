@@ -308,8 +308,14 @@ ${related.map(w => `                        <a class="plain-link" href="/wod/${w
         </div>
 
 `;
+    // 이 워크아웃의 공유 미리보기 이미지가 만들어져 있으면(tools/build-og.mjs) 공통 이미지 대신 쓴다
+    let pageHead = head;
+    if (fs.existsSync(path.join(ROOT, 'assets', 'og', wod.slug + '.jpg'))) {
+        pageHead = head.split(SITE + '/assets/og-image.png').join(SITE + '/assets/og/' + wod.slug + '.jpg')
+            .replace('<meta property="og:image:type" content="image/png">', '<meta property="og:image:type" content="image/jpeg">');
+    }
     const scripts = ['/benchmark/items.js', '/js/record-sync.js', '/js/wod-page.js'].map(src => `    <script src="${src}?v=${fr.version}"></script>\n`).join('');
-    return head + main + fr.tail.replace('</body>', scripts + '</body>');
+    return pageHead + main + fr.tail.replace('</body>', scripts + '</body>');
 }
 
 function indexPage(all, fr) {

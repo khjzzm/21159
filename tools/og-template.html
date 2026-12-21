@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>OG template</title>
+<!-- tools/build-og.mjs 가 이 페이지를 1200×630 으로 띄워 워크아웃마다 내용을 바꿔 가며 찍는다. 사이트에는 배포하지 않는다. -->
+<style>
+@font-face { font-family: 'Barlow Condensed'; font-weight: 600; src: url('/assets/fonts/barlow-condensed-600.woff2') format('woff2'); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1200px; height: 630px; overflow: hidden; }
+body {
+    position: relative;
+    background: #0b0c0e;
+    color: #fff;
+    font-family: 'Barlow Condensed', 'Segoe UI', Arial, sans-serif;
+}
+.glow { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 70% at 28% 45%, rgba(224, 253, 83, 0.16), transparent 70%); }
+.grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 60px 60px;
+}
+.corner { position: absolute; width: 44px; height: 44px; border: 4px solid #e0fd53; }
+.tl { top: 32px; left: 32px; border-right: none; border-bottom: none; }
+.tr { top: 32px; right: 32px; border-left: none; border-bottom: none; }
+.bl { bottom: 32px; left: 32px; border-right: none; border-top: none; }
+.br { bottom: 32px; right: 32px; border-left: none; border-top: none; }
+.brand { position: absolute; top: 60px; left: 76px; font-size: 44px; font-weight: 600; color: #e0fd53; }
+.badges { position: absolute; top: 66px; right: 76px; display: flex; gap: 10px; }
+.badge { padding: 6px 16px; border-radius: 999px; font-size: 24px; letter-spacing: 0.04em; }
+.badge.kind { background: #e0fd53; color: #111; }
+.badge.type { border: 2px solid rgba(255, 255, 255, 0.4); color: rgba(255, 255, 255, 0.85); }
+.main { position: absolute; left: 76px; right: 76px; top: 150px; bottom: 96px; display: flex; align-items: center; gap: 48px; }
+.name { flex: 1 1 46%; min-width: 0; font-weight: 600; line-height: 0.95; text-transform: uppercase; color: #e0fd53; text-shadow: 0 0 46px rgba(224, 253, 83, 0.35); word-break: break-word; }
+.lines { flex: 1 1 54%; min-width: 0; padding-left: 34px; border-left: 4px solid #e0fd53; font-family: 'Segoe UI', Arial, sans-serif; font-size: 31px; line-height: 1.5; color: rgba(255, 255, 255, 0.92); }
+.lines div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lines .more { color: rgba(255, 255, 255, 0.45); }
+.url { position: absolute; left: 0; right: 0; bottom: 48px; text-align: center; font-size: 26px; letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.5); text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div class="glow"></div><div class="grid"></div>
+<span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+<div class="brand">21-15-9</div>
+<div class="badges"><span class="badge kind" id="kind"></span><span class="badge type" id="type"></span></div>
+<div class="main">
+    <div class="name" id="name"></div>
+    <div class="lines" id="lines"></div>
+</div>
+<div class="url" id="url"></div>
+<script>
+// 내용을 바꾸고, 이름이 칸에 들어갈 때까지 글자 크기를 줄인다. 다 그려지면 끝나는 Promise 를 돌려준다.
+window.render = function (data) {
+    document.getElementById('kind').textContent = data.kind;
+    document.getElementById('type').textContent = data.type;
+    document.getElementById('url').textContent = data.url;
+    var lines = document.getElementById('lines');
+    lines.innerHTML = '';
+    data.lines.forEach(function (line) {
+        var div = document.createElement('div');
+        div.textContent = line;
+        lines.appendChild(div);
+    });
+    if (data.more) {
+        var more = document.createElement('div');
+        more.className = 'more';
+        more.textContent = '…';
+        lines.appendChild(more);
+    }
+    var name = document.getElementById('name');
+    name.textContent = data.name;
+    var size = 190;
+    name.style.fontSize = size + 'px';
+    // 가로로 넘치거나 세로로 칸을 벗어나면 줄인다
+    while (size > 56 && (name.scrollWidth > name.clientWidth || name.offsetHeight > 380)) {
+        size -= 6;
+        name.style.fontSize = size + 'px';
+    }
+    return new Promise(function (resolve) { requestAnimationFrame(function () { requestAnimationFrame(function () { resolve(1); }); }); });
+};
+</script>
+</body>
+</html>

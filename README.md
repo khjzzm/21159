@@ -59,6 +59,7 @@
 - 경고 색상 변화 및 비프음으로 시간 알림
 - 키보드 단축키: 스페이스바(시작/일시정지), R키(리셋), 1~5키(모드 변경)
 - 모바일 가로 모드에서 전체 화면 타이머 경험
+- 라운드 카운터·랩(For Time, AMRAP), 워크아웃 내용 패널, 체육관 화면 모드(`/timer/?tv=1`, TV·큰 모니터용)
 - 백그라운드 탭 전환 시에도 정확한 시간 동기화
 
 ### 💪 The Girls — CrossFit Benchmark WODs
@@ -133,8 +134,24 @@
 - `node tools/build-wods.js` 가 기존 페이지의 데이터(hero_data.js, the-girls.js, crossfit-wod/index.html)를 읽어 만듦. `/wod` 폴더와 `js/wod-links.js` 는 결과물이라 직접 고치지 않음 (`build-pages.js` 가 먼저 실행)
 - Hero·The Girls·Open 목록의 워크아웃 이름이 개별 페이지로 연결됨
 
+### 🧩 동작별 페이지 (`/movement/<동작>/`)
+- 쓰러스터, 풀업 등 36개 동작마다 그 동작이 들어간 The Girls · Open · Hero 워크아웃 목록과 함께 자주 나오는 동작
+- 판별 규칙과 4개 언어 이름은 `tools/wod-movements.js`. 워크아웃 페이지에는 들어간 동작 링크가 붙음
+
+### 📝 워크아웃 설명과 내 기록
+- 대표 워크아웃 18개(The Girls 16개, Murph, DT)에 운영 팁과 스케일 방법: `tools/wod-notes.js` (4개 언어). 항목을 추가하면 해당 페이지에 자동으로 표시
+- 워크아웃 페이지의 "내 기록": 일지·My PR 에 남긴 기록 표시와 바로 입력, 즐겨찾기(`fav-wods`), Rx 무게가 내 1RM 의 몇 %인지 안내 (`js/wod-page.js`)
+- 공유 미리보기 이미지: `node tools/build-og.mjs` 가 워크아웃마다 1200×630 이미지를 `assets/og/` 에 생성 (배포 때 자동 실행, 저장소에는 넣지 않음)
+
+### 📆 Weekly Plan (`/plan/`)
+- 요일별 운동 계획, 완료 표시 시 그 날짜의 운동 일지에 기록, 지난주 복사, 워크아웃 페이지·타이머 연결 (`week-plan`)
+
+### ⚙️ 공통 설정
+- My Page 의 "기본 설정"에서 단위·성별·체중을 정하면 1RM · Lift Ratio · 플레이트 · 워밍업 · Sinclair · Erg · Benchmark WODs · Open Percentile 이 그 값으로 시작 (`site-prefs`, `js/fx.js` 의 `applyPrefs`)
+
 ### 🗓️ Workout Log
 - 날짜별 운동 일지(이름, 결과, RX/Scaled, 메모), 월 달력, 1년 잔디 그래프, 연속 기록
+- 검색(이름·메모·결과), 검색 결과가 한 가지 운동이면 기록 추이 그래프, 최근 12주 주간 추이
 - 기기 저장(`workout-log`), 백업·옮기기 대상에 포함
 
 ### 🔥 Warm-up Calculator
@@ -181,6 +198,7 @@
 ### 📊 사용 통계
 - Google Analytics 이벤트로 어떤 도구가 쓰이는지 기록 (`js/fx.js` 의 `TRACKED` 표와 `window.track()`)
 - 보내는 것: 페이지 이름, 언어, 누른 버튼의 종류(예: `timer_start`, `tool_use`, `card_open`, `backup_export`). 입력한 값이나 기록 내용은 보내지 않음
+- 스크립트 오류도 `js_error` 이벤트로 수집 (우리 사이트 파일에서 난 오류만, 페이지당 최대 3건)
 - GA4 의 "이벤트" 보고서에서 확인. 버튼을 새로 추가하면 `TRACKED` 에 한 줄 추가
 
 ### 🔄 새 버전 반영 (캐시)
@@ -236,7 +254,7 @@ GitHub Pages로 배포합니다.
 
 **배포 방식: GitHub Actions**
 - `main` 에 푸시하면 `.github/workflows/deploy.yml` 이 빌드 → 자동 점검 → 배포. 점검이 실패하면 배포하지 않음
-- 저장소에는 원본만 둠. 번역본(`/en /ja /zh`), 워크아웃 페이지(`/wod`), 번역 사전(`i18n/en.js` 등), `js/wod-links.js`, `events.json` 은 빌드 결과물이라 `.gitignore` 대상
+- 저장소에는 원본만 둠. 번역본(`/en /ja /zh`), 워크아웃·동작 페이지(`/wod`, `/movement`), 공유 이미지(`assets/og`), 번역 사전(`i18n/en.js` 등), `js/wod-links.js`, `events.json` 은 빌드 결과물이라 `.gitignore` 대상
 - 캐시 버전(`?v=`, `BUILD`)은 배포할 때 자동으로 찍힘. 푸시 전에 `bump-version.js` 를 돌릴 필요 없음 (사람이 읽는 `VERSION` 을 올리고 싶을 때만 실행)
 - 로컬에서 보기: `node tools/build-i18n.js && node tools/build-pages.js` 로 결과물을 만든 뒤 정적 서버로 열기
 - 푸시 전 점검: `node tools/smoke-test.mjs` (결과물이 없으면 알아서 만듦)
@@ -295,12 +313,17 @@ node tools/bump-version.js --check  # sw.js 프리캐시 누락만 검사
 │   ├── bump-version.js     # 캐시 버전 갱신 + 프리캐시 검사
 │   ├── build-i18n.js       # 번역 사전 생성 (i18n/strings.js → en/ja/zh.js)
 │   ├── smoke-test.mjs      # 핵심 동작 자동 점검 (헤드리스 브라우저)
-│   ├── build-wods.js       # 워크아웃 개별 페이지(/wod/...) 생성
+│   ├── build-wods.js       # 워크아웃·동작 페이지(/wod, /movement) 생성
+│   ├── wod-movements.js    # 동작 판별 규칙과 언어별 이름
+│   ├── wod-notes.js        # 대표 워크아웃의 운영 팁·스케일 방법
+│   ├── build-og.mjs        # 워크아웃별 공유 미리보기 이미지 (og-template.html 사용)
 │   ├── build-pages.js      # 언어별 정적 페이지(/en, /ja, /zh)와 sitemap.xml 생성
 │   └── fetch-open-data.js  # 오픈 리더보드 표본 수집
 ├── en/ ja/ zh/             # 번역본 (build-pages.js 결과물, 직접 수정 금지)
 ├── .github/workflows/      # 오픈 시즌 데이터 자동 갱신
 ├── my/                     # My Page (기록 백업·옮기기·보호)
+├── plan/                   # Weekly Plan (주간 플래너)
+├── privacy/                # 개인정보처리방침
 ├── log/                    # Workout Log (운동 일지)
 ├── warmup/                 # Warm-up Calculator
 ├── weightlifting/          # 웨이트리프팅 동작 상관관계
