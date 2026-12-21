@@ -54,6 +54,14 @@ const CHECKS = [
         set($('#snatch'), '80');
         const saved = JSON.parse(localStorage.getItem('weightlifting-data') || '{}');
         return saved.exercises && saved.exercises.snatch === '80' && $$('.movement-result-row').length > 0 || JSON.stringify(saved);` },
+    { name: 'timer: 체육관 화면 모드 (?tv=1, 버튼, Esc)', path: '/timer/?tv=1', run: `
+        const on = () => document.documentElement.classList.contains('gym-mode');
+        if (!on()) return '?tv=1 로 켜지지 않음';
+        const hidden = getComputedStyle($('.header-container')).display === 'none' && getComputedStyle($('.timer-display')).position === 'fixed';
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+        const off = !on();
+        $('.timer-gym').click();
+        return hidden && off && on() && /^\\d\\d:\\d\\d$/.test($('.gym-clock').textContent) || [hidden, off, on()].join('/');` },
     { name: 'timer: 모드 전환과 시작·리셋', path: '/timer/', run: `
         $('[data-mode="amrap"]').click();
         if ($('#amrapSettings').style.display === 'none') return 'AMRAP 설정이 안 보임';

@@ -996,4 +996,8 @@ rows.push(
     ["오늘 계획","Today's plan","今日の計画","今日计划"]
 );
 
+rows.push(
+    ["체육관 화면 모드","Gym display mode","ジム表示モード","健身房大屏模式"]
+);
+
 module.exports = rows;

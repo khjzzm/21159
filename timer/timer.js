@@ -783,7 +783,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // 키보드 단축키
     document.addEventListener('keydown', function(e) {
         // input 필드에 포커스가 있으면 키보드 단축키 무시
-        if (e.target.matches('input, textarea, select')) {
+        if (e.target.matches && e.target.matches('input, textarea, select')) {
             return;
         }
 
@@ -1088,7 +1088,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (lapBtn) lapBtn.addEventListener('click', addLap);
     timeDisplay.addEventListener('click', addLap);
     document.addEventListener('keydown', function (e) {
-        if (e.code === 'KeyL' && !e.target.matches('input, textarea, select')) addLap();
+        if (e.code === 'KeyL' && !(e.target.matches && e.target.matches('input, textarea, select'))) addLap();
     });
     renderLaps();
 

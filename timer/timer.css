@@ -762,3 +762,136 @@ body:has(.timer-display.danger)::before {
 @media (prefers-reduced-motion: reduce) {
     .lap-count b.bump { animation: none; }
 }
+
+/* =========================
+   체육관 화면 모드 (html.gym-mode)
+   멀리서도 보이게: 검은 바탕, 큰 숫자, 시계와 워크아웃만.
+========================= */
+.timer-gym {
+    position: absolute;
+    top: 14px;
+    right: 62px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    color: var(--text-tertiary);
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.timer-gym:hover, .timer-gym[aria-pressed="true"] { color: var(--accent-text); border-color: var(--accent-line); }
+.gym-clock { display: none; }
+
+html.gym-mode { overflow: hidden; }
+
+html.gym-mode .header-container,
+html.gym-mode .page-header,
+html.gym-mode .timer-mode-selector,
+html.gym-mode .timer-settings,
+html.gym-mode .sound-settings,
+html.gym-mode .backup-remind,
+html.gym-mode .lang-suggest,
+html.gym-mode .timer-fullscreen { display: none !important; }
+
+html.gym-mode .timer-display {
+    position: fixed;
+    inset: 0;
+    z-index: 1500;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 3vh 3vw 12vh;
+    border: none;
+    border-radius: 0;
+    background: #000;
+    box-shadow: none;
+}
+
+html.gym-mode .timer-display::before { display: none; }
+html.gym-mode .time-display { font-size: min(27vw, 52vh); color: #e0fd53; text-shadow: none; }
+html.gym-mode .timer-display.warning .time-display { color: #ffb020; }
+html.gym-mode .timer-display.danger .time-display { color: #ff4d4d; }
+html.gym-mode .timer-label { font-size: clamp(1.4rem, 3.4vw, 3.4rem); color: #fff; }
+html.gym-mode .timer-wod { font-size: clamp(1.4rem, 3.2vw, 3rem); color: #fff; }
+html.gym-mode .timer-progress { width: 70vw; height: 12px; margin-top: 3vh; background: rgba(255, 255, 255, 0.18); }
+html.gym-mode .round-info { background: transparent; border-color: rgba(255, 255, 255, 0.25); color: #fff; font-size: clamp(1.2rem, 2.6vw, 2.4rem); }
+html.gym-mode .round-number { font-size: clamp(2rem, 5vw, 4.5rem); }
+html.gym-mode .lap-count { color: rgba(255, 255, 255, 0.7); font-size: clamp(14px, 1.6vw, 22px); }
+html.gym-mode .lap-count b { font-size: clamp(44px, 7vw, 110px); color: #e0fd53; }
+html.gym-mode .lap-list { display: none; }
+
+/* 워크아웃이 있으면 시계 왼쪽, 워크아웃 오른쪽 */
+html.gym-mode .timer-display.has-workout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    grid-template-areas: 'main workout' 'round workout';
+    gap: 0 3vw;
+    align-content: center;
+    align-items: center;
+}
+
+html.gym-mode .timer-display.has-workout .timer-main { grid-area: main; }
+html.gym-mode .timer-display.has-workout .round-info,
+html.gym-mode .timer-display.has-workout .lap-wrap { grid-area: round; }
+html.gym-mode .timer-display.has-workout .time-display { font-size: min(19vw, 46vh); }
+
+html.gym-mode .timer-workout {
+    grid-area: workout;
+    align-self: center;
+    margin: 0;
+    padding: 2.4vh 2vw;
+    border-color: rgba(255, 255, 255, 0.25);
+    border-left-color: #e0fd53;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+html.gym-mode .tw-kicker { color: #e0fd53; font-size: clamp(11px, 1vw, 16px); }
+html.gym-mode .tw-rx { color: rgba(255, 255, 255, 0.6); font-size: clamp(11px, 1vw, 16px); }
+html.gym-mode .tw-lines { max-height: 70vh; }
+html.gym-mode .tw-title { color: rgba(255, 255, 255, 0.75); font-size: clamp(17px, 2vw, 34px); }
+html.gym-mode .tw-lines li + li { border-top-color: rgba(255, 255, 255, 0.14); }
+html.gym-mode .tw-lines button { color: #fff; font-size: clamp(17px, 2.1vw, 36px); padding: 1.1vh 0; }
+html.gym-mode .tw-lines button b { color: #e0fd53; font-size: clamp(22px, 2.6vw, 44px); }
+
+/* 현재 시각 */
+html.gym-mode .gym-clock {
+    display: block;
+    position: absolute;
+    top: 2.5vh;
+    left: 3vw;
+    font-family: var(--font-mono);
+    font-size: clamp(16px, 1.8vw, 30px);
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+html.gym-mode .timer-gym {
+    top: 2vh;
+    right: 3vw;
+    color: rgba(255, 255, 255, 0.6);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* 조작 버튼은 아래에 흐리게 두고, 마우스를 올리거나 누르면 또렷해진다 */
+html.gym-mode .timer-controls {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 2.5vh;
+    z-index: 1600;
+    margin: 0;
+    opacity: 0.3;
+    transition: opacity 0.25s;
+}
+
+html.gym-mode .timer-controls:hover,
+html.gym-mode .timer-controls:focus-within { opacity: 1; }

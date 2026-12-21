@@ -342,6 +342,8 @@
         }
         window.addEventListener('error', function (e) {
             // 이미지·스크립트 로딩 실패가 아니라 실행 중 오류만
+            // 광고·분석 등 다른 사이트의 스크립트에서 난 오류는 우리가 고칠 수 없으므로 뺀다
+            if (e && e.filename && e.filename.indexOf(location.origin) !== 0) return;
             if (e && e.message) report(e.message, (e.filename || '') + ':' + (e.lineno || 0));
         });
         window.addEventListener('unhandledrejection', function (e) {

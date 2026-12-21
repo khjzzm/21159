@@ -38,6 +38,46 @@
         else (card.requestFullscreen || card.webkitRequestFullscreen).call(card);
     });
 
+    // ---------- 체육관 화면 모드 ----------
+    // TV 나 큰 모니터에 띄워 멀리서 보는 용도. 헤더·설정·광고를 숨기고 시계와 워크아웃만 화면 가득 보여 준다.
+    // 전체 화면 API 를 쓰지 않아 화면 공유·캐스팅 중인 탭에서도 그대로 된다. /timer/?tv=1 로 바로 열 수 있다.
+    var gymButton = document.createElement('button');
+    gymButton.type = 'button';
+    gymButton.className = 'timer-gym';
+    gymButton.setAttribute('aria-label', '체육관 화면 모드');
+    gymButton.setAttribute('aria-pressed', 'false');
+    gymButton.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg>';
+    card.appendChild(gymButton);
+
+    var gymClock = document.createElement('div');
+    gymClock.className = 'gym-clock';
+    gymClock.setAttribute('aria-hidden', 'true');
+    gymClock.setAttribute('data-no-i18n', '');
+    card.appendChild(gymClock);
+    var clockTimer = null;
+
+    function tickClock() {
+        var d = new Date();
+        gymClock.textContent = (d.getHours() < 10 ? '0' : '') + d.getHours() + ':' + (d.getMinutes() < 10 ? '0' : '') + d.getMinutes();
+    }
+
+    function setGym(on) {
+        document.documentElement.classList.toggle('gym-mode', on);
+        gymButton.setAttribute('aria-pressed', String(on));
+        clearInterval(clockTimer);
+        if (on) {
+            tickClock();
+            clockTimer = setInterval(tickClock, 10000);
+            window.scrollTo(0, 0);
+        }
+        if (window.track) window.track('timer_gym_mode', { on: on ? 1 : 0 });
+    }
+    gymButton.addEventListener('click', function () { setGym(!document.documentElement.classList.contains('gym-mode')); });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && document.documentElement.classList.contains('gym-mode')) setGym(false);
+    });
+    if (/[?&]tv=1/.test(location.search)) setGym(true);
+
     // ---------- 숫자 굴림 ----------
     var lastText = '';
     var rendering = false;
