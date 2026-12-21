@@ -1,5 +1,6 @@
 # 오픈 시즌 동안 리더보드 표본을 매일 다시 받아 Open Percentile 데이터를 갱신한다.
-# 바뀐 것이 있을 때만 캐시 버전을 올리고 커밋한다. Actions 탭에서 수동 실행도 가능하다.
+# 바뀐 것이 있을 때만 데이터를 커밋한다. 커밋 뒤에는 Deploy 워크플로가 이어서 빌드·배포한다.
+# Actions 탭에서 수동 실행도 가능하다.
 name: Open leaderboard data
 
 on:
@@ -55,7 +56,6 @@ jobs:
             echo "변경 없음"
             exit 0
           fi
-          node tools/bump-version.js
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A

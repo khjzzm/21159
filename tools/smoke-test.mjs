@@ -12,7 +12,7 @@
  * true 를 돌려주면 통과, 그 밖의 값(주로 설명 문자열)을 돌려주면 실패다.
  * 페이지 안에서 쓸 수 있는 도우미: $(선택자), $$(선택자), set(요소, 값), wait(ms), visible(요소).
  */
-import { spawn } from 'node:child_process';
+import { spawn, execFileSync } from 'node:child_process';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -257,6 +257,12 @@ function findBrowser() {
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function main() {
+    // 번역본·워크아웃 페이지는 저장소에 없는 빌드 결과물이다. 없으면 먼저 만든다.
+    if (!fs.existsSync(path.join(ROOT, 'en', 'index.html')) || !fs.existsSync(path.join(ROOT, 'wod', 'index.html')) || !fs.existsSync(path.join(ROOT, 'i18n', 'en.js'))) {
+        console.log('빌드 결과물이 없어 먼저 만듭니다 (build-i18n, build-pages)…');
+        execFileSync(process.execPath, [path.join(ROOT, 'tools', 'build-i18n.js')], { stdio: 'ignore' });
+        execFileSync(process.execPath, [path.join(ROOT, 'tools', 'build-pages.js')], { stdio: 'ignore' });
+    }
     const browserPath = findBrowser();
     if (!browserPath) { console.error('Chrome/Edge 를 찾지 못했습니다. CHROME_PATH 로 경로를 지정하세요.'); process.exit(2); }
     await new Promise(r => server.listen(0, '127.0.0.1', r));

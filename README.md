@@ -234,10 +234,13 @@ python -m http.server 8000
 
 GitHub Pages로 배포합니다.
 
-**배포 방식 (전환 중)**
-- 지금: 브랜치 배포. CSS/JS를 수정했다면 푸시 전에 `node tools/bump-version.js` 로 캐시 버전을 갱신하고, 생성된 번역본·워크아웃 페이지까지 함께 커밋
-- 전환 후: `.github/workflows/deploy.yml` 이 푸시를 받을 때마다 빌드(`bump-version.js --stamp`) → 자동 점검 → 배포. 저장소에는 원본만 두고 `/en /ja /zh /wod` 같은 생성 파일은 커밋하지 않음
-- 전환 방법: 저장소 Settings → Pages → Source 를 "GitHub Actions" 로 변경 (그 전까지 deploy.yml 은 아무것도 하지 않음). 전환이 확인되면 생성 파일을 저장소에서 빼고 `.gitignore` 에 추가
+**배포 방식: GitHub Actions**
+- `main` 에 푸시하면 `.github/workflows/deploy.yml` 이 빌드 → 자동 점검 → 배포. 점검이 실패하면 배포하지 않음
+- 저장소에는 원본만 둠. 번역본(`/en /ja /zh`), 워크아웃 페이지(`/wod`), 번역 사전(`i18n/en.js` 등), `js/wod-links.js`, `events.json` 은 빌드 결과물이라 `.gitignore` 대상
+- 캐시 버전(`?v=`, `BUILD`)은 배포할 때 자동으로 찍힘. 푸시 전에 `bump-version.js` 를 돌릴 필요 없음 (사람이 읽는 `VERSION` 을 올리고 싶을 때만 실행)
+- 로컬에서 보기: `node tools/build-i18n.js && node tools/build-pages.js` 로 결과물을 만든 뒤 정적 서버로 열기
+- 푸시 전 점검: `node tools/smoke-test.mjs` (결과물이 없으면 알아서 만듦)
+- 되돌리기: Settings → Pages → Source 를 "Deploy from a branch" 로 바꾸면 브랜치 배포로 돌아가지만, 그때는 결과물을 다시 커밋해야 함
 
 ```bash
 node tools/bump-version.js          # HTML의 ?v= 와 sw.js CACHE_NAME(patch) 갱신
