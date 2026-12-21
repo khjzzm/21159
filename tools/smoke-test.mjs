@@ -242,6 +242,22 @@ const CHECKS = [
         set($('#log-search'), 'zzz');
         const none = $('#log-trend').hidden;
         return rows === 2 && trend && none && $$('.week-col').length === 12 && /1/.test($('.week-col.is-now .week-num').textContent) || [rows, trend, none].join('/');` },
+    { name: '주간 플래너: 추가·완료(일지 반영)·삭제', path: '/plan/', run: `
+        const day = $('.plan-day.is-today');
+        if (!day) return '오늘 칸이 없음';
+        const input = day.querySelector('.plan-add input');
+        input.value = 'Fran';
+        day.querySelector('.plan-add button').click();
+        const link = $('.plan-day.is-today a.plan-name');
+        if (!link || link.getAttribute('href') !== '/wod/fran/') return '워크아웃 링크 없음';
+        const box = $('.plan-day.is-today .plan-check input');
+        box.checked = true;
+        box.dispatchEvent(new Event('change', { bubbles: true }));
+        const log = JSON.parse(localStorage.getItem('workout-log') || '[]');
+        const counts = $('#plan-done').textContent + '/' + $('#plan-total').textContent;
+        $('.plan-day.is-today .plan-del').click();
+        const left = Object.keys(JSON.parse(localStorage.getItem('week-plan') || '{}')).length;
+        return log.length === 1 && log[0].t === 'Fran' && counts === '1/1' && left === 0 || [log.length, counts, left].join(' ');` },
     { name: '홈: My Page 오늘 요약', path: '/my/', run: `
         const links = $$('#my-quick a').length;
         return links === 6 && $('#my-date').textContent.length > 3 && $('#my-streak').textContent === '0' || links + ' ' + $('#my-date').textContent;` },

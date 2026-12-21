@@ -1,0 +1,185 @@
+/* =========================
+   주간 플래너 (plan/)
+========================= */
+.plan-page { max-width: 1100px; }
+
+.plan-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+}
+
+.plan-week { display: flex; align-items: center; gap: 8px; }
+
+.plan-week strong {
+    min-width: 190px;
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--text-primary);
+}
+
+.plan-week button {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.plan-week .plan-now { font-size: 13px; font-weight: 700; }
+.plan-week button:hover { color: var(--accent-text); border-color: var(--accent-line); }
+.plan-summary { display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 700; color: var(--text-tertiary); }
+.plan-summary b { font-family: var(--font-display); font-size: 26px; font-weight: 600; color: var(--accent-text); }
+.btn-sm { min-height: 36px; padding: 0 14px; font-size: 13px; }
+
+.plan-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.plan-day {
+    display: flex;
+    flex-direction: column;
+    min-height: 200px;
+    padding: 12px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    background: var(--bg-secondary);
+}
+
+.plan-day.is-today { border-color: var(--accent-line); box-shadow: 0 0 0 1px var(--accent-line); }
+.plan-day.is-past { opacity: 0.72; }
+
+.plan-day header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line-soft);
+}
+
+.plan-day header strong { font-family: var(--font-display); font-size: 18px; font-weight: 600; text-transform: uppercase; color: var(--text-primary); }
+.plan-day.is-today header strong { color: var(--accent-text); }
+.plan-day header span { font-family: var(--font-mono); font-size: 11px; color: var(--text-tertiary); }
+
+.plan-items { flex: 1; margin: 0 0 10px; padding: 0; list-style: none; }
+
+.plan-items li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 0;
+}
+
+.plan-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-decoration: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+a.plan-name:hover { color: var(--accent-text); }
+.plan-items .is-done .plan-name { color: var(--text-tertiary); text-decoration: line-through; }
+
+.plan-check { display: inline-flex; cursor: pointer; }
+.plan-check input { position: absolute; opacity: 0; width: 0; height: 0; }
+
+.plan-check span {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--border-medium);
+    border-radius: 6px;
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+.plan-check input:checked + span {
+    border-color: var(--accent-primary);
+    background: var(--accent-primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L19 7'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+
+.plan-check input:focus-visible + span { outline: 2px solid var(--accent-line); outline-offset: 2px; }
+
+.plan-go, .plan-del {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    font-size: 12px;
+    color: var(--text-tertiary);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.plan-go:hover { color: var(--accent-text); }
+.plan-del { font-size: 16px; }
+.plan-del:hover { color: var(--danger); }
+
+.plan-add { display: flex; gap: 4px; }
+
+.plan-add input {
+    flex: 1;
+    min-width: 0;
+    height: 34px;
+    margin: 0;
+    padding: 0 8px;
+    font-size: 13px;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+.plan-add button {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    background: transparent;
+    font-size: 18px;
+    line-height: 1;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.plan-add button:hover { color: var(--accent-text); border-color: var(--accent-line); }
+
+@media (max-width: 1000px) {
+    .plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .plan-day { min-height: 0; }
+}
+
+@media (max-width: 520px) {
+    .plan-grid { grid-template-columns: 1fr; }
+    .plan-week strong { min-width: 0; font-size: 17px; }
+    .plan-add input { font-size: 16px; height: 40px; }
+    .plan-add button { width: 40px; height: 40px; }
+}
+
+/* 7칸으로 나란히 놓이는 넓은 화면: 칸이 좁아 이름이 잘리므로 이름은 줄바꿈하고 버튼은 아랫줄로 내린다 */
+@media (min-width: 1001px) {
+    .plan-items li { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 6px; padding: 7px 0; border-bottom: 1px solid var(--line-soft); }
+    .plan-items li:last-child { border-bottom: none; }
+    .plan-name { flex: 1 1 calc(100% - 30px); white-space: normal; overflow: visible; line-height: 1.3; word-break: break-word; }
+    .plan-go { margin-left: auto; }
+}

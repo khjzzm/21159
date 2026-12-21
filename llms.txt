@@ -101,6 +101,10 @@
 - URL: https://21-15-9.com/movement/
 - 동작별 워크아웃 모음 (예: https://21-15-9.com/movement/thruster/). 그 동작이 들어간 Hero WOD, The Girls, Open 워크아웃 목록
 
+### Weekly Plan
+- URL: https://21-15-9.com/plan/
+- 요일별 운동 계획, 완료 표시 시 운동 일지에 기록, 타이머·워크아웃 페이지 연결 (기기 저장)
+
 ### Percent Table
 - URL: https://21-15-9.com/percent/
 - 1RM 기준 50~100% 훈련 무게표, RPE 표, Prilepin 표

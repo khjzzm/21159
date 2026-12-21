@@ -144,6 +144,14 @@
         fallback.forEach(function (item) {
             if (tools.length < 6 && !tools.some(function (x) { return x.href === item.href; })) tools.push(item);
         });
+        // 오늘 계획 (주간 플래너)
+        var planned = (readJson('week-plan', {})[today] || []).filter(function (x) { return !x.done; });
+        var planEl = document.getElementById('my-plan');
+        if (planEl && planned.length) {
+            document.getElementById('my-plan-list').textContent = planned.map(function (x) { return x.t; }).join(' · ');
+            planEl.hidden = false;
+        }
+
         // 즐겨찾기한 워크아웃
         var favs = readJson('fav-wods', []);
         var favBox = document.getElementById('my-favs');

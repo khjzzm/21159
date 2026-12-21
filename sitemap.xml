@@ -2201,6 +2201,50 @@
         <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/percent/"/>
     </url>
     <url>
+        <loc>https://21-15-9.com/plan/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/plan/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/plan/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/plan/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/plan/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/plan/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/en/plan/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/plan/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/plan/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/plan/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/plan/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/plan/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/ja/plan/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/plan/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/plan/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/plan/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/plan/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/plan/"/>
+    </url>
+    <url>
+        <loc>https://21-15-9.com/zh/plan/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://21-15-9.com/plan/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://21-15-9.com/en/plan/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://21-15-9.com/ja/plan/"/>
+        <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://21-15-9.com/zh/plan/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://21-15-9.com/plan/"/>
+    </url>
+    <url>
         <loc>https://21-15-9.com/plates/</loc>
         <lastmod>2026-03-13</lastmod>
         <changefreq>monthly</changefreq>

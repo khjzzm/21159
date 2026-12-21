@@ -163,6 +163,7 @@
         '/open-percentile/': '퍼센타일 순위 percentile',
         '/benchmark/': 'pr 개인 기록 my',
         '/log/': '운동 일지 달력 기록 log',
+        '/plan/': '주간 플래너 계획 스케줄 프로그램 plan',
         '/my/': '마이페이지 내 기록 백업 내보내기 가져오기 옮기기 동기화 backup export',
         '/warmup/': '워밍업 웜업 세트 warm'
     };

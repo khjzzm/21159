@@ -978,4 +978,22 @@ rows.push(
     ["기록 검색","Search entries","記録を検索","搜索记录"]
 );
 
+// 주간 플래너 (/plan/)
+rows.push(
+    ["Weekly Plan — 주간 운동 플래너 | 21-15-9","Weekly Plan — weekly training planner | 21-15-9","Weekly Plan — 週間トレーニングプランナー | 21-15-9","Weekly Plan — 每周训练计划 | 21-15-9"],
+    ["주간 운동 플래너 - 요일별로 할 워크아웃을 미리 정해 두고, 당일에 타이머로 시작해 완료하면 운동 일지에 남깁니다. 기록은 내 기기에만 저장됩니다.","Weekly training planner - decide your workouts for each day in advance, start them with the timer and log them when done. Everything stays on your device.","週間トレーニングプランナー - 曜日ごとのワークアウトを事前に決め、当日はタイマーで開始、完了したらトレーニング日誌に残します。記録は端末にのみ保存されます。","每周训练计划 - 提前安排每天的训练，当天用计时器开始，完成后记入训练日志。数据仅保存在你的设备上。"],
+    ["이번 주에 할 운동을 미리 정해 두세요","Plan your workouts for the week ahead","今週のワークアウトを先に決めておきましょう","提前安排好本周的训练"],
+    ["이전 주","Previous week","前の週","上一周"],
+    ["다음 주","Next week","次の週","下一周"],
+    ["지난주 복사","Copy last week","先週をコピー","复制上周"],
+    ["완료로 표시하면 그 날짜의 운동 일지에도 남습니다. 워크아웃 이름을 누르면 내용을, ▶ 를 누르면 타이머를 엽니다. 계획은 이 기기에만 저장되며 My Page 의 백업에 포함됩니다.","Marking an item done also adds it to the workout log for that date. Tap a workout name for its details, or ▶ to open the timer. Plans are stored only on this device and are included in the My Page backup.","完了にすると、その日付のトレーニング日誌にも記録されます。ワークアウト名を押すと内容を、▶ を押すとタイマーを開きます。計画はこの端末にのみ保存され、My Page のバックアップに含まれます。","标记为完成后，会同时记入该日期的训练日志。点击训练名称查看内容，点击 ▶ 打开计时器。计划仅保存在此设备上，并包含在 My Page 的备份中。"],
+    ["운동 추가","Add workout","ワークアウトを追加","添加训练"],
+    ["추가","Add","追加","添加"],
+    ["운동 일지에도 기록했습니다.","Added to the workout log too.","トレーニング日誌にも記録しました。","已同时记入训练日志。"],
+    ["복사할 지난주 계획이 없습니다.","There is no plan from last week to copy.","コピーする先週の計画がありません。","没有可复制的上周计划。"],
+    ["지난주 계획을 복사했습니다.","Copied last week's plan.","先週の計画をコピーしました。","已复制上周计划。"],
+    ["주간 계획","Weekly plan","週間計画","每周计划"],
+    ["오늘 계획","Today's plan","今日の計画","今日计划"]
+);
+
 module.exports = rows;

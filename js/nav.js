@@ -52,6 +52,7 @@
                 { href: '/open-percentile/', label: 'Open Percentile' },
                 { href: '/benchmark/', label: 'My PR' },
                 { href: '/log/', label: 'Workout Log' },
+                { href: '/plan/', label: 'Weekly Plan' },
                 { href: '/my/', label: 'My Page' }
             ]
         }

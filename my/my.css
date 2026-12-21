@@ -232,3 +232,8 @@
 .my-favs { margin-bottom: 16px; }
 .my-favs h2 { margin: 0 0 12px; font-size: 17px; font-weight: 700; color: var(--text-primary); }
 .my-favs[hidden] { display: none; }
+
+.my-plan { margin: 0 0 12px; font-size: 13px; }
+.my-plan[hidden] { display: none; }
+.my-plan a { color: var(--text-tertiary); text-decoration: none; font-weight: 700; }
+.my-plan strong { color: var(--text-primary); }
