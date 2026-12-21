@@ -373,3 +373,18 @@
 .tool-note a { color: var(--accent-text); font-weight: 700; text-decoration: none; white-space: nowrap; }
 
 .season-ics { min-height: 34px; padding: 0 14px; font-size: 13px; margin-left: auto; }
+
+/* 안내문 페이지 (개인정보처리방침) */
+.policy-page .tool-card p,
+.policy-page .tool-card li {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-secondary);
+}
+
+.policy-page .tool-card p { margin: 0 0 12px; }
+.policy-page .tool-card p:last-child { margin-bottom: 0; }
+.policy-list { margin: 0 0 12px; padding-left: 20px; }
+.policy-list li { margin-bottom: 6px; }
+.policy-page a { color: var(--accent-text); font-weight: 600; text-decoration: none; }
+.policy-date { font-size: 13px !important; color: var(--text-tertiary) !important; }

@@ -887,4 +887,43 @@ rows.push(
     ["캘린더에 추가","Add to calendar","カレンダーに追加","添加到日历"]
 );
 
+// 개인정보처리방침 (/privacy/)
+rows.push(
+    ["개인정보처리방침 | 21-15-9","Privacy Policy | 21-15-9","プライバシーポリシー | 21-15-9","隐私政策 | 21-15-9"],
+    ["21-15-9 개인정보처리방침 - 회원 가입이 없고 운동 기록은 내 기기에만 저장됩니다. 방문 통계와 광고에 쓰이는 쿠키, 외부 서비스 이용 내용을 안내합니다.","21-15-9 privacy policy - there are no accounts and your training records stay on your device. Explains the cookies used for visit statistics and ads, and the external services involved.","21-15-9 プライバシーポリシー - 会員登録はなく、トレーニング記録は端末にのみ保存されます。アクセス統計と広告に使われる Cookie、外部サービスの利用についてご案内します。","21-15-9 隐私政策 - 无需注册，训练记录仅保存在你的设备上。说明用于访问统计和广告的 Cookie 以及所使用的外部服务。"],
+    ["무엇을 수집하고 무엇을 수집하지 않는지","What is collected and what is not","収集するもの、しないもの","收集什么，不收集什么"],
+    ["한눈에 보기","At a glance","概要","概览"],
+    ["회원 가입과 로그인이 없습니다. 이름, 이메일, 전화번호를 받지 않습니다.","There is no sign-up or login. We do not ask for your name, email or phone number.","会員登録やログインはありません。氏名、メールアドレス、電話番号は取得しません。","无需注册或登录。我们不收集姓名、邮箱或电话号码。"],
+    ["운동 일지, My PR, 계산기에 넣은 값은 내 기기의 브라우저에만 저장되고 서버로 보내지 않습니다.","Your workout log, My PR records and calculator inputs are stored only in your browser and are not sent to a server.","トレーニング日誌、My PR、計算ツールの入力値は端末のブラウザにのみ保存され、サーバーには送信されません。","训练日志、My PR 以及计算器中输入的数值仅保存在你设备的浏览器中，不会发送到服务器。"],
+    ["방문 통계(Google Analytics)와 광고(Google AdSense)를 위해 Google 이 쿠키를 사용합니다.","Google uses cookies for visit statistics (Google Analytics) and advertising (Google AdSense).","アクセス統計（Google Analytics）と広告（Google AdSense）のために Google が Cookie を使用します。","Google 会为访问统计（Google Analytics）和广告（Google AdSense）使用 Cookie。"],
+    ["내 기기에 저장되는 것","What is stored on your device","端末に保存されるもの","保存在你设备上的内容"],
+    ["아래 내용은 브라우저의 저장 공간(localStorage)에 들어가며, 운영자는 볼 수 없습니다. 브라우저의 사이트 데이터를 지우면 함께 사라집니다.","The following is kept in your browser storage (localStorage). The site operator cannot see it. Clearing site data in your browser removes it.","以下の内容はブラウザの保存領域（localStorage）に保存され、運営者は閲覧できません。ブラウザのサイトデータを消去すると一緒に消えます。","以下内容保存在浏览器存储（localStorage）中，运营者无法查看。清除浏览器的网站数据后会一并删除。"],
+    ["운동 일지, My PR 기록과 추이, Benchmark WOD 기록, 1RM · 역도 PR 이력","Workout log, My PR records and history, Benchmark WOD records, 1RM and lifting PR history","トレーニング日誌、My PR の記録と推移、Benchmark WOD の記録、1RM・リフティング PR 履歴","训练日志、My PR 记录与变化、Benchmark WOD 记录、1RM 与举重 PR 历史"],
+    ["계산기에 마지막으로 넣은 값, 커스텀 타이머 구성, 최근 사용한 도구 목록","The last values you entered in calculators, custom timer setups and your recently used tools","計算ツールに最後に入力した値、カスタムタイマーの構成、最近使ったツールの一覧","计算器中最后输入的数值、自定义计时器配置、最近使用的工具列表"],
+    ["화면 설정: 라이트·다크 모드, 언어, 음성 카운트 사용 여부","Display settings: light or dark mode, language, and whether voice count is on","表示設定: ライト・ダークモード、言語、音声カウントのオン・オフ","显示设置：浅色或深色模式、语言、是否开启语音计数"],
+    ["\"다른 기기로 옮기기\"의 링크와 QR 코드에는 기록이 통째로 들어 있습니다. 링크를 받은 사람은 그 기록을 볼 수 있으니 본인 기기 사이에서만 쓰세요. 기록은 주소의 # 뒤에 담겨 서버로 전송되지 않습니다.","The link and QR code from \"Move to another device\" contain your records in full. Anyone with the link can read them, so use it only between your own devices. The records sit after the # in the address and are not sent to a server.","「別の端末へ移す」のリンクと QR コードには記録がそのまま入っています。リンクを受け取った人は記録を見られるため、自分の端末間でのみ使ってください。記録はアドレスの # 以降に入っており、サーバーには送信されません。","“转移到其他设备”的链接和二维码中包含完整记录。拿到链接的人可以查看这些记录，请仅在自己的设备之间使用。记录位于地址的 # 之后，不会发送到服务器。"],
+    ["방문 통계 (Google Analytics)","Visit statistics (Google Analytics)","アクセス統計（Google Analytics）","访问统计（Google Analytics）"],
+    ["어떤 페이지와 도구가 쓰이는지 알기 위해 Google Analytics 를 사용합니다. Google 이 쿠키와 기기·브라우저 정보, 대략적인 지역을 수집합니다.","We use Google Analytics to learn which pages and tools are used. Google collects cookies, device and browser information and approximate location.","どのページやツールが使われているかを把握するために Google Analytics を使用しています。Google が Cookie、端末・ブラウザ情報、おおよその地域を収集します。","我们使用 Google Analytics 了解哪些页面和工具被使用。Google 会收集 Cookie、设备与浏览器信息以及大致地区。"],
+    ["이 사이트가 추가로 보내는 것은 \"어느 페이지에서 어떤 버튼을 눌렀는지\"(예: 타이머 시작, 계산, 이미지 카드 열기)와 화면 언어뿐입니다. 입력한 무게·시간·기록 내용은 보내지 않습니다.","The only extra information this site sends is which button was pressed on which page (for example starting the timer, calculating, opening an image card) and the display language. The weights, times and records you enter are never sent.","このサイトが追加で送信するのは「どのページでどのボタンを押したか」（例: タイマー開始、計算、画像カードを開く）と表示言語だけです。入力した重量・時間・記録内容は送信しません。","本站额外发送的只有“在哪个页面点击了哪个按钮”（例如开始计时、计算、打开图片卡片）以及界面语言。你输入的重量、时间和记录内容不会被发送。"],
+    ["Google Analytics 차단 부가 기능으로 수집을 막을 수 있습니다.","You can block collection with the Google Analytics opt-out add-on.","Google アナリティクス オプトアウト アドオンで収集を止めることができます。","你可以使用 Google Analytics 停用扩展程序来阻止收集。"],
+    ["광고 (Google AdSense)","Advertising (Google AdSense)","広告（Google AdSense）","广告（Google AdSense）"],
+    ["사이트 운영비를 위해 Google AdSense 광고를 싣습니다. Google 과 제휴사는 쿠키를 사용해 이 사이트와 다른 사이트 방문 기록을 바탕으로 광고를 보여 줄 수 있습니다.","We show Google AdSense ads to cover running costs. Google and its partners may use cookies to serve ads based on your visits to this and other sites.","サイト運営費のために Google AdSense の広告を掲載しています。Google と提携事業者は Cookie を使用し、このサイトや他のサイトへのアクセス履歴に基づいて広告を表示することがあります。","为支付网站运营成本，我们投放 Google AdSense 广告。Google 及其合作伙伴可能使用 Cookie，根据你访问本站及其他网站的记录展示广告。"],
+    ["맞춤 광고는 Google 광고 설정에서 끌 수 있습니다.","You can turn off personalised ads in Google Ads Settings.","パーソナライズ広告は Google の広告設定でオフにできます。","你可以在 Google 广告设置中关闭个性化广告。"],
+    ["Google 이 정보를 사용하는 방식","How Google uses information","Google による情報の利用方法","Google 如何使用信息"],
+    ["그 밖의 외부 서비스","Other external services","その他の外部サービス","其他外部服务"],
+    ["글꼴 파일을 jsDelivr 에서 받습니다. 이때 접속 IP 가 해당 서비스에 전달됩니다.","Font files are loaded from jsDelivr, which receives your IP address when they are requested.","フォントファイルを jsDelivr から読み込みます。その際、接続元 IP が当該サービスに伝わります。","字体文件从 jsDelivr 加载，请求时你的 IP 地址会传给该服务。"],
+    ["WOD Search 와 Random WOD 는 고른 검색 조건(동작, 장비 등)을 워크아웃 검색 서버로 보냅니다. 개인을 식별하는 정보는 포함하지 않습니다.","WOD Search and Random WOD send the search conditions you choose (movements, equipment and so on) to a workout search server. No personally identifying information is included.","WOD Search と Random WOD は、選んだ検索条件（種目、器具など）をワークアウト検索サーバーに送信します。個人を識別する情報は含みません。","WOD Search 和 Random WOD 会将你选择的搜索条件（动作、器械等）发送到训练搜索服务器，其中不包含可识别个人身份的信息。"],
+    ["Open Percentile 은 미리 받아 둔 리더보드 표본으로 계산하므로 입력한 점수를 밖으로 보내지 않습니다. 표본이 없는 조건에서만 CrossFit Games 리더보드를 직접 또는 공개 중계 서버를 거쳐 조회하며, 이때도 점수는 보내지 않습니다.","Open Percentile is calculated from leaderboard samples downloaded in advance, so the score you enter is not sent anywhere. Only when no sample exists does it query the CrossFit Games leaderboard, directly or through a public relay server, and your score is still not sent.","Open Percentile は事前に取得したリーダーボードのサンプルで計算するため、入力したスコアを外部に送信しません。サンプルがない条件でのみ CrossFit Games のリーダーボードを直接または公開中継サーバー経由で照会しますが、その場合もスコアは送信しません。","Open Percentile 使用预先下载的排行榜样本进行计算，因此不会将你输入的成绩发送到外部。仅在没有样本的条件下才会直接或通过公共中继服务器查询 CrossFit Games 排行榜，此时也不会发送成绩。"],
+    ["사이트는 GitHub Pages 에서 제공되며, GitHub 이 접속 기록(IP 등)을 남길 수 있습니다.","The site is served by GitHub Pages, and GitHub may keep access logs such as IP addresses.","サイトは GitHub Pages で配信されており、GitHub がアクセス記録（IP など）を保存することがあります。","本站由 GitHub Pages 提供服务，GitHub 可能会保留访问日志（如 IP 地址）。"],
+    ["내 정보 지우기","Deleting your data","データの削除","删除你的数据"],
+    ["기기에 저장된 기록은 My Page 의 \"전체 삭제\"나 브라우저의 사이트 데이터 삭제로 언제든 지울 수 있습니다. 운영자가 보관하는 기록은 없습니다.","You can erase the records on your device at any time with \"Delete all\" on My Page or by clearing site data in your browser. The operator holds no copy of them.","端末に保存された記録は、My Page の「すべて削除」やブラウザのサイトデータ消去でいつでも削除できます。運営者が保管している記録はありません。","你可以随时通过 My Page 的“全部删除”或清除浏览器网站数据来删除设备上的记录。运营者不保留任何记录。"],
+    ["My Page 에서 기록 관리하기 →","Manage your records on My Page →","My Page で記録を管理 →","在 My Page 管理记录 →"],
+    ["문의와 변경","Contact and changes","お問い合わせと変更","联系与变更"],
+    ["이 방침에 대한 문의는 아래 메일로 보내 주세요.","For questions about this policy, write to the address below.","このポリシーに関するお問い合わせは下記のメールアドレスまでお送りください。","如对本政策有疑问，请发送邮件至以下地址。"],
+    ["내용이 바뀌면 이 페이지에 반영하고 아래 날짜를 고칩니다. 로그인 기능이 추가되면 수집하는 항목을 이 페이지에 먼저 적겠습니다.","If this policy changes we will update this page and the date below. If a login feature is added, the data it collects will be listed here first.","内容が変わった場合はこのページに反映し、下記の日付を更新します。ログイン機能を追加する場合は、収集する項目を先にこのページに記載します。","如内容有变更，将在本页面更新并修改下方日期。若将来增加登录功能，会先在本页面列出所收集的项目。"],
+    ["최종 수정일","Last updated","最終更新日","最后更新"],
+    ["개인정보처리방침","Privacy Policy","プライバシーポリシー","隐私政策"],
+    ["개인정보처리방침 →","Privacy Policy →","プライバシーポリシー →","隐私政策 →"]
+);
+
 module.exports = rows;

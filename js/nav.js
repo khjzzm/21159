@@ -198,6 +198,8 @@
                         '<li><a href="https://github.com/khjzzm" target="_blank" rel="noopener" class="sidebar-ext-link">GitHub</a></li>' +
                         '<li class="sidebar-sep" aria-hidden="true">|</li>' +
                         '<li><a href="mailto:khjzzm@gmail.com" class="sidebar-ext-link">Mail</a></li>' +
+                        '<li class="sidebar-sep" aria-hidden="true">|</li>' +
+                        '<li><a href="' + L('/privacy/') + '" class="sidebar-ext-link">Privacy</a></li>' +
                     '</ul></nav>' +
                 '</div>' +
             '</nav>';
