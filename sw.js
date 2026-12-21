@@ -1,6 +1,9 @@
-const CACHE_NAME = '21-15-9-v1.14.37';
-// HTML 이 CSS/JS 에 붙이는 ?v= 값과 같은 배포 표시. tools/bump-version.js 가 함께 바꾼다.
-const BUILD = '1797771459';
+// 사람이 읽는 버전. tools/bump-version.js 가 올린다.
+const VERSION = 'v1.14.38';
+// 배포 표시: HTML 이 CSS/JS 에 붙이는 ?v= 값과 같다. 페이지가 "내가 최신인가"를 확인할 때도 쓴다.
+const BUILD = '1797830153';
+// 배포마다 달라야 이전 배포의 저장본이 지워진다 (서버에서 빌드하면 VERSION 은 같을 수 있다)
+const CACHE_NAME = '21-15-9-' + VERSION + '-' + BUILD;
 const urlsToCache = [
   '/',
   '/index.html',

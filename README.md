@@ -232,7 +232,12 @@ python -m http.server 8000
 
 ## 배포
 
-GitHub Pages로 배포합니다. CSS/JS를 수정했다면 푸시 전에 캐시 버전을 갱신하세요.
+GitHub Pages로 배포합니다.
+
+**배포 방식 (전환 중)**
+- 지금: 브랜치 배포. CSS/JS를 수정했다면 푸시 전에 `node tools/bump-version.js` 로 캐시 버전을 갱신하고, 생성된 번역본·워크아웃 페이지까지 함께 커밋
+- 전환 후: `.github/workflows/deploy.yml` 이 푸시를 받을 때마다 빌드(`bump-version.js --stamp`) → 자동 점검 → 배포. 저장소에는 원본만 두고 `/en /ja /zh /wod` 같은 생성 파일은 커밋하지 않음
+- 전환 방법: 저장소 Settings → Pages → Source 를 "GitHub Actions" 로 변경 (그 전까지 deploy.yml 은 아무것도 하지 않음). 전환이 확인되면 생성 파일을 저장소에서 빼고 `.gitignore` 에 추가
 
 ```bash
 node tools/bump-version.js          # HTML의 ?v= 와 sw.js CACHE_NAME(patch) 갱신

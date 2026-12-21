@@ -5,10 +5,11 @@
  *   node tools/bump-version.js          # patch 버전 +1 (v1.12.0 → v1.12.1)
  *   node tools/bump-version.js minor    # minor 버전 +1
  *   node tools/bump-version.js --check  # 변경 없이 sw.js 프리캐시 누락만 검사
+ *   node tools/bump-version.js --stamp  # 버전 번호는 그대로, 배포 표시만 갱신 (GitHub Actions 배포가 사용)
  *
  * 하는 일
  *   1. 모든 HTML의 ?v=<숫자> 를 현재 시각(초)으로 교체
- *   2. sw.js 의 CACHE_NAME 버전 증가
+ *   2. sw.js 의 VERSION 증가와 BUILD(배포 표시) 갱신
  *   3. HTML이 참조하는 로컬 CSS/JS가 sw.js 프리캐시 목록에 있는지 검사
  *   4. 언어별 정적 페이지(/en, /ja, /zh)를 다시 생성 (tools/build-pages.js)
  */
@@ -68,14 +69,15 @@ for (const page of pages) {
 console.log('?v=' + stamp + ' → ' + count + '곳');
 
 // 2. CACHE_NAME 증가
-const m = sw.match(/(const CACHE_NAME = '21-15-9-v)(\d+)\.(\d+)\.(\d+)(')/);
+const m = sw.match(/(const VERSION = 'v)(\d+)\.(\d+)\.(\d+)(')/);
 if (!m) {
-    console.error('sw.js 에서 CACHE_NAME 을 찾지 못했습니다.');
+    console.error('sw.js 에서 VERSION 을 찾지 못했습니다.');
     process.exit(1);
 }
 let [major, minor, patch] = [m[2], m[3], m[4]].map(Number);
 if (arg === 'major') { major++; minor = 0; patch = 0; }
 else if (arg === 'minor') { minor++; patch = 0; }
+else if (arg === '--stamp') { /* 배포 서버용: 버전 번호는 그대로 두고 배포 표시만 새로 찍는다 */ }
 else { patch++; }
 const version = major + '.' + minor + '.' + patch;
 sw = sw.replace(m[0], m[1] + version + m[5]);
@@ -86,7 +88,7 @@ if (!/const BUILD = '\d+';/.test(sw)) {
 }
 sw = sw.replace(/const BUILD = '\d+';/, "const BUILD = '" + stamp + "';");
 fs.writeFileSync(swPath, sw);
-console.log('CACHE_NAME → 21-15-9-v' + version);
+console.log('CACHE_NAME → 21-15-9-v' + version + '-' + stamp);
 
 // 4. 번역본 다시 생성 (새 ?v= 값이 번역본에도 들어가게)
 require('child_process').execFileSync(process.execPath, [path.join(__dirname, 'build-i18n.js')], { stdio: 'inherit' });

@@ -1,0 +1,81 @@
+# 푸시하면 사이트를 빌드해서 GitHub Pages 에 배포한다.
+#
+# 빌드가 하는 일 (node tools/bump-version.js --stamp)
+#   - 모든 HTML 의 ?v= 와 sw.js 의 BUILD 를 이번 배포 시각으로 갱신
+#   - 번역 사전, 워크아웃 개별 페이지(/wod), 번역본(/en /ja /zh), sitemap.xml 생성
+# 그다음 자동 점검(tools/smoke-test.mjs)을 통과해야 배포한다.
+#
+# 켜는 방법: 저장소 Settings → Pages → Build and deployment → Source 를 "GitHub Actions" 로 바꾼다.
+# 그 전까지는 이 워크플로가 "아직 브랜치 배포 방식" 이라고 알리고 아무것도 하지 않는다.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  # 오픈 데이터 자동 갱신이 커밋한 뒤에도 배포한다 (봇의 푸시는 push 트리거를 일으키지 않는다)
+  workflow_run:
+    workflows: ['Open leaderboard data']
+    types: [completed]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.mode.outputs.mode }}
+    steps:
+      - id: mode
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          MODE=$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq .build_type 2>/dev/null || echo unknown)
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+          if [ "$MODE" != "workflow" ]; then
+            echo "::notice::Pages 배포 소스가 '$MODE' 입니다. Settings → Pages 에서 Source 를 'GitHub Actions' 로 바꾸면 이 워크플로가 배포를 맡습니다."
+          fi
+
+  build:
+    needs: check
+    if: needs.check.outputs.mode == 'workflow'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build
+        run: node tools/bump-version.js --stamp
+
+      - name: Smoke test
+        run: node tools/smoke-test.mjs
+
+      - name: Remove files that should not be published
+        run: rm -rf tools .idea .claude README.md
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

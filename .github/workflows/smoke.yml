@@ -25,5 +25,10 @@ jobs:
       - name: Precache check
         run: node tools/bump-version.js --check
 
+      - name: Build generated pages
+        run: |
+          node tools/build-i18n.js
+          node tools/build-pages.js
+
       - name: Run smoke test
         run: node tools/smoke-test.mjs
