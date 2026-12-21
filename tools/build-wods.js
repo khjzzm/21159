@@ -224,6 +224,20 @@ ${textHtml(wod.text)}
                         <a class="btn btn-primary" href="/timer/?${timerQuery(wod).replace(/&/g, '&amp;')}&amp;name=${q}&amp;wod=${wod.slug}">타이머로 시작</a>
                         <a class="btn btn-secondary" href="/log/?t=${q}">운동 일지에 기록</a>${wod.kind === 'open' ? `\n                        <a class="btn btn-secondary" href="/open-percentile/">내 순위 확인</a>` : `\n                        <a class="btn btn-secondary" href="/benchmark/?q=${q}">My PR에 기록</a>`}
                     </div>
+                </section>
+
+                <section class="tool-card wod-mine" id="wod-mine" data-wod="${escAttr(wod.name)}" data-slug="${wod.slug}">
+                    <div class="wod-mine-head">
+                        <h2>내 기록</h2>
+                        <button type="button" class="wod-fav" id="wod-fav" aria-pressed="false" aria-label="즐겨찾기" data-no-i18n>☆</button>
+                    </div>
+                    <p class="wod-best" id="wod-best" hidden></p>
+                    <p class="wod-guide" id="wod-guide" hidden></p>
+                    <ul class="wod-history" id="wod-history" data-no-i18n></ul>
+                    <form class="wod-record" id="wod-record" autocomplete="off">
+                        <input type="text" id="wod-result" maxlength="60" placeholder="오늘 기록 (예: 4:32, 12R+5)" aria-label="오늘 기록">
+                        <button type="submit" class="btn btn-primary">기록 추가</button>
+                    </form>
                 </section>${levelTable(wod)}${wod.story ? `
 
                 <section class="tool-card">
@@ -242,7 +256,8 @@ ${related.map(w => `                        <a class="plain-link" href="/wod/${w
         </div>
 
 `;
-    return head + main + fr.tail;
+    const scripts = ['/benchmark/items.js', '/js/record-sync.js', '/js/wod-page.js'].map(src => `    <script src="${src}?v=${fr.version}"></script>\n`).join('');
+    return head + main + fr.tail.replace('</body>', scripts + '</body>');
 }
 
 function indexPage(all, fr) {

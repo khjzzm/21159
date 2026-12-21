@@ -24,7 +24,8 @@ var SiteData = (function () {
         { keys: ['workout-log'], label: '운동 일지', href: '/log/' },
         { keys: ['benchmark-stats', 'benchmark-history'], label: 'My PR', href: '/benchmark/' },
         { keys: ['bm-records'], label: 'Benchmark WOD 기록', href: '/the-girls/' },
-        { keys: ['pr-history'], label: '1RM · 역도 PR 이력', href: '/nsca/' }
+        { keys: ['pr-history'], label: '1RM · 역도 PR 이력', href: '/nsca/' },
+        { keys: ['fav-wods'], label: '즐겨찾기 워크아웃', href: '/wod/' }
     ];
     // 계산기에 마지막으로 넣은 값('weightlifting-data')과 커스텀 타이머 설정('timer-custom')은
     // 기록이 아니라 편의용 설정이라 백업·옮기기 대상에 넣지 않는다.

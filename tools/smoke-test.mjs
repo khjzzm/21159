@@ -196,6 +196,22 @@ const CHECKS = [
         const bw = $('#sc-bodyweight').value;
         const html = await (await fetch('/warmup/')).text();
         return women && bw === '62.5' && /data-wu-unit="lb"/.test(html) || women + ' ' + bw;` },
+    { name: 'wod 페이지: 내 기록 추가 → 일지·My PR·Benchmark WODs', path: '/wod/fran/', run: `
+        set($('#wod-result'), '3:58');
+        $('#wod-record button').click();
+        const log = JSON.parse(localStorage.getItem('workout-log') || '[]');
+        const stats = JSON.parse(localStorage.getItem('benchmark-stats') || '{}');
+        const girls = JSON.parse(localStorage.getItem('bm-records') || '{}');
+        const shown = $$('#wod-history li strong').map(e => e.textContent).join(',');
+        return log.length === 1 && log[0].t === 'Fran' && stats.Fran === '3:58' && !!girls.Fran_male && shown === '3:58' && !$('#wod-best').hidden || JSON.stringify([log, stats, shown]);` },
+    { name: 'wod 페이지: 즐겨찾기와 무게 안내', path: '/wod/fran/', run: `
+        localStorage.setItem('benchmark-stats', JSON.stringify({ '1RM Thruster': '70kg' }));
+        window.dispatchEvent(new Event('load'));
+        await wait(100);
+        $('#wod-fav').click();
+        const favs = JSON.parse(localStorage.getItem('fav-wods') || '[]');
+        const guide = $('#wod-guide').textContent;
+        return favs.length === 1 && favs[0].slug === 'fran' && $('#wod-fav').classList.contains('is-on') && /95 lb/.test(guide) && /62%/.test(guide) || JSON.stringify(favs) + ' ' + guide;` },
     { name: '홈: My Page 오늘 요약', path: '/my/', run: `
         const links = $$('#my-quick a').length;
         return links === 6 && $('#my-date').textContent.length > 3 && $('#my-streak').textContent === '0' || links + ' ' + $('#my-date').textContent;` },

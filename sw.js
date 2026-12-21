@@ -96,6 +96,7 @@ const urlsToCache = [
   '/warmup/index.html',
   '/warmup/warmup.js',
   '/benchmark/items.js',
+  '/js/wod-page.js',
   '/js/record-sync.js',
   '/js/wod-links.js',
   '/css/wod.css',

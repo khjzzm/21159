@@ -144,6 +144,16 @@
         fallback.forEach(function (item) {
             if (tools.length < 6 && !tools.some(function (x) { return x.href === item.href; })) tools.push(item);
         });
+        // 즐겨찾기한 워크아웃
+        var favs = readJson('fav-wods', []);
+        var favBox = document.getElementById('my-favs');
+        if (favBox && Array.isArray(favs) && favs.length) {
+            document.getElementById('my-fav-list').innerHTML = favs.map(function (f) {
+                return '<a class="plain-link" href="' + L('/wod/' + String(f.slug).replace(/[^a-z0-9-]/g, '') + '/') + '">' + String(f.name).replace(/</g, '&lt;') + '</a>';
+            }).join('');
+            favBox.hidden = false;
+        }
+
         document.getElementById('my-quick').innerHTML = tools.map(function (item) {
             return '<a class="plain-link" href="' + L(item.href) + '">' + String(item.label).replace(/</g, '&lt;') + '</a>';
         }).join('');

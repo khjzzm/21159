@@ -939,4 +939,17 @@ rows.push(
     ["한 번 정해 두면 1RM · Lift Ratio · 플레이트 · 워밍업 · Sinclair · Erg · Benchmark WODs · Open Percentile 이 이 값으로 시작합니다.","Set these once and 1RM, Lift Ratio, Plates, Warm-up, Sinclair, Erg, Benchmark WODs and Open Percentile will start with them.","一度設定すると、1RM・Lift Ratio・プレート・ウォームアップ・Sinclair・Erg・Benchmark WODs・Open Percentile がこの値で始まります。","设置一次后，1RM、Lift Ratio、杠铃片、热身、Sinclair、Erg、Benchmark WODs 和 Open Percentile 都会以这些值开始。"]
 );
 
+// 워크아웃 페이지의 내 기록·즐겨찾기
+rows.push(
+    ["즐겨찾기","Favourite","お気に入り","收藏"],
+    ["오늘 기록 (예: {0}, {1}R+{2})","Today's result (e.g. {0}, {1}R+{2})","今日の記録（例: {0}、{1}R+{2}）","今日成绩（例：{0}、{1}R+{2}）"],
+    ["아직 이 워크아웃의 기록이 없습니다.","No results for this workout yet.","このワークアウトの記録はまだありません。","还没有这个训练的记录。"],
+    ["즐겨찾기에 추가했습니다.","Added to favourites.","お気に入りに追加しました。","已加入收藏。"],
+    ["즐겨찾기에서 뺐습니다.","Removed from favourites.","お気に入りから外しました。","已取消收藏。"],
+    ["내 1RM 의","of my 1RM:","自分の 1RM の","我的 1RM 的"],
+    ["무겁습니다. 스케일을 고려하세요.","Heavy for you. Consider scaling.","重めです。スケールを検討してください。","偏重，建议降阶。"],
+    ["내 워크아웃","My workouts","自分のワークアウト","我的训练"],
+    ["즐겨찾기 워크아웃","Favourite workouts","お気に入りのワークアウト","收藏的训练"]
+);
+
 module.exports = rows;
