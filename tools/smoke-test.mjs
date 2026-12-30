@@ -235,21 +235,43 @@ const CHECKS = [
         const favs = JSON.parse(localStorage.getItem('fav-wods') || '[]');
         const guide = $('#wod-guide').textContent;
         return favs.length === 1 && favs[0].slug === 'fran' && $('#wod-fav').classList.contains('is-on') && /95 lb/.test(guide) && /62%/.test(guide) || JSON.stringify(favs) + ' ' + guide;` },
+    { name: '역도 기록: 탭마다 주소가 바뀌고 뒤로 가기가 된다', path: '/weightlifting-record/', run: `
+        const active = () => $('.record-type-btn.active').dataset.type + location.hash;
+        const start = active();
+        $('[data-type="world"]').click();
+        const world = active();
+        $('[data-type="ranking"]').click();
+        const ranking = active();
+        history.back();
+        await wait(300);
+        const back = active();
+        $('[data-type="korean"]').click();
+        const korean = active();
+        const ok = start === 'korean' && world === 'world#world' && ranking === 'ranking#ranking' && back === 'world#world' && korean === 'korean' &&
+            $('#korean-section').classList.contains('active');
+        return ok || [start, world, ranking, back, korean].join(' / ');` },
     { name: '동호인 랭킹: 체급·검색·내 합계', path: '/weightlifting-record/#ranking', run: `
         if (!$('#ranking-section').classList.contains('active')) return '#ranking 으로 탭이 열리지 않음';
         const count = () => $$('.rank-table tbody tr').length;
         const classes = $$('.rank-class').length;
-        const first = count();
+        // 처음은 "전체": 남자 201명, Sinclair 순
+        const all = count();
+        const sinclair = $$('.rank-table tbody .rk-sinclair').slice(0, 3).map(e => Number(e.textContent));
+        $('[data-rank-sort="total"]').click();
+        const totals = $$('.rank-table tbody .rk-total').slice(0, 3).map(e => Number(e.textContent));
         $('[data-rank-gender="women"]').click();
-        $$('.rank-class')[0].click();
+        $$('.rank-class')[1].click();
         const women = count();
+        const sortHidden = $('#ranking-sort').hidden;
         set($('#ranking-mine'), '120');
         const mine = $$('.rank-table tr.rank-mine').length;
         const place = $('.rank-mine .rk-rank').textContent;
         set($('#ranking-mine'), '');
         set($('#ranking-search'), '지엘짐');
         const found = count();
-        return classes === 8 && first > 30 && women === 11 && mine === 1 && place === '2' && found > 5 || [classes, first, women, mine, place, found].join('/');` },
+        const ok = classes === 9 && all === 201 && sinclair[0] >= sinclair[1] && sinclair[1] >= sinclair[2] && totals[0] >= totals[1] && totals[1] >= totals[2] &&
+            women === 11 && sortHidden && mine === 1 && place === '2' && found > 5;
+        return ok || [classes, all, sinclair, totals, women, sortHidden, mine, place, found].join('/');` },
     { name: '동작별 페이지: 워크아웃 목록과 상호 링크', path: '/movement/thruster/', run: `
         const wods = $$('.wod-links a[href^="/wod/"]').length;
         const partners = $$('.wod-links a[href^="/movement/"]').length;

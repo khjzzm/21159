@@ -10,25 +10,39 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 // ========== Record Type Tabs ==========
+// 탭마다 주소가 따로 있다: (기본) 한국기록, #world, #amateur, #ranking
+// 탭을 누르면 주소가 바뀌어 그대로 공유·즐겨찾기할 수 있고, 뒤로 가기로 이전 탭에 돌아간다.
 function initRecordTypeTabs() {
-    document.querySelectorAll('.record-type-btn').forEach(function(btn) {
+    var buttons = document.querySelectorAll('.record-type-btn');
+
+    function show(type) {
+        var found = false;
+        buttons.forEach(function(b) {
+            var on = b.dataset.type === type;
+            if (on) found = true;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-pressed', String(on));
+        });
+        if (!found) return show('korean');
+        document.querySelectorAll('.record-type-section').forEach(function(s) {
+            s.classList.toggle('active', s.id === type + '-section');
+        });
+    }
+
+    buttons.forEach(function(btn) {
         btn.addEventListener('click', function() {
-            document.querySelectorAll('.record-type-btn').forEach(function(b) {
-                b.classList.remove('active');
-            });
-            btn.classList.add('active');
-            document.querySelectorAll('.record-type-section').forEach(function(s) {
-                s.classList.remove('active');
-            });
-            document.getElementById(btn.dataset.type + '-section').classList.add('active');
+            var type = btn.dataset.type;
+            show(type);
+            // 한국기록은 기본 탭이라 # 없이 둔다
+            var hash = type === 'korean' ? '' : '#' + type;
+            if (location.hash !== hash) history.pushState(null, '', location.pathname + location.search + hash);
         });
     });
 
-    // 주소의 #world, #amateur 로 탭을 바로 열 수 있다
-    var hashType = location.hash.slice(1);
-    document.querySelectorAll('.record-type-btn').forEach(function(btn) {
-        if (btn.dataset.type === hashType) btn.click();
-    });
+    function fromAddress() { show(location.hash.slice(1) || 'korean'); }
+    window.addEventListener('popstate', fromAddress);
+    window.addEventListener('hashchange', fromAddress);
+    fromAddress();
 }
 
 // ========== Korean Record Filters ==========

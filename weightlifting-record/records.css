@@ -474,3 +474,18 @@
     .record-type-tabs { display: flex; width: 100%; }
     .record-type-tabs .record-type-btn { flex: 1 1 0; min-width: 0; padding-left: 4px; padding-right: 4px; font-size: 14px; letter-spacing: 0; white-space: nowrap; }
 }
+
+/* 전체 보기의 정렬 선택 */
+.rank-sort {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-tertiary);
+}
+
+.rank-sort[hidden] { display: none; }
+.rank-table td.rk-class { font-family: var(--font-display); font-size: 16px; font-weight: 600; color: var(--text-secondary); }
+.rank-table.has-class th:nth-child(3) { text-align: left; }
