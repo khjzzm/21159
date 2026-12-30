@@ -1005,15 +1005,24 @@ rows.push(
     ["동호인 랭킹","Amateur rankings","愛好家ランキング","业余排名"],
     ["한국기록 · 세계기록 · 동호인기록 · 동호인 랭킹","Korean records · World records · Amateur records · Amateur rankings","韓国記録・世界記録・愛好家記録・愛好家ランキング","韩国纪录 · 世界纪录 · 业余纪录 · 业余排名"],
     ["이름·소속 검색","Search name or team","氏名・所属で検索","搜索姓名或所属"],
-    ["내 합계 (kg)","My total (kg)","自分のトータル (kg)","我的总成绩 (kg)"],
     ["순위","Rank","順位","排名"],
     ["대회","Meet","大会","赛事"],
-    ["기준","as of","時点","截至"],
-    ["대한역도연맹 주최대회에 출전한 동호인의 체급별 합계 순위입니다(선수별 최고 합계 한 건). \"내 합계\"에 기록을 넣으면 그 체급에서 몇 위에 해당하는지 보여 줍니다. Sinclair 는 실제 계체 체중으로 계산했습니다.","Rankings by total in each weight class for amateurs who competed at Korea Weightlifting Federation meets (one best total per athlete). Enter your total in \"My total\" to see where it would place in that class. Sinclair is calculated from the actual weigh-in bodyweight.","大韓重量挙げ連盟主催大会に出場した愛好家の階級別トータル順位です（選手ごとに最高トータル 1 件）。「自分のトータル」に記録を入れると、その階級で何位に相当するかを表示します。Sinclair は実際の検量体重で計算しています。","在大韩举重联盟主办赛事中参赛的业余选手各级别总成绩排名（每位选手取最佳总成绩一条）。在“我的总成绩”中输入成绩，可查看在该级别中相当于第几名。Sinclair 按实际称重体重计算。"]
+    ["기준","as of","時点","截至"]
 );
 
 rows.push(
-    ["\"전체\"는 모든 체급을 한 표에 모은 것으로, 체급이 달라도 비교할 수 있게 Sinclair 순으로 다시 매긴 순위입니다(연맹 공식 순위가 아닙니다). 전체 보기에서 Sinclair 순으로 내 순위를 보려면 My Page 의 기본 설정에 체중을 넣어 두세요.","\"All\" gathers every weight class into one table, re-ranked by Sinclair so different classes can be compared (this is not an official federation ranking). To see your place by Sinclair in the All view, enter your bodyweight under Defaults on My Page.","「全体」はすべての階級を 1 つの表にまとめ、階級が違っても比較できるよう Sinclair 順に並べ直した順位です（連盟の公式順位ではありません）。全体表示で Sinclair 順の自分の順位を見るには、My Page の基本設定に体重を入れてください。","“全部”将所有级别汇总到一张表中，并按 Sinclair 重新排名，以便跨级别比较（并非联盟官方排名）。要在全部视图中按 Sinclair 查看自己的名次，请在 My Page 的默认设置中填写体重。"]
+);
+
+// 동호인 랭킹: 내 기록, 정렬
+rows.push(
+    ["내 기록으로 순위 보기","See where my lifts rank","自分の記録で順位を見る","用我的成绩查看排名"],
+    ["지우기","Clear","クリア","清除"],
+    ["\"내 기록\"에 체중과 기록을 넣으면 내 체급을 찾아 종목별 순위를 알려 주고, 표에도 내 줄을 끼워 보여 줍니다. 체중을 넣지 않으면 지금 보고 있는 체급 기준으로 계산합니다. 넣은 값은 이 기기에만 저장됩니다.","Enter your bodyweight and lifts under \"My lifts\" to find your class, see your rank for each lift and have your row inserted into the table. Without a bodyweight, the class you are viewing is used. The values are stored only on this device.","「自分の記録」に体重と記録を入れると、自分の階級を見つけて種目別の順位を表示し、表にも自分の行を挿入します。体重を入れない場合は表示中の階級を基準に計算します。入力した値はこの端末にのみ保存されます。","在“我的成绩”中填写体重和成绩，即可找到所属级别、查看各项排名，并在表格中插入你的那一行。未填写体重时，以当前查看的级别计算。填写的数值仅保存在此设备上。"],
+    ["\"전체\"는 모든 체급을 한 표에 모은 것으로, 체급이 달라도 비교할 수 있게 Sinclair 순으로 다시 매긴 순위입니다(연맹 공식 순위가 아닙니다).","\"All\" gathers every weight class into one table, re-ranked by Sinclair so different classes can be compared (this is not an official federation ranking).","「全体」はすべての階級を 1 つの表にまとめ、階級が違っても比較できるよう Sinclair 順に並べ直した順位です（連盟の公式順位ではありません）。","“全部”将所有级别汇总到一张表中，并按 Sinclair 重新排名，以便跨级别比较（并非联盟官方排名）。"]
+);
+
+rows.push(
+    ["대한역도연맹 주최대회에 출전한 동호인의 체급별 합계 순위입니다(선수별 최고 합계 한 건). Sinclair 는 실제 계체 체중으로 계산했습니다. 인상·용상·합계·Sinclair 머리글을 누르면 그 기준으로 정렬하고, 다시 누르면 오름·내림이 바뀝니다.","Rankings by total in each weight class for amateurs who competed at Korea Weightlifting Federation meets (one best total per athlete). Sinclair is calculated from the actual weigh-in bodyweight. Click the Snatch, Clean & Jerk, Total or Sinclair heading to sort by it, and click again to switch between descending and ascending.","大韓重量挙げ連盟主催大会に出場した愛好家の階級別トータル順位です（選手ごとに最高トータル 1 件）。Sinclair は実際の検量体重で計算しています。スナッチ・クリーン＆ジャーク・トータル・Sinclair の見出しを押すとその基準で並べ替え、もう一度押すと降順・昇順が切り替わります。","在大韩举重联盟主办赛事中参赛的业余选手各级别总成绩排名（每位选手取最佳总成绩一条）。Sinclair 按实际称重体重计算。点击抓举、挺举、总成绩或 Sinclair 表头可按该项排序，再次点击可切换降序与升序。"]
 );
 
 module.exports = rows;

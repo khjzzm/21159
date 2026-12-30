@@ -250,28 +250,44 @@ const CHECKS = [
         const ok = start === 'korean' && world === 'world#world' && ranking === 'ranking#ranking' && back === 'world#world' && korean === 'korean' &&
             $('#korean-section').classList.contains('active');
         return ok || [start, world, ranking, back, korean].join(' / ');` },
-    { name: '동호인 랭킹: 체급·검색·내 합계', path: '/weightlifting-record/#ranking', run: `
+    { name: '동호인 랭킹: 체급·정렬·내 기록·검색', path: '/weightlifting-record/#ranking', run: `
         if (!$('#ranking-section').classList.contains('active')) return '#ranking 으로 탭이 열리지 않음';
         const count = () => $$('.rank-table tbody tr').length;
         const classes = $$('.rank-class').length;
         // 처음은 "전체": 남자 201명, Sinclair 순
         const all = count();
-        const sinclair = $$('.rank-table tbody .rk-sinclair').slice(0, 3).map(e => Number(e.textContent));
-        $('[data-rank-sort="total"]').click();
-        const totals = $$('.rank-table tbody .rk-total').slice(0, 3).map(e => Number(e.textContent));
+        const col = cls => $$('.rank-table tbody .' + cls).slice(0, 3).map(e => Number(e.textContent));
+        const desc = a => a[0] >= a[1] && a[1] >= a[2];
+        const asc = a => a[0] <= a[1] && a[1] <= a[2];
+        const sinclair = col('rk-sinclair');
+        // 머리글 정렬: 합계 내림 → 다시 누르면 오름, 인상 내림
+        $('[data-sort="total"]').click();
+        const totalDesc = col('rk-total');
+        $('[data-sort="total"]').click();
+        const totalAsc = col('rk-total');
+        $('[data-sort="snatch"]').click();
+        const snatchDesc = col('rk-sn');
+        const firstRank = $('.rank-table tbody .rk-rank').textContent;
+        // 여자 49kg: 11명
         $('[data-rank-gender="women"]').click();
         $$('.rank-class')[1].click();
         const women = count();
-        const sortHidden = $('#ranking-sort').hidden;
-        set($('#ranking-mine'), '120');
+        // 내 기록: 체중 68 → 69kg 체급으로 옮겨 가고, 종목별 순위와 전체 Sinclair 순위가 나온다
+        set($('#ranking-me-bw'), '68');
+        set($('#ranking-me-snatch'), '75');
+        set($('#ranking-me-cj'), '95');
+        const myClass = $('.rank-class.active').textContent;
+        const total = $('#ranking-me-total').value;
         const mine = $$('.rank-table tr.rank-mine').length;
-        const place = $('.rank-mine .rk-rank').textContent;
-        set($('#ranking-mine'), '');
+        const result = $('#ranking-me-result').textContent;
+        const savedMe = JSON.parse(localStorage.getItem('ranking-me') || '{}');
+        $('#ranking-me-clear').click();
+        const cleared = $$('.rank-table tr.rank-mine').length === 0 && $('#ranking-me-result').hidden;
         set($('#ranking-search'), '지엘짐');
         const found = count();
-        const ok = classes === 9 && all === 201 && sinclair[0] >= sinclair[1] && sinclair[1] >= sinclair[2] && totals[0] >= totals[1] && totals[1] >= totals[2] &&
-            women === 11 && sortHidden && mine === 1 && place === '2' && found > 5;
-        return ok || [classes, all, sinclair, totals, women, sortHidden, mine, place, found].join('/');` },
+        const ok = classes === 9 && all === 201 && desc(sinclair) && desc(totalDesc) && asc(totalAsc) && desc(snatchDesc) && firstRank === '1' &&
+            women === 11 && /^69kg/.test(myClass) && total === '170' && mine === 1 && /69kg/.test(result) && /Sinclair/.test(result) && savedMe.bw === 68 && cleared && found > 5;
+        return ok || [classes, all, sinclair, totalDesc, totalAsc, snatchDesc, firstRank, women, myClass, total, mine, result, cleared, found].join(' / ');` },
     { name: '동작별 페이지: 워크아웃 목록과 상호 링크', path: '/movement/thruster/', run: `
         const wods = $$('.wod-links a[href^="/wod/"]').length;
         const partners = $$('.wod-links a[href^="/movement/"]').length;

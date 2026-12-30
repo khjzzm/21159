@@ -156,22 +156,28 @@
                         <button class="segment-btn" data-rank-gender="women">여자</button>
                     </div>
                     <input type="search" class="rank-input" id="ranking-search" placeholder="이름·소속 검색" aria-label="이름·소속 검색" autocomplete="off">
-                    <input type="number" class="rank-input rank-mine-input" id="ranking-mine" inputmode="decimal" min="0" step="1" placeholder="내 합계 (kg)" aria-label="내 합계 (kg)">
                 </div>
                 <div class="rank-classes" id="ranking-classes" role="group" aria-label="체급"></div>
-                <div class="rank-sort" id="ranking-sort" hidden>
-                    <span>정렬</span>
-                    <div class="segment-control">
-                        <button class="segment-btn active" data-rank-sort="sinclair" data-no-i18n>Sinclair</button>
-                        <button class="segment-btn" data-rank-sort="total">합계</button>
+                <div class="rank-me">
+                    <div class="rank-me-head">
+                        <strong>내 기록으로 순위 보기</strong>
+                        <button type="button" class="rank-me-clear" id="ranking-me-clear">지우기</button>
                     </div>
+                    <div class="rank-me-fields">
+                        <label><span>체중 (kg)</span><input type="number" class="rank-input" id="ranking-me-bw" inputmode="decimal" min="0" step="0.1" placeholder="예: 84.5"></label>
+                        <label><span>인상</span><input type="number" class="rank-input" id="ranking-me-snatch" inputmode="decimal" min="0" step="1"></label>
+                        <label><span>용상</span><input type="number" class="rank-input" id="ranking-me-cj" inputmode="decimal" min="0" step="1"></label>
+                        <label><span>합계</span><input type="number" class="rank-input" id="ranking-me-total" inputmode="decimal" min="0" step="1"></label>
+                    </div>
+                    <div class="rank-me-result" id="ranking-me-result" hidden></div>
                 </div>
                 <div class="table-container">
                     <p class="records-asof"><span id="ranking-year" data-no-i18n></span> <span>동호인 랭킹</span> · <span id="ranking-note"></span> · <span id="ranking-asof" data-no-i18n></span> <span>기준</span></p>
                     <div id="ranking-table"></div>
                 </div>
-                <p class="records-note">대한역도연맹 주최대회에 출전한 동호인의 체급별 합계 순위입니다(선수별 최고 합계 한 건). "내 합계"에 기록을 넣으면 그 체급에서 몇 위에 해당하는지 보여 줍니다. Sinclair 는 실제 계체 체중으로 계산했습니다.</p>
-                <p class="records-note">"전체"는 모든 체급을 한 표에 모은 것으로, 체급이 달라도 비교할 수 있게 Sinclair 순으로 다시 매긴 순위입니다(연맹 공식 순위가 아닙니다). 전체 보기에서 Sinclair 순으로 내 순위를 보려면 My Page 의 기본 설정에 체중을 넣어 두세요.</p>
+                <p class="records-note">대한역도연맹 주최대회에 출전한 동호인의 체급별 합계 순위입니다(선수별 최고 합계 한 건). Sinclair 는 실제 계체 체중으로 계산했습니다. 인상·용상·합계·Sinclair 머리글을 누르면 그 기준으로 정렬하고, 다시 누르면 오름·내림이 바뀝니다.</p>
+                <p class="records-note">"내 기록"에 체중과 기록을 넣으면 내 체급을 찾아 종목별 순위를 알려 주고, 표에도 내 줄을 끼워 보여 줍니다. 체중을 넣지 않으면 지금 보고 있는 체급 기준으로 계산합니다. 넣은 값은 이 기기에만 저장됩니다.</p>
+                <p class="records-note">"전체"는 모든 체급을 한 표에 모은 것으로, 체급이 달라도 비교할 수 있게 Sinclair 순으로 다시 매긴 순위입니다(연맹 공식 순위가 아닙니다).</p>
             </div>
 
             <p class="records-note">출처: <a href="http://www.weightlifting.or.kr/" target="_blank" rel="noopener">대한역도연맹</a> 한국기록표(2026.12.17) · 동호인기록표(2026.12.01). 소속은 수립 당시 소속이며, 학교 뒤 숫자는 학년입니다. <span class="standard-label">기준기록</span>은 2026년 체급 개편으로 정해진 기준으로, 아직 수립자가 없는 기록입니다. 동호인기록은 대한역도연맹 주최대회 기록만 인정됩니다. 세계기록은 2026년 8월 IWF 체급 개편 이후 기록으로, 위키백과의 IWF 세계기록 목록을 2026.12.18에 확인한 내용입니다.</p>

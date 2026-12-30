@@ -475,17 +475,91 @@
     .record-type-tabs .record-type-btn { flex: 1 1 0; min-width: 0; padding-left: 4px; padding-right: 4px; font-size: 14px; letter-spacing: 0; white-space: nowrap; }
 }
 
-/* 전체 보기의 정렬 선택 */
-.rank-sort {
+.rank-table td.rk-class { font-family: var(--font-display); font-size: 16px; font-weight: 600; color: var(--text-secondary); }
+.rank-table.has-class th:nth-child(3) { text-align: left; }
+
+/* 내 기록으로 순위 보기 */
+.rank-me {
+    margin: 0 0 14px;
+    padding: 14px 16px;
+    border: 1px solid var(--accent-line);
+    border-radius: var(--radius-lg);
+    background: var(--bg-secondary);
+}
+
+.rank-me-head {
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin: 0 0 12px;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.rank-me-head strong { font-size: 14px; color: var(--text-primary); }
+
+.rank-me-clear {
+    padding: 0;
+    border: none;
+    background: none;
     font-size: 12px;
     font-weight: 700;
     color: var(--text-tertiary);
+    cursor: pointer;
 }
 
-.rank-sort[hidden] { display: none; }
-.rank-table td.rk-class { font-family: var(--font-display); font-size: 16px; font-weight: 600; color: var(--text-secondary); }
-.rank-table.has-class th:nth-child(3) { text-align: left; }
+.rank-me-clear:hover { color: var(--accent-text); }
+
+.rank-me-fields {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.rank-me-fields label { display: block; min-width: 0; }
+.rank-me-fields label span { display: block; margin-bottom: 5px; font-size: 11px; font-weight: 700; color: var(--text-tertiary); }
+.rank-me-fields .rank-input { width: 100%; }
+
+.rank-me-result { display: grid; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line-soft); }
+.rank-me-result[hidden] { display: none; }
+
+.rm-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 18px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.rm-row > strong { min-width: 54px; font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--text-primary); }
+.rm-item b, .rm-pct b { font-family: var(--font-display); font-size: 24px; font-weight: 600; color: var(--accent-text); }
+.rm-item small { margin-left: 1px; font-family: var(--font-mono); font-size: 11px; color: var(--text-tertiary); }
+
+/* 정렬할 수 있는 머리글 */
+.rank-table th.rk-sortable { padding: 0; }
+
+.rank-table th.rk-sortable button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    width: 100%;
+    padding: 10px 12px;
+    border: none;
+    background: none;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--text-tertiary);
+    cursor: pointer;
+}
+
+.rank-table th.rk-sortable button:hover { color: var(--text-primary); }
+.rank-table th.rk-sortable.is-sorted button { color: var(--accent-text); }
+.rank-table th.rk-sortable i { min-width: 9px; font-style: normal; font-size: 9px; }
+.rank-table td.rk-sn, .rank-table td.rk-cj { color: var(--text-primary); }
+
+@media (max-width: 768px) {
+    .rank-me-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rank-table th.rk-sortable button { padding: 9px 6px; }
+}
