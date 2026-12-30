@@ -95,7 +95,7 @@
         <div class="container">
             <div class="page-header">
                 <h1>Weightlifting Records</h1>
-                <p>한국기록 · 세계기록 · 동호인기록</p>
+                <p>한국기록 · 세계기록 · 동호인기록 · 동호인 랭킹</p>
             </div>
 
             <!-- Record Type Tabs -->
@@ -103,6 +103,7 @@
                 <button class="record-type-btn active" data-type="korean">한국기록</button>
                 <button class="record-type-btn" data-type="world">세계기록</button>
                 <button class="record-type-btn" data-type="amateur">동호인기록</button>
+                <button class="record-type-btn" data-type="ranking">동호인 랭킹</button>
             </div>
 
             <!-- ========== 한국기록 ========== -->
@@ -147,6 +148,24 @@
                 <div id="am-women-records" class="records-section"></div>
             </div>
 
+            <!-- ========== 동호인 랭킹 (체급별 합계 순위) ========== -->
+            <div class="record-type-section" id="ranking-section">
+                <div class="filter-bar rank-filters">
+                    <div class="segment-control">
+                        <button class="segment-btn active" data-rank-gender="men">남자</button>
+                        <button class="segment-btn" data-rank-gender="women">여자</button>
+                    </div>
+                    <input type="search" class="rank-input" id="ranking-search" placeholder="이름·소속 검색" aria-label="이름·소속 검색" autocomplete="off">
+                    <input type="number" class="rank-input rank-mine-input" id="ranking-mine" inputmode="decimal" min="0" step="1" placeholder="내 합계 (kg)" aria-label="내 합계 (kg)">
+                </div>
+                <div class="rank-classes" id="ranking-classes" role="group" aria-label="체급"></div>
+                <div class="table-container">
+                    <p class="records-asof"><span id="ranking-year" data-no-i18n></span> <span>동호인 랭킹</span> · <span id="ranking-note"></span> · <span id="ranking-asof" data-no-i18n></span> <span>기준</span></p>
+                    <div id="ranking-table"></div>
+                </div>
+                <p class="records-note">대한역도연맹 주최대회에 출전한 동호인의 체급별 합계 순위입니다(선수별 최고 합계 한 건). "내 합계"에 기록을 넣으면 그 체급에서 몇 위에 해당하는지 보여 줍니다. Sinclair 는 실제 계체 체중으로 계산했습니다.</p>
+            </div>
+
             <p class="records-note">출처: <a href="http://www.weightlifting.or.kr/" target="_blank" rel="noopener">대한역도연맹</a> 한국기록표(2026.12.17) · 동호인기록표(2026.12.01). 소속은 수립 당시 소속이며, 학교 뒤 숫자는 학년입니다. <span class="standard-label">기준기록</span>은 2026년 체급 개편으로 정해진 기준으로, 아직 수립자가 없는 기록입니다. 동호인기록은 대한역도연맹 주최대회 기록만 인정됩니다. 세계기록은 2026년 8월 IWF 체급 개편 이후 기록으로, 위키백과의 IWF 세계기록 목록을 2026.12.18에 확인한 내용입니다.</p>
             <p class="records-note">Sinclair 열은 합계 기록을 체급 상한 체중으로 환산한 참고 점수입니다(실제 계체 체중이 아니므로 공식 점수와 다릅니다). 직접 계산하려면 <a href="/sinclair/">Sinclair Calculator</a>를 쓰세요.</p>
 
@@ -174,5 +193,7 @@
     <script src="/js/lifting-points.js?v=1797830540"></script>
     <script src="records-data.js?v=1797830540"></script>
     <script src="records.js?v=1797830540"></script>
+    <script src="ranking-data.js?v=1797830540"></script>
+    <script src="ranking.js?v=1797830540"></script>
 </body>
 </html>

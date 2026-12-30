@@ -366,3 +366,111 @@
     color: var(--accent-text);
     font-variant-numeric: tabular-nums;
 }
+
+/* =========================
+   동호인 랭킹 탭
+========================= */
+.rank-filters { flex-wrap: wrap; gap: 10px; }
+
+.rank-input {
+    height: 40px;
+    margin: 0;
+    padding: 0 12px;
+    font-size: 15px;
+    border: 1px solid var(--border-medium);
+    border-radius: var(--radius-md);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+#ranking-search { flex: 1 1 180px; min-width: 0; }
+.rank-mine-input { width: 150px; }
+
+.rank-classes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 12px;
+}
+
+.rank-class {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 8px 14px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+
+.rank-class small { font-family: var(--font-mono); font-size: 11px; color: var(--text-tertiary); }
+.rank-class:hover { border-color: var(--accent-line); color: var(--text-primary); }
+.rank-class.active { background: var(--accent-primary); border-color: var(--accent-primary); color: var(--on-accent); }
+.rank-class.active small { color: var(--on-accent); opacity: 0.7; }
+
+.rank-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    font-variant-numeric: tabular-nums;
+}
+
+.rank-table th,
+.rank-table td {
+    padding: 10px 12px;
+    text-align: right;
+    font-size: 14px;
+    border-bottom: 1px solid var(--line-soft);
+    white-space: nowrap;
+}
+
+.rank-table th {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-tertiary);
+    letter-spacing: 0.04em;
+}
+
+.rank-table th:nth-child(1), .rank-table td.rk-rank { text-align: center; width: 52px; }
+.rank-table td.rk-rank { font-family: var(--font-display); font-size: 20px; font-weight: 600; color: var(--text-secondary); }
+.rank-table tbody tr:nth-child(-n+3) td.rk-rank { color: var(--accent-text); }
+.rank-table th:nth-child(2), .rank-table td.rk-name, .rank-table td.rk-class { text-align: left; }
+.rank-table td.rk-name { white-space: normal; }
+.rank-table td.rk-name strong { display: block; font-size: 15px; color: var(--text-primary); }
+.rank-table td.rk-name span { display: block; font-size: 12px; color: var(--text-tertiary); }
+.rank-table td.rk-bw { color: var(--text-tertiary); }
+.rank-table td.rk-total { font-family: var(--font-display); font-size: 20px; font-weight: 600; color: var(--accent-text); }
+.rank-table td.rk-sinclair { color: var(--text-tertiary); }
+.rank-table td.rk-meet { font-size: 12px; color: var(--text-secondary); }
+.rank-table td.rk-meet small { color: var(--text-tertiary); }
+.rank-table td.rk-empty { padding: 28px 12px; text-align: center; color: var(--text-tertiary); }
+
+.rank-table tr.rank-mine td {
+    background: color-mix(in srgb, var(--accent-primary) 16%, var(--surface));
+    border-top: 2px solid var(--accent-line);
+    border-bottom: 2px solid var(--accent-line);
+}
+
+.rank-table tr.rank-mine td.rk-name strong { color: var(--accent-text); }
+
+@media (max-width: 768px) {
+    .rank-table th, .rank-table td { padding: 9px 6px; font-size: 13px; }
+    .rank-table .rk-sinclair, .rank-table .rk-meet, .rank-table .rk-bw { display: none; }
+    .rank-mine-input { flex: 1 1 130px; width: auto; }
+    .rank-class { padding: 7px 11px; font-size: 15px; }
+}
+
+/* 좁은 화면: 랭킹 필터는 줄바꿈하며 나란히, 탭 4개는 고르게 나눠 잘리지 않게 */
+@media (max-width: 768px) {
+    .filter-bar.rank-filters { flex-direction: row; flex-wrap: wrap; align-items: center; }
+    .rank-filters .segment-control { flex: none; }
+    .rank-filters .rank-input { flex: 1 1 130px; width: auto; height: 40px; }
+    .record-type-tabs { display: flex; width: 100%; }
+    .record-type-tabs .record-type-btn { flex: 1 1 0; min-width: 0; padding-left: 4px; padding-right: 4px; font-size: 14px; letter-spacing: 0; white-space: nowrap; }
+}

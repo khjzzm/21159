@@ -52,6 +52,11 @@
 - 인상, 용상, 합계별 기록·선수·소속·수립대회·수립일
 - 데이터: `weightlifting-record/records-data.js` (연맹 자료실 기록표 PDF 기준, 갱신 시 이 파일 수정)
 
+### 🏅 동호인 랭킹
+- Weightlifting Records 의 "동호인 랭킹" 탭: 대한역도연맹 주최대회 기록 기준 체급별 합계 순위 (2026년 남녀 8체급, 319명)
+- 이름·소속 검색, "내 합계"를 넣으면 그 체급에서 몇 위인지 표시, 실제 계체 체중 기준 Sinclair
+- 데이터 갱신: 연맹의 체급별 엑셀(.xls)을 받아 `npm install --no-save xlsx` 후 `node tools/import-amateur-ranking.js "<남자 폴더>" "<여자 폴더>"` → `weightlifting-record/ranking-data.js`
+
 ### ⏱️ Timer
 - For Time, AMRAP, EMOM, TABATA와 구간을 직접 짜는 CUSTOM 인터벌 모드 지원
 - 음성 카운트(3-2-1, 구간 이름 읽기), 실행 중 화면 꺼짐 방지, 완료 기록 이미지 카드

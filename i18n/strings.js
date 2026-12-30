@@ -1000,4 +1000,16 @@ rows.push(
     ["체육관 화면 모드","Gym display mode","ジム表示モード","健身房大屏模式"]
 );
 
+// 동호인 랭킹
+rows.push(
+    ["동호인 랭킹","Amateur rankings","愛好家ランキング","业余排名"],
+    ["한국기록 · 세계기록 · 동호인기록 · 동호인 랭킹","Korean records · World records · Amateur records · Amateur rankings","韓国記録・世界記録・愛好家記録・愛好家ランキング","韩国纪录 · 世界纪录 · 业余纪录 · 业余排名"],
+    ["이름·소속 검색","Search name or team","氏名・所属で検索","搜索姓名或所属"],
+    ["내 합계 (kg)","My total (kg)","自分のトータル (kg)","我的总成绩 (kg)"],
+    ["순위","Rank","順位","排名"],
+    ["대회","Meet","大会","赛事"],
+    ["기준","as of","時点","截至"],
+    ["대한역도연맹 주최대회에 출전한 동호인의 체급별 합계 순위입니다(선수별 최고 합계 한 건). \"내 합계\"에 기록을 넣으면 그 체급에서 몇 위에 해당하는지 보여 줍니다. Sinclair 는 실제 계체 체중으로 계산했습니다.","Rankings by total in each weight class for amateurs who competed at Korea Weightlifting Federation meets (one best total per athlete). Enter your total in \"My total\" to see where it would place in that class. Sinclair is calculated from the actual weigh-in bodyweight.","大韓重量挙げ連盟主催大会に出場した愛好家の階級別トータル順位です（選手ごとに最高トータル 1 件）。「自分のトータル」に記録を入れると、その階級で何位に相当するかを表示します。Sinclair は実際の検量体重で計算しています。","在大韩举重联盟主办赛事中参赛的业余选手各级别总成绩排名（每位选手取最佳总成绩一条）。在“我的总成绩”中输入成绩，可查看在该级别中相当于第几名。Sinclair 按实际称重体重计算。"]
+);
+
 module.exports = rows;

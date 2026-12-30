@@ -56,6 +56,8 @@ const urlsToCache = [
   '/timer/timer.css',
   '/weightlifting-record/records-data.js',
   '/weightlifting-record/records.js',
+  '/weightlifting-record/ranking.js',
+  '/weightlifting-record/ranking-data.js',
   '/weightlifting-record/records.css',
   '/plates/plates.js',
   '/plates/plates.css',

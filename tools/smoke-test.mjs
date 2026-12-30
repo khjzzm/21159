@@ -235,6 +235,21 @@ const CHECKS = [
         const favs = JSON.parse(localStorage.getItem('fav-wods') || '[]');
         const guide = $('#wod-guide').textContent;
         return favs.length === 1 && favs[0].slug === 'fran' && $('#wod-fav').classList.contains('is-on') && /95 lb/.test(guide) && /62%/.test(guide) || JSON.stringify(favs) + ' ' + guide;` },
+    { name: '동호인 랭킹: 체급·검색·내 합계', path: '/weightlifting-record/#ranking', run: `
+        if (!$('#ranking-section').classList.contains('active')) return '#ranking 으로 탭이 열리지 않음';
+        const count = () => $$('.rank-table tbody tr').length;
+        const classes = $$('.rank-class').length;
+        const first = count();
+        $('[data-rank-gender="women"]').click();
+        $$('.rank-class')[0].click();
+        const women = count();
+        set($('#ranking-mine'), '120');
+        const mine = $$('.rank-table tr.rank-mine').length;
+        const place = $('.rank-mine .rk-rank').textContent;
+        set($('#ranking-mine'), '');
+        set($('#ranking-search'), '지엘짐');
+        const found = count();
+        return classes === 8 && first > 30 && women === 11 && mine === 1 && place === '2' && found > 5 || [classes, first, women, mine, place, found].join('/');` },
     { name: '동작별 페이지: 워크아웃 목록과 상호 링크', path: '/movement/thruster/', run: `
         const wods = $$('.wod-links a[href^="/wod/"]').length;
         const partners = $$('.wod-links a[href^="/movement/"]').length;
